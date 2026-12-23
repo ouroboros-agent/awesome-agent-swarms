@@ -466,6 +466,11 @@ def main():
     update('worse-together', url='https://arxiv.org/abs/2610.00583v1', note='arXiv v1, 30 September 2026')
     update('voluntary-collusion-secret-tools', url='https://arxiv.org/abs/2605.27593v2', note='arXiv v2, 5 October 2026; v1 26 May 2026')
 
+    # Cite these incident resources by author and title without linking to raw traces
+    # or walkthroughs. The bibliography retains links to the research reports.
+    for key in ('ai-swarm-dynamics-hackathon', 'collusion-wiki', 'hf-huggingface-technical-timeline', 'swarmtraces', 'wiz-moltbook'):
+        records[key].pop('url', None)
+
     lines=['% Generated from preserved October 2026 research cards.',
            '% Do not interpret entry count as a deduplicated count of research works.',
            '% Author lists ending in "and others" are incomplete in the inherited card.', '']

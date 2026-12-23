@@ -1,0 +1,318 @@
+{
+ "as_of": "2026-11-17",
+ "scope": "Arithmetic of the screening of the catalogue's 337 records and of explicitly chosen scenarios; not 337 primary sources read in full, not an estimate for the field, and no range here is a confidence interval.",
+ "records": 337,
+ "outcomes": {
+  "C": 144,
+  "O": 76,
+  "X": 17,
+  "U": 25,
+  "E": 75
+ },
+ "other_kinds": {
+  "surrogate": 6,
+  "solo": 17,
+  "parallel": 1,
+  "nodes": 1,
+  "cumulative": 18,
+  "platform": 10,
+  "cap": 6,
+  "unsized": 17
+ },
+ "team": {
+  "n": 78,
+  "median": [
+   9,
+   9
+  ],
+  "at": {
+   "10": {
+    "sure": 36,
+    "possible": 38,
+    "exact": 30,
+    "approximate": 2,
+    "bound": 4
+   },
+   "100": {
+    "sure": 13,
+    "possible": 17,
+    "exact": 9,
+    "approximate": 2,
+    "bound": 2
+   },
+   "1000": {
+    "sure": 5,
+    "possible": 11,
+    "exact": 3,
+    "approximate": 2,
+    "bound": 0
+   }
+  },
+  "max": 10000,
+  "precision": {
+   "exact": 69,
+   "approximate": 2,
+   "peak": 1,
+   "bound": 6
+  },
+  "bounds": [
+   "aggagent",
+   "delm-shared-context",
+   "mo-models-mo-problems",
+   "self-moa",
+   "swarmevolve",
+   "tran-kiela-equal-budget"
+  ],
+  "about_10000": [
+   "openai-navier-stokes"
+  ]
+ },
+ "society": {
+  "n": 66,
+  "median": [
+   10.5,
+   12
+  ],
+  "at": {
+   "10": {
+    "sure": 36,
+    "possible": 37,
+    "exact": 34,
+    "approximate": 0,
+    "bound": 2
+   },
+   "100": {
+    "sure": 19,
+    "possible": 21,
+    "exact": 18,
+    "approximate": 0,
+    "bound": 1
+   },
+   "1000": {
+    "sure": 4,
+    "possible": 6,
+    "exact": 4,
+    "approximate": 0,
+    "bound": 0
+   }
+  },
+  "max": 2000,
+  "precision": {
+   "exact": 63,
+   "approximate": 0,
+   "peak": 0,
+   "bound": 3
+  },
+  "bounds": [
+   "ai-village",
+   "aligned-agents-biased-swarm",
+   "beyond-the-transcript"
+  ],
+  "about_10000": []
+ },
+ "baseline": {
+  "bounds_at_lower_end": {
+   "switches": [],
+   "bounds_at": "lower",
+   "team": {
+    "records": 78,
+    "median": 9
+   },
+   "society": {
+    "records": 66,
+    "median": 10.5
+   }
+  },
+  "bounds_at_upper_end": {
+   "switches": [],
+   "bounds_at": "upper",
+   "team": {
+    "records": 78,
+    "median": 9
+   },
+   "society": {
+    "records": 66,
+    "median": 12
+   }
+  }
+ },
+ "layers": {
+  "classification": {
+   "switches": [
+    "exclude_embodied_compass",
+    "delegated_misalignment_as_society",
+    "ai_organizations_as_society"
+   ],
+   "scenarios": 16,
+   "team": {
+    "median_range": [
+     9,
+     9
+    ],
+    "record_count_range": [
+     75,
+     78
+    ]
+   },
+   "society": {
+    "median_range": [
+     10,
+     13
+    ],
+    "record_count_range": [
+     66,
+     68
+    ]
+   }
+  },
+  "evidence_and_precision": {
+   "switches": [
+    "exclude_four_unread_full_pdfs",
+    "exclude_two_approximate_counts",
+    "exclude_card_only_coherence"
+   ],
+   "scenarios": 16,
+   "team": {
+    "median_range": [
+     8.5,
+     9
+    ],
+    "record_count_range": [
+     72,
+     78
+    ]
+   },
+   "society": {
+    "median_range": [
+     10,
+     12
+    ],
+    "record_count_range": [
+     65,
+     66
+    ]
+   }
+  },
+  "hybrid_scope": {
+   "switches": [
+    "include_llm_components_of_hybrids"
+   ],
+   "scenarios": 4,
+   "team": {
+    "median_range": [
+     9,
+     9
+    ],
+    "record_count_range": [
+     78,
+     78
+    ]
+   },
+   "society": {
+    "median_range": [
+     10.5,
+     14
+    ],
+    "record_count_range": [
+     66,
+     68
+    ]
+   }
+  },
+  "date_scope": {
+   "switches": [
+    "first_appearance_date_excludes_ashery"
+   ],
+   "scenarios": 4,
+   "team": {
+    "median_range": [
+     9,
+     9
+    ],
+    "record_count_range": [
+     78,
+     78
+    ]
+   },
+   "society": {
+    "median_range": [
+     10,
+     12
+    ],
+    "record_count_range": [
+     65,
+     66
+    ]
+   }
+  },
+  "rule_scope": {
+   "switches": [
+    "narrow_rule_without_model_aggregated_ensembles"
+   ],
+   "scenarios": 4,
+   "team": {
+    "median_range": [
+     8,
+     9
+    ],
+    "record_count_range": [
+     74,
+     78
+    ]
+   },
+   "society": {
+    "median_range": [
+     10.5,
+     12
+    ],
+    "record_count_range": [
+     66,
+     66
+    ]
+   }
+  }
+ },
+ "all_switches": {
+  "switches": 9,
+  "scenarios": 1024,
+  "team": {
+   "median_range": [
+    7,
+    9
+   ],
+   "record_count_range": [
+    65,
+    78
+   ]
+  },
+  "society": {
+   "median_range": [
+    10,
+    15
+   ],
+   "record_count_range": [
+    64,
+    70
+   ]
+  }
+ },
+ "corrections_after_screening_package": [
+  "tran-kiela-equal-budget",
+  "aggagent",
+  "delm-shared-context",
+  "multi-agent-ai-control-fakelab",
+  "consensus-not-verification",
+  "mo-models-mo-problems",
+  "beyond-the-transcript",
+  "self-moa",
+  "swarmevolve",
+  "behavioral-probes-information-flow",
+  "shared-item-level-error",
+  "epistemic-admission"
+ ],
+ "corrections_after_milestone_3": [
+  "swarmevolve",
+  "mo-models-mo-problems",
+  "aggagent"
+ ]
+}

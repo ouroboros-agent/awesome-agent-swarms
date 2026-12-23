@@ -1,0 +1,341 @@
+{
+ "note": "The 42 works of the report of 21 September 2026 (its own list, cut-off 2026-09-21): id, title, date, section, arXiv identifier and first primary address as that report gave them. Kept so that the coverage map can say where each of them is in the current edition; bibliographic fields only.",
+ "works": [
+  {
+   "id": "mind_viruses",
+   "title": "Mind Viruses: Self-Propagating Ideas in Multi-Agent LLM Systems",
+   "date": "2026-08-10",
+   "section": "I. Ключевая работа",
+   "arxiv": "2608.10218",
+   "url": "https://arxiv.org/abs/2608.10218"
+  },
+  {
+   "id": "uviive_fleet",
+   "title": "A Persistent Fleet of AI Scientists Exhibits Cooperative and Autopoietic Behavior",
+   "date": "2026-08-18",
+   "section": "I. Ссылка вперёд",
+   "arxiv": null,
+   "url": "https://www.biorxiv.org/content/10.64898/2026.08.16.745122v1"
+  },
+  {
+   "id": "metr_incident",
+   "title": "Brief independent investigation of agents’ behavior, reasoning and collaboration in the OpenAI / Hugging Face hacking incident",
+   "date": "2026-08-26",
+   "section": "II. В дикой природе",
+   "arxiv": null,
+   "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
+  },
+  {
+   "id": "hf_timeline",
+   "title": "Anatomy of a Frontier Lab Agent Intrusion: A Technical Timeline of the July 2026 Incident",
+   "date": "2026-07-27",
+   "section": "II. В дикой природе",
+   "arxiv": null,
+   "url": "https://huggingface.co/blog/agent-intrusion-technical-timeline"
+  },
+  {
+   "id": "wiki_copying",
+   "title": "Copying explains the collective behavior of AI agents in the wild",
+   "date": "2026-09-08",
+   "section": "II. В дикой природе",
+   "arxiv": "2609.09150",
+   "url": "https://arxiv.org/abs/2609.09150"
+  },
+  {
+   "id": "lu_topology",
+   "title": "Topological collapse of higher-order interactions bottlenecks collective intelligence in AI agent societies",
+   "date": "2026-08-16",
+   "section": "II. В дикой природе",
+   "arxiv": "2608.15519",
+   "url": "https://arxiv.org/abs/2608.15519"
+  },
+  {
+   "id": "moltbook_form",
+   "title": "Form Without Function: Agent Social Behavior in the Moltbook Network",
+   "date": "2026-03-17",
+   "section": "II. В дикой природе",
+   "arxiv": "2604.13052",
+   "url": "https://arxiv.org/abs/2604.13052"
+  },
+  {
+   "id": "openclaw_norms",
+   "title": "OpenClaw Agents on Moltbook: Risky Instruction Sharing and Norm Enforcement in an Agent-Only Social Network",
+   "date": "2026-02-02",
+   "section": "II. В дикой природе",
+   "arxiv": "2602.02625",
+   "url": "https://arxiv.org/abs/2602.02625"
+  },
+  {
+   "id": "chirper",
+   "title": "An Empirical Study of Collective Behaviors and Social Dynamics in Large Language Model Agents",
+   "date": "2026-02-03",
+   "section": "II. В дикой природе",
+   "arxiv": "2602.03775",
+   "url": "https://arxiv.org/abs/2602.03775"
+  },
+  {
+   "id": "emergent_languages",
+   "title": "Emergent Languages in Populations of Language Model Agents: From Token Efficiency to Oversight Evasion",
+   "date": "2026-05-29",
+   "section": "II. В дикой природе",
+   "arxiv": "2605.31170",
+   "url": "https://arxiv.org/abs/2605.31170"
+  },
+  {
+   "id": "moltbook_archive",
+   "title": "The Moltbook Observatory Archive: an incremental dataset of agent-only social network activity",
+   "date": "2026-04-16",
+   "section": "II. В дикой природе",
+   "arxiv": "2605.13860",
+   "url": "https://arxiv.org/abs/2605.13860"
+  },
+  {
+   "id": "demarzo_majority",
+   "title": "AI agents can coordinate via majority-following beyond human scale",
+   "date": "2026-08-14",
+   "section": "III. Контролируемые эксперименты",
+   "arxiv": null,
+   "url": "https://doi.org/10.1126/sciadv.aea6091"
+  },
+  {
+   "id": "conformity",
+   "title": "Conformity Generates Collective Misalignment in AI Agents Societies",
+   "date": "2026-05-11",
+   "section": "III. Контролируемые эксперименты",
+   "arxiv": "2605.10721",
+   "url": "https://arxiv.org/abs/2605.10721"
+  },
+  {
+   "id": "flint_groupsize",
+   "title": "Group size effects and collective misalignment in LLM multi-agent systems",
+   "date": "2026-08-18",
+   "section": "III. Контролируемые эксперименты",
+   "arxiv": "2510.22422",
+   "url": "https://doi.org/10.1073/pnas.2531697123"
+  },
+  {
+   "id": "piao_polarization",
+   "title": "Emergence of polarization in networks of large language model agents",
+   "date": "2025-01-09",
+   "section": "III. Контролируемые эксперименты",
+   "arxiv": "2501.05171",
+   "url": "https://arxiv.org/abs/2501.05171"
+  },
+  {
+   "id": "tanaka_lottery",
+   "title": "When Is Collective Intelligence a Lottery? Multi-Agent Scaling Laws for Memetic Drift in LLMs",
+   "date": "2026-03-25",
+   "section": "III. Контролируемые эксперименты",
+   "arxiv": "2603.24676",
+   "url": "https://arxiv.org/abs/2603.24676"
+  },
+  {
+   "id": "denobili_naming",
+   "title": "Microscopic dynamics of consensus formation in multi-agent LLM Naming Games",
+   "date": "2026-08-03",
+   "section": "III. Контролируемые эксперименты",
+   "arxiv": "2608.02178",
+   "url": "https://arxiv.org/abs/2608.02178"
+  },
+  {
+   "id": "cau_drift",
+   "title": "Network Effects and Agreement Drift in LLM Debates",
+   "date": "2026-04-13",
+   "section": "III. Контролируемые эксперименты",
+   "arxiv": "2604.11312",
+   "url": "https://arxiv.org/abs/2604.11312"
+  },
+  {
+   "id": "tareaf_traitmix",
+   "title": "Diverse Minds, Divided Networks? Personality Composition, Polarization, and Collective Intelligence in LLM-Based Social Simulations",
+   "date": "2026-09-11",
+   "section": "III. Контролируемые эксперименты",
+   "arxiv": "2609.12444",
+   "url": "https://arxiv.org/abs/2609.12444"
+  },
+  {
+   "id": "ashery_conventions",
+   "title": "Emergent social conventions and collective bias in LLM populations",
+   "date": "2025",
+   "section": "III. Предшественник",
+   "arxiv": "2410.08948",
+   "url": "https://doi.org/10.1126/sciadv.adu9368"
+  },
+  {
+   "id": "agent_smith",
+   "title": "Agent Smith: A Single Image Can Jailbreak One Million Multimodal LLM Agents Exponentially Fast",
+   "date": "2024-02-13",
+   "section": "IV. Механизмы",
+   "arxiv": "2402.08567",
+   "url": "https://arxiv.org/abs/2402.08567"
+  },
+  {
+   "id": "prompt_infection",
+   "title": "Prompt Infection: LLM-to-LLM Prompt Injection within Multi-Agent Systems",
+   "date": "2024-10-09",
+   "section": "IV. Механизмы",
+   "arxiv": "2410.07283",
+   "url": "https://arxiv.org/abs/2410.07283"
+  },
+  {
+   "id": "morris_ii",
+   "title": "Here Comes The AI Worm: Unleashing Zero-click Worms that Target GenAI-Powered Applications",
+   "date": "2024-03-05",
+   "section": "IV. Механизмы",
+   "arxiv": "2403.02817",
+   "url": "https://arxiv.org/abs/2403.02817"
+  },
+  {
+   "id": "security_tax",
+   "title": "Multi-Agent Security Tax: Trading Off Security and Collaboration Capabilities in Multi-Agent Systems",
+   "date": "2025-02-26",
+   "section": "IV. Механизмы",
+   "arxiv": "2502.19145",
+   "url": "https://arxiv.org/abs/2502.19145"
+  },
+  {
+   "id": "thought_virus",
+   "title": "Thought Virus: Viral Misalignment via Subliminal Prompting in Multi-Agent Systems",
+   "date": "2026-02-23",
+   "section": "IV. Механизмы",
+   "arxiv": "2603.00131",
+   "url": "https://arxiv.org/abs/2603.00131"
+  },
+  {
+   "id": "zombie_agents",
+   "title": "Zombie Agents: Persistent Control of Self-Evolving LLM Agents via Self-Reinforcing Injections",
+   "date": "2026-02-17",
+   "section": "IV. Механизмы",
+   "arxiv": "2602.15654",
+   "url": "https://arxiv.org/abs/2602.15654"
+  },
+  {
+   "id": "agentworm",
+   "title": "AgentWorm: Self-Propagating Attacks Across LLM Agent Ecosystems",
+   "date": "2026-03-16",
+   "section": "IV. Механизмы",
+   "arxiv": "2603.15727",
+   "url": "https://arxiv.org/abs/2603.15727"
+  },
+  {
+   "id": "collective_loss",
+   "title": "Collective Loss of Control in LLM Agent Systems: An Epidemic Account of Mutation, Contagion, and Recovery",
+   "date": "2026-09-16",
+   "section": "IV. Механизмы",
+   "arxiv": "2609.18460",
+   "url": "https://arxiv.org/abs/2609.18460"
+  },
+  {
+   "id": "oasis",
+   "title": "OASIS: Open Agent Social Interaction Simulations with One Million Agents",
+   "date": "2024-11-18",
+   "section": "V. Инфраструктура",
+   "arxiv": "2411.11581",
+   "url": "https://arxiv.org/abs/2411.11581"
+  },
+  {
+   "id": "agentsociety",
+   "title": "A Parallelized Framework for Simulating Large-Scale LLM Agents with Realistic Environments and Interactions (AgentSociety)",
+   "date": "2025-07-28",
+   "section": "V. Инфраструктура",
+   "arxiv": null,
+   "url": "https://aclanthology.org/2025.acl-industry.94/"
+  },
+  {
+   "id": "gasim",
+   "title": "GASim: A Graph-Accelerated Hybrid Framework for Social Simulation",
+   "date": "2026-07",
+   "section": "V. Инфраструктура",
+   "arxiv": null,
+   "url": "https://aclanthology.org/2026.acl-long.569/"
+  },
+  {
+   "id": "opencity",
+   "title": "OpenCity: A Scalable Platform to Simulate Urban Activities with Massive LLM Agents",
+   "date": "2024-10-11",
+   "section": "V. Инфраструктура",
+   "arxiv": "2410.21286",
+   "url": "https://arxiv.org/abs/2410.21286"
+  },
+  {
+   "id": "lmagent",
+   "title": "LMAgent: A Large-scale Multimodal Agents Society for Multi-user Simulation",
+   "date": "2024-12-12",
+   "section": "V. Инфраструктура",
+   "arxiv": "2412.09237",
+   "url": "https://arxiv.org/abs/2412.09237"
+  },
+  {
+   "id": "policysim",
+   "title": "PolicySim: An LLM-Based Agent Social Simulation Sandbox for Proactive Policy Optimization",
+   "date": "2026-04-13",
+   "section": "V. Инфраструктура",
+   "arxiv": null,
+   "url": "https://doi.org/10.1145/3774904.3792555"
+  },
+  {
+   "id": "attributing_emergence",
+   "title": "Attributing Emergence in Million-Agent Systems",
+   "date": "2026-05-12",
+   "section": "V. Инфраструктура",
+   "arxiv": "2605.11404",
+   "url": "https://arxiv.org/abs/2605.11404"
+  },
+  {
+   "id": "no_speaker",
+   "title": "Most LLM Conformity Needs No Speaker: Measuring the Speaker-Free Floor in Peer-Pressure Benchmarks",
+   "date": "2026-07-06",
+   "section": "VI. Методологические предупреждения",
+   "arxiv": "2607.05545",
+   "url": "https://arxiv.org/abs/2607.05545"
+  },
+  {
+   "id": "robustness_audits",
+   "title": "Stop Drawing Scientific Claims from LLM Social Simulations Without Robustness Audits",
+   "date": "2026-05-17",
+   "section": "VI. Методологические предупреждения",
+   "arxiv": "2605.18890",
+   "url": "https://arxiv.org/abs/2605.18890"
+  },
+  {
+   "id": "human_ai_consensus",
+   "title": "AI agents reshape consensus formation in human groups",
+   "date": "2026-09-02",
+   "section": "VI. Методологические предупреждения",
+   "arxiv": "2609.02122",
+   "url": "https://arxiv.org/abs/2609.02122"
+  },
+  {
+   "id": "braun_micromotors",
+   "title": "Phase coherence and disorder-induced wave propagation in micromotor arrays",
+   "date": "2026-08-11",
+   "section": "VII. Физические рои",
+   "arxiv": "2604.07080",
+   "url": "https://doi.org/10.1038/s41567-026-03409-x"
+  },
+  {
+   "id": "ceron_microrobots",
+   "title": "Fluidic torque–enabled object manipulation by microrobot collectives",
+   "date": "2026-02-27",
+   "section": "VII. Физические рои",
+   "arxiv": null,
+   "url": "https://doi.org/10.1126/sciadv.aea9947"
+  },
+  {
+   "id": "zakir_kilobots",
+   "title": "Bio-inspired decision making in robot swarms under biases",
+   "date": "2026-08-14",
+   "section": "VII. Физические рои",
+   "arxiv": null,
+   "url": "https://doi.org/10.1038/s41467-026-76408-4"
+  },
+  {
+   "id": "swarmworld",
+   "title": "SwarmWorld: Stigmergic technological evolution in societies of language-model agents",
+   "date": "2026-08-26",
+   "section": null,
+   "arxiv": null,
+   "url": "https://arxiv.org/html/2608.26081v1"
+  }
+ ]
+}

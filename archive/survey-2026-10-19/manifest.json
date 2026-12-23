@@ -1,0 +1,1558 @@
+{
+ "name": "survey-2026-10-19",
+ "what": "The detailed survey of 19 October 2026 as published: the page of each language, the former page addresses that forward to it, and every file those pages load or offer for download.",
+ "title": {
+  "ru": "Динамика роёв LLM-агентов: Масштабирование, координация и коллективное поведение",
+  "en": "On the Dynamics of LLM Agent Swarms: Scaling, Coordination, and Collective Behavior"
+ },
+ "edition_date": "2026-10-19",
+ "frozen_on": "2026-11-17",
+ "frozen_from": {
+  "commit": "315def03f9f0b838740259cb1d9eedf93d5d4d31",
+  "tree": "3e968bb22764ce47de8e26146f227af5cec530fb"
+ },
+ "rule": "Nothing in this folder is rewritten. scripts/build_site.py copies site/ from here into the built site and no longer renders these pages from content/. New derivatives of figures and recomputed charts get new paths.",
+ "site": [
+  {
+   "path": "assets/charts/dash_mechanisms_dark.png",
+   "bytes": 182182,
+   "sha256": "1676dd36151109ba75c237a789f3d8b7bd3098a6983186587e717124b5c42d57"
+  },
+  {
+   "path": "assets/charts/dash_mechanisms_en_dark.png",
+   "bytes": 172075,
+   "sha256": "9ef96fbd0b3cbcefb1156fdc1f38f21eddc2e2ac45791965a2a29c118c7611b9"
+  },
+  {
+   "path": "assets/charts/dash_mechanisms_en_light.png",
+   "bytes": 174948,
+   "sha256": "0c6fbbb7d6e32031d7ecaac15e0f68b237630fb166ac9c1033e5f7188b7d6e2e"
+  },
+  {
+   "path": "assets/charts/dash_mechanisms_ru_dark.png",
+   "bytes": 169940,
+   "sha256": "047ba3c6735794f53260b526292fa928d23a1e35827bdf8ab389b251a241770f"
+  },
+  {
+   "path": "assets/charts/dash_mechanisms_ru_light.png",
+   "bytes": 172906,
+   "sha256": "de4a072e1f738ea1a63c0a8a504a6128b967d7f00e3e0bf5360ddc88d4874ba8"
+  },
+  {
+   "path": "assets/charts/dash_models_dark.png",
+   "bytes": 98177,
+   "sha256": "2566958ad580d187c54278de349efff812f35670a1a0c6e7ee47a26f0a9c7d45"
+  },
+  {
+   "path": "assets/charts/dash_models_en_dark.png",
+   "bytes": 83798,
+   "sha256": "1ee5715fc6a889e832f022f30e4fd746578c4e8d6f9967b777d319451a02f541"
+  },
+  {
+   "path": "assets/charts/dash_models_en_light.png",
+   "bytes": 85551,
+   "sha256": "6397c85a75abbc209d5e7401250587b45ed08367ae6a80996faff8b242f70840"
+  },
+  {
+   "path": "assets/charts/dash_models_ru_dark.png",
+   "bytes": 87893,
+   "sha256": "a8dca684bec7d9153a3d3bfb9b0fa138f28dbe1b184c805fd98e45dc7a89e336"
+  },
+  {
+   "path": "assets/charts/dash_models_ru_light.png",
+   "bytes": 89635,
+   "sha256": "93351dd724fc3f1ff4a83ef6b00158d5592999c0a22caaf16f1d31ec442f0e32"
+  },
+  {
+   "path": "assets/charts/dash_orgs_dark.png",
+   "bytes": 121572,
+   "sha256": "b87530f021099048147d85cf5e58af91e3fc14b517e823803754d93db41a07b5"
+  },
+  {
+   "path": "assets/charts/dash_orgs_en_dark.png",
+   "bytes": 102211,
+   "sha256": "98367620a44e126fb8633939d7dd29f6111061224962945eb127bda01aa0d892"
+  },
+  {
+   "path": "assets/charts/dash_orgs_en_light.png",
+   "bytes": 104198,
+   "sha256": "270835c461907872608a1e76b5c5806111517817252d7e604968593a7c03f742"
+  },
+  {
+   "path": "assets/charts/dash_orgs_ru_dark.png",
+   "bytes": 108365,
+   "sha256": "68ba85f98d355fdbb11763fa925b724370dd1a9e1e8e05e2204e02e7e6cf1092"
+  },
+  {
+   "path": "assets/charts/dash_orgs_ru_light.png",
+   "bytes": 110630,
+   "sha256": "3f86577bb6f067794ce54373defa4bee31ee76d6a4ccc9834787c6623ebb6d23"
+  },
+  {
+   "path": "assets/charts/dash_scale_dark.png",
+   "bytes": 246226,
+   "sha256": "7bc9fb16c84645faa4c711cf6d1990e3292dcfecf62fd07c2217e93b68c1be2c"
+  },
+  {
+   "path": "assets/charts/dash_scale_en_dark.png",
+   "bytes": 220387,
+   "sha256": "92f346ddb9dd319383996758f94a87e7ae77a2e899b26924f5d27194305cb4a5"
+  },
+  {
+   "path": "assets/charts/dash_scale_en_light.png",
+   "bytes": 224646,
+   "sha256": "934b97ff343fa246d34c65618d2326ebe6caa8ca9084c655cf180ac1b4cfb85f"
+  },
+  {
+   "path": "assets/charts/dash_scale_ru_dark.png",
+   "bytes": 232210,
+   "sha256": "42fd1f8f229182cae65a60424cf865a4929550e5b4fad0966362972a67dd7d53"
+  },
+  {
+   "path": "assets/charts/dash_scale_ru_light.png",
+   "bytes": 237565,
+   "sha256": "2b2184bf0027a62d5f30eb45b980525fcaed45473482bf0679b54687fa8a5f28"
+  },
+  {
+   "path": "assets/charts/dash_timeline_dark.png",
+   "bytes": 65000,
+   "sha256": "e0d164a3d81e976303269291f4e738fd58316f29271ef9c23f44185988c2e980"
+  },
+  {
+   "path": "assets/charts/dash_timeline_en_dark.png",
+   "bytes": 67585,
+   "sha256": "3a8247b0040c7beee2cad786f50d2e2fa2beaa1cdbdcfa05b4cf0b98246c07d6"
+  },
+  {
+   "path": "assets/charts/dash_timeline_en_light.png",
+   "bytes": 69954,
+   "sha256": "173df37e6d2a0135a21f1762af41f7080bd2d496603ffd42862adabe94af0e38"
+  },
+  {
+   "path": "assets/charts/dash_timeline_ru_dark.png",
+   "bytes": 69075,
+   "sha256": "830f474e2093979bf6b645d76c42037691d17301475c5a9daefcfab806f5fbef"
+  },
+  {
+   "path": "assets/charts/dash_timeline_ru_light.png",
+   "bytes": 70816,
+   "sha256": "7db371bf25ce7b7db7c9c74efc84a3dac9b0bd1b355c773627c1a767a89d7b85"
+  },
+  {
+   "path": "assets/charts/dash_topics_dark.png",
+   "bytes": 195090,
+   "sha256": "088b8f9001393bd40b58da222f98e1c2d5fc8c0ec76c3d030a2f7b5e2b320e82"
+  },
+  {
+   "path": "assets/charts/dash_topics_en_dark.png",
+   "bytes": 170100,
+   "sha256": "55ab8609c2c9c5f16fcd3c0063b787f8cebb84c4339ab8daa7d7325f4a875dda"
+  },
+  {
+   "path": "assets/charts/dash_topics_en_light.png",
+   "bytes": 175033,
+   "sha256": "65b0133fa84234f3c02df95b2ed9dac8828b317733ae249cf406185318208eb8"
+  },
+  {
+   "path": "assets/charts/dash_topics_ru_dark.png",
+   "bytes": 177391,
+   "sha256": "2175414bbf4480ba2e656c6e4a9de912e8cca9c4ac1a4cdf7cb487ba736483ea"
+  },
+  {
+   "path": "assets/charts/dash_topics_ru_light.png",
+   "bytes": 182051,
+   "sha256": "913e160c259cffafee96ab7ed174c664d0e63d617d4e43a64c02913d9d346539"
+  },
+  {
+   "path": "assets/charts/web/dash_mechanisms_dark.png",
+   "bytes": 354887,
+   "sha256": "bb83c60007b0345084285a58863f815283906cb0bff7007b69a2dd560f9630b0"
+  },
+  {
+   "path": "assets/charts/web/dash_mechanisms_en_dark.png",
+   "bytes": 344864,
+   "sha256": "b5770e17179f3f530ba74755da137ba549053d07819827632f0d81641aa931be"
+  },
+  {
+   "path": "assets/charts/web/dash_mechanisms_en_light.png",
+   "bytes": 340444,
+   "sha256": "51353051e145828430147a8c45c123c3c8f6b32fb3c7444c868463cffbf1f287"
+  },
+  {
+   "path": "assets/charts/web/dash_mechanisms_ru_dark.png",
+   "bytes": 349050,
+   "sha256": "6da2a8b24d6da61aa666597c3e72fa22d3955ec61a23590c62da842a86972c30"
+  },
+  {
+   "path": "assets/charts/web/dash_mechanisms_ru_light.png",
+   "bytes": 346580,
+   "sha256": "9e938d1f1a088adf1af4a769dbc0f851ed0a3ecf7cfcbe07ae531f0f29f4addb"
+  },
+  {
+   "path": "assets/charts/web/dash_models_dark.png",
+   "bytes": 136565,
+   "sha256": "33efa641ffd3e96f644e35a749243aea5a89f5c130d4b1c1c6c9d47ff7269b45"
+  },
+  {
+   "path": "assets/charts/web/dash_models_en_dark.png",
+   "bytes": 119548,
+   "sha256": "3ed50f9fd95caa83f52996c940014d3497b08c79ffcd008b58babd835ef5fd34"
+  },
+  {
+   "path": "assets/charts/web/dash_models_en_light.png",
+   "bytes": 105137,
+   "sha256": "305345e8f0c1ce94015da09eb6c744aa7b0acd93ca77ae41e3c43ed57df8d3cc"
+  },
+  {
+   "path": "assets/charts/web/dash_models_ru_dark.png",
+   "bytes": 134302,
+   "sha256": "ac543e8d551b08a38bb14b3076cf940c83cfbe072d9ef423d0d55bb5163496ad"
+  },
+  {
+   "path": "assets/charts/web/dash_models_ru_light.png",
+   "bytes": 118782,
+   "sha256": "57e75ac58333419886c9d5ca259d0864ee9606d7d1c0c2d77e5eea68e58cda88"
+  },
+  {
+   "path": "assets/charts/web/dash_orgs_dark.png",
+   "bytes": 165994,
+   "sha256": "0971e7127636c7a3756271283835fd6868d4a04bb9e7512bdee66e491a2e987f"
+  },
+  {
+   "path": "assets/charts/web/dash_orgs_en_dark.png",
+   "bytes": 145604,
+   "sha256": "812dea2190086cb248d98d8cc41c2df190cc179dd7c31ce659cfdf04240d2739"
+  },
+  {
+   "path": "assets/charts/web/dash_orgs_en_light.png",
+   "bytes": 126670,
+   "sha256": "dafcfc81dd37a56530555d9e146f405328c3453511245d0e3868c79813e9ca12"
+  },
+  {
+   "path": "assets/charts/web/dash_orgs_ru_dark.png",
+   "bytes": 155114,
+   "sha256": "7074de97b01bb680b4565cea2eb8129692f9655aa18d86b473591a75ebf6c6d6"
+  },
+  {
+   "path": "assets/charts/web/dash_orgs_ru_light.png",
+   "bytes": 135787,
+   "sha256": "deda63a08ef7d9c88a8a8005750824ab8545509e8b0fed398d26f9d2483858df"
+  },
+  {
+   "path": "assets/charts/web/dash_scale_dark.png",
+   "bytes": 327507,
+   "sha256": "6d8e8ea43b4eda4a9ef2eda587c599b2e62d23554d585bf98f21e726374dba34"
+  },
+  {
+   "path": "assets/charts/web/dash_scale_en_dark.png",
+   "bytes": 301559,
+   "sha256": "a31473217488b05532a81c5ecb4728c67d8905e65d65143e5b533e4325618520"
+  },
+  {
+   "path": "assets/charts/web/dash_scale_en_light.png",
+   "bytes": 271388,
+   "sha256": "554a13053024052ee87d96e1d070f356c6b49b288f15d2741625ddf18a46a145"
+  },
+  {
+   "path": "assets/charts/web/dash_scale_ru_dark.png",
+   "bytes": 316245,
+   "sha256": "b16b5fc0c4da1d0b7cedd3f97a120e5ac64b41421ee5fd926376934945682ce5"
+  },
+  {
+   "path": "assets/charts/web/dash_scale_ru_light.png",
+   "bytes": 283425,
+   "sha256": "410ab3368c0de9c6af89b4aaa609a70e575069dc8eefd88517ccda18ba87e255"
+  },
+  {
+   "path": "assets/charts/web/dash_timeline_dark.png",
+   "bytes": 125911,
+   "sha256": "f9d55a8634588424ee980383cdb9a2da83cbff1a9260c0c16eaf542f69e1e273"
+  },
+  {
+   "path": "assets/charts/web/dash_timeline_en_dark.png",
+   "bytes": 117526,
+   "sha256": "a882bc027b58ed3cf259f7e8e162d3a7b1ae5fd9e8781d6bdc47795d34e95e17"
+  },
+  {
+   "path": "assets/charts/web/dash_timeline_en_light.png",
+   "bytes": 107568,
+   "sha256": "aaeb1157e1831771a0c49832c62bf50966701fe08caddd3a17a5f0944c38e540"
+  },
+  {
+   "path": "assets/charts/web/dash_timeline_ru_dark.png",
+   "bytes": 125984,
+   "sha256": "4bbfba24321c705e1d036daa059b5d52a624fca9fdab97b612fa8c8d33c6c194"
+  },
+  {
+   "path": "assets/charts/web/dash_timeline_ru_light.png",
+   "bytes": 116414,
+   "sha256": "84bd667b6065b74f0c614ea5f801d1fa41bf8225aed5bbf4d254c763011db37d"
+  },
+  {
+   "path": "assets/charts/web/dash_topics_dark.png",
+   "bytes": 234277,
+   "sha256": "d9bb8ec718ef25f8d52fe36dc6166571f3f52626ff6acf477b8ba08e937d1afa"
+  },
+  {
+   "path": "assets/charts/web/dash_topics_en_dark.png",
+   "bytes": 207925,
+   "sha256": "75e12b148560b79132de663eaab4b773a227fbfda74b28aba9efb9c1b97df8cb"
+  },
+  {
+   "path": "assets/charts/web/dash_topics_en_light.png",
+   "bytes": 197843,
+   "sha256": "c4a8bb08687bbf9a19693e26e61713a1719908a977c6287f17e437e2e736b199"
+  },
+  {
+   "path": "assets/charts/web/dash_topics_ru_dark.png",
+   "bytes": 216806,
+   "sha256": "6d8b947f9ef3dee946e7dc1473fa99eaf1ed81768efd09c7c2139f8d5b0d3693"
+  },
+  {
+   "path": "assets/charts/web/dash_topics_ru_light.png",
+   "bytes": 205526,
+   "sha256": "16ce20a056b837182c4c491f5b19600653d546c8f72fd9768db2d620cf7bd3a7"
+  },
+  {
+   "path": "assets/css/site.css",
+   "bytes": 127114,
+   "sha256": "f6b5356848a8785f1267da73ff7519dccaec2095ea6b46d7f10629cedd2d018c"
+  },
+  {
+   "path": "assets/favicon.svg",
+   "bytes": 244,
+   "sha256": "d3035d8f958c99365bf207f447351980b8863a86b5f23c9bf45d72db3e1a9d2c"
+  },
+  {
+   "path": "assets/figures/agensh-1024_fig1.png",
+   "bytes": 76776,
+   "sha256": "e3d6afb6a1efdfec776dd269f4ba51284797a79f7005234e08dde07fc9d3cb54"
+  },
+  {
+   "path": "assets/figures/agensh-1024_fig2.png",
+   "bytes": 103323,
+   "sha256": "35237ac3797df0c14353cc33d31eea18b7bd49c3a0842027c6435558dd1f5808"
+  },
+  {
+   "path": "assets/figures/ai-organizations_fig1.png",
+   "bytes": 198001,
+   "sha256": "cc502ebf28664be89210d325377bcaca529dcbba6d31eaf2bd7e4e884e935bb1"
+  },
+  {
+   "path": "assets/figures/anthropic-alignment-assessment-cyber_fig1.png",
+   "bytes": 86597,
+   "sha256": "5a287b6c2336917c2112d09946e3de1cdc5218eaa0a80560f85fe2a42181b52c"
+  },
+  {
+   "path": "assets/figures/anthropic-art-enzymes_fig1.png",
+   "bytes": 250911,
+   "sha256": "1eb409af8a04cf3429cedaa61ca95255c40153e9346853d2ed493b360bedcce9"
+  },
+  {
+   "path": "assets/figures/anthropic-c-compiler_fig2.png",
+   "bytes": 152454,
+   "sha256": "450783b1848c818d607fb688e30d905179785e4fcfd2adaf41cce43cfc695740"
+  },
+  {
+   "path": "assets/figures/anthropic-patterns_fig5.png",
+   "bytes": 115382,
+   "sha256": "51df82fceba7894c303aabb116315d4cf6627b8d7f050748694b57315535a88c"
+  },
+  {
+   "path": "assets/figures/artificial-hivemind_fig1.png",
+   "bytes": 438227,
+   "sha256": "03e0c98b7d0aa220f551c3e2cfa50cb64c15c821b8d84d28e3a020a6833c3a6c"
+  },
+  {
+   "path": "assets/figures/artificial-hivemind_fig5.png",
+   "bytes": 150663,
+   "sha256": "26958203d171e95d5acfe36b5d6e915cbff478dbc2353a1879fa600ba4abaef4"
+  },
+  {
+   "path": "assets/figures/attractor-states_fig1.png",
+   "bytes": 209609,
+   "sha256": "a84d26a63e7216decf825b07b079e85f77000701fe642eba1d680ee168d0cc2b"
+  },
+  {
+   "path": "assets/figures/attractor-states_fig4.png",
+   "bytes": 102951,
+   "sha256": "7244aae43c812ff80e803b69bca54ba2a6c406b229d82987c0845b5fc72527a1"
+  },
+  {
+   "path": "assets/figures/automated-w2s-researcher_fig3.png",
+   "bytes": 196125,
+   "sha256": "e377de79e21a45f82a88f333c5a375805494200cc6833330de8c47b4d1bbd74f"
+  },
+  {
+   "path": "assets/figures/automated-w2s-researcher_fig4.png",
+   "bytes": 193839,
+   "sha256": "6428a3132189260c5b1cfd86f442bbf3474ea10eb1300ce3abcefadd6a7827f3"
+  },
+  {
+   "path": "assets/figures/cursor-scaling_fig1.png",
+   "bytes": 29072,
+   "sha256": "aa677f041fe9dbb2a4de948b5f0a055b441d69e5fafbea1993f5e790dc388f15"
+  },
+  {
+   "path": "assets/figures/cursor-scaling_fig2.png",
+   "bytes": 35791,
+   "sha256": "53e6e8af9306266f0fc710538207eeb6e9cb5e2527e3c3538dedd9f9228e9d47"
+  },
+  {
+   "path": "assets/figures/deepmind-cheating-whistleblowing_fig1.png",
+   "bytes": 203540,
+   "sha256": "83385eeeccd2bdc059442cd335a023fa30cc46a908aabdfb99454763f19e347e"
+  },
+  {
+   "path": "assets/figures/flag-game_fig2_hires.png",
+   "bytes": 322518,
+   "sha256": "027aaa7f5f798bce0f5fbee9658a145377509c57171282345a5a202dba2fcd5a"
+  },
+  {
+   "path": "assets/figures/hf-incident-case_fig1.png",
+   "bytes": 385613,
+   "sha256": "e2c6234d04027586ec0425bec38895f1d57b31c3c8dad90772d4b081e31e0130"
+  },
+  {
+   "path": "assets/figures/hf-incident-case_fig2.png",
+   "bytes": 352882,
+   "sha256": "eec9ad53d248c08c71d07854ef42dd35ac32acdf7d63bd4bc2e80be0d9d91891"
+  },
+  {
+   "path": "assets/figures/kim-scaling-agent-systems_fig3.png",
+   "bytes": 87907,
+   "sha256": "5d1f401ad29b5b7ac82421fc23fe25eea91f799782b118f557d1c024b43adf1b"
+  },
+  {
+   "path": "assets/figures/kim-scaling-agent-systems_fig4.png",
+   "bytes": 82301,
+   "sha256": "aaf4e35ece0b822202709dc7001e9d09c33693054c66afe9d8cd5f25be6de965"
+  },
+  {
+   "path": "assets/figures/kimi-agent-swarm_fig3.png",
+   "bytes": 289276,
+   "sha256": "7db0c6c1482da518a426ba1f3c4c5511ea719f356dddcf8f10871df215a8b0f6"
+  },
+  {
+   "path": "assets/figures/mind-viruses_fig8.png",
+   "bytes": 97239,
+   "sha256": "0f4e2b5074ab0393c42abbfd52636e7ed8dce59cda6d12151be45c74d9eb1608"
+  },
+  {
+   "path": "assets/figures/mythos-preview-self-interactions_fig2.png",
+   "bytes": 263862,
+   "sha256": "8846d65756e3608b8eb73b2d4952e6f67dab75061529796e1d729d737e12406a"
+  },
+  {
+   "path": "assets/figures/okawa-biased-consensus_fig1.png",
+   "bytes": 188416,
+   "sha256": "7d18234464c367cd667e3b7c57f684fe77ebd125bde5d7a7c655ba0080820003"
+  },
+  {
+   "path": "assets/figures/okawa-biased-consensus_fig2.png",
+   "bytes": 253075,
+   "sha256": "08343b29237cddbf921fb22ab21d69bdfdd637500ce8782e1df481c325cd9961"
+  },
+  {
+   "path": "assets/figures/openai-navier-stokes_fig1.png",
+   "bytes": 49659,
+   "sha256": "37d888981cd958fd9465d64c5c9facc2eb9d514bdf04984912d7697ef1bd6d73"
+  },
+  {
+   "path": "assets/figures/opus5-card-multiagent_fig1.png",
+   "bytes": 222047,
+   "sha256": "bcec86545f5ecea6793074f800947a5b67cbe598eb6a168eb571340a423d7323"
+  },
+  {
+   "path": "assets/figures/opus55-card_fig1.png",
+   "bytes": 121895,
+   "sha256": "b18b4b548a79932b5c7b2cadccaf437ce7b1eba2aeacabe525cc4726f09b7dad"
+  },
+  {
+   "path": "assets/figures/opus55-card_fig3.png",
+   "bytes": 140597,
+   "sha256": "07740890f4d96cfb55e3152414af0c680dd120b67c00530c9d372125e71734e3"
+  },
+  {
+   "path": "assets/figures/opus55-card_fig5.png",
+   "bytes": 206728,
+   "sha256": "8b935da3a10d61d207b3a8680995e0799f63011b04f25bb2decd60cfdb3605db"
+  },
+  {
+   "path": "assets/figures/ord-swarm-scaling_fig3.png",
+   "bytes": 272686,
+   "sha256": "f6134896738471636710f6a4afac43bf485032070a629707083a7bc70a7a1446"
+  },
+  {
+   "path": "assets/figures/peer-preservation_fig1.png",
+   "bytes": 44106,
+   "sha256": "aff2c27c3a28860ce33879d572c1e49d301bd58cd32f0941775323ef1bf88867"
+  },
+  {
+   "path": "assets/figures/recursive-language-models_fig1.png",
+   "bytes": 100226,
+   "sha256": "0467e973dbaf9dc4b9162757b56256b9690e87adc81839295a51f84554c6514c"
+  },
+  {
+   "path": "assets/figures/recursive-language-models_fig4.png",
+   "bytes": 142478,
+   "sha256": "1f12125a2f44827060ff9ba9b7cc729cb4859594bf3e9d1ecc55c46069fbf27c"
+  },
+  {
+   "path": "assets/figures/sat-teams_fig1.png",
+   "bytes": 61286,
+   "sha256": "311a87a8214a43dcecc1eba7ad191eca5f50e7461a7e4f9754779b124f9ff71b"
+  },
+  {
+   "path": "assets/figures/sat-teams_fig2.png",
+   "bytes": 251929,
+   "sha256": "d45edddccd98fbc92013a2f72a2ef513bb16f6b4443f5022ab67c4f36f88b03a"
+  },
+  {
+   "path": "assets/figures/semantic-collapse_fig1.png",
+   "bytes": 461991,
+   "sha256": "a5645f02b32c0b0810614792c2d94ab8c96c0bf44908189a226d9cd491467718"
+  },
+  {
+   "path": "assets/figures/semantic-collapse_fig2.png",
+   "bytes": 558296,
+   "sha256": "971a8ad10ee1123dafd19b06b303193476664c7ddb8649dc01094950c3265f98"
+  },
+  {
+   "path": "assets/figures/shutdown-sabotage_fig3.png",
+   "bytes": 103308,
+   "sha256": "7959b6e25a6aa53226a42e5eabe0d554901f8f3bc1573117a4ddae3f1e089e68"
+  },
+  {
+   "path": "assets/figures/teams-hold-experts-back_fig1.png",
+   "bytes": 75506,
+   "sha256": "49a7a4d526c33e2ac04a8995eb84e4a61d21cb54045406f3ea4f2a64eddac76a"
+  },
+  {
+   "path": "assets/figures/teams-hold-experts-back_fig3.png",
+   "bytes": 57424,
+   "sha256": "4ab4804d78bd9d0648febaed6ba187fa2f89204b8005a7bbeb61d5cb68a0f981"
+  },
+  {
+   "path": "assets/figures/test-time-communication_fig1.png",
+   "bytes": 125200,
+   "sha256": "1e8f4f26b1394eed3ac0056780504334c7f4fe8497cf3c5cd1e70ca200da542d"
+  },
+  {
+   "path": "assets/figures/test-time-communication_fig3.png",
+   "bytes": 84584,
+   "sha256": "8176ddc0afcc7c9f4dc4af71667fc47ee03b7972941668dc6796ce1a7d0182b1"
+  },
+  {
+   "path": "assets/figures/web/agensh-1024_fig1.png",
+   "bytes": 151367,
+   "sha256": "4dbaff1d45a6d6ae6e63aba8ac997e4e06641fa445f6972bf69e1888a84b9bac"
+  },
+  {
+   "path": "assets/figures/web/agensh-1024_fig2.png",
+   "bytes": 194507,
+   "sha256": "25555029a9c4edb3ccdf66b5d3b6a137d1274c9e95a70b73f1fe82007d48a81c"
+  },
+  {
+   "path": "assets/figures/web/ai-organizations_fig1.png",
+   "bytes": 159661,
+   "sha256": "de30953002e2164154093fd6d20e20d33c5fb4b60e654ef121bcea01b250adfc"
+  },
+  {
+   "path": "assets/figures/web/anthropic-alignment-assessment-cyber_fig1.png",
+   "bytes": 172349,
+   "sha256": "e619368b5480e19da87c7dd54c525b4b216e5f65fddba8e760ef7a31ced75e7c"
+  },
+  {
+   "path": "assets/figures/web/anthropic-art-enzymes_fig1.png",
+   "bytes": 350027,
+   "sha256": "1d4e4dbf8befc43ad6f257f9edac3d44ee7f23e631718058f43d5e42559755c3"
+  },
+  {
+   "path": "assets/figures/web/anthropic-c-compiler_fig2.png",
+   "bytes": 398027,
+   "sha256": "5d41a4453506bb7efe81333d43d90f3fd5cf4923692211df611029d3860d6c4d"
+  },
+  {
+   "path": "assets/figures/web/anthropic-patterns_fig5.png",
+   "bytes": 99301,
+   "sha256": "a01ce60dd30f4acfe90c69481ed0deaa08e47067aa085f4171d83867bb1abf2b"
+  },
+  {
+   "path": "assets/figures/web/artificial-hivemind_fig5.png",
+   "bytes": 299116,
+   "sha256": "894461bf18900c54bb83432d0ab6ac5b6c3da56c30f6d7e5bf7f05d3b291a02b"
+  },
+  {
+   "path": "assets/figures/web/attractor-states_fig4.png",
+   "bytes": 196623,
+   "sha256": "73dea6149e0f2d10d40c0923b10c0a034a17708e8857e2d05fc00fc920d1cd54"
+  },
+  {
+   "path": "assets/figures/web/automated-w2s-researcher_fig3.png",
+   "bytes": 216226,
+   "sha256": "faf1ba9877c6724a7c8fda467d0922aa66f31590618f5cb9b39b29c7bda64964"
+  },
+  {
+   "path": "assets/figures/web/cursor-scaling_fig1.png",
+   "bytes": 70608,
+   "sha256": "29a60274992d1d34d8c60cbb60e54e0a877e10c4e90741e2e1712a2c10ef1a31"
+  },
+  {
+   "path": "assets/figures/web/cursor-scaling_fig2.png",
+   "bytes": 73427,
+   "sha256": "3d3c5a414bfe22ee83243c6a82d9ac15c19fa68f0f49706c176d686c88acc774"
+  },
+  {
+   "path": "assets/figures/web/deepmind-cheating-whistleblowing_fig1.png",
+   "bytes": 392386,
+   "sha256": "ac487971010ff4d8312d918e07860364c19a2ea95348f85dfe8aee1e0a835df2"
+  },
+  {
+   "path": "assets/figures/web/flag-game_fig2_hires.png",
+   "bytes": 280312,
+   "sha256": "41c7f98984e4b248798e4f5d020da6259240b8d207ae14aa01c9f3929fd504ca"
+  },
+  {
+   "path": "assets/figures/web/hf-incident-case_fig1.png",
+   "bytes": 495842,
+   "sha256": "be649073f31f7f3234cf03dbacc29c0e4e34fb8e23113d4c374ad749639da253"
+  },
+  {
+   "path": "assets/figures/web/hf-incident-case_fig2.png",
+   "bytes": 386646,
+   "sha256": "92b56327da33d7abe2d96ceaabb8e1bd273cec639f9814c4b018560691634ee2"
+  },
+  {
+   "path": "assets/figures/web/kim-scaling-agent-systems_fig3.png",
+   "bytes": 188771,
+   "sha256": "466f7a97f5ff3fd3c942dbf7fa54ef34f119b5d3852215b2cd045b710d289e0a"
+  },
+  {
+   "path": "assets/figures/web/kim-scaling-agent-systems_fig4.png",
+   "bytes": 181730,
+   "sha256": "c7bbd014c022133ca3906e2c10bfc7db6de019ce47264414baf21c11d04a7d80"
+  },
+  {
+   "path": "assets/figures/web/kimi-agent-swarm_fig3.png",
+   "bytes": 351915,
+   "sha256": "971aa6a3c9bd001f6048fcca425338a1aa6bc9a12e87c2ea782e9f44ce873beb"
+  },
+  {
+   "path": "assets/figures/web/mind-viruses_fig8.png",
+   "bytes": 159824,
+   "sha256": "386afe8e6f8d5fe5cbcc36d857ee3c6f5876c6e77bca44699a62248be08413bf"
+  },
+  {
+   "path": "assets/figures/web/mythos-preview-self-interactions_fig2.png",
+   "bytes": 201803,
+   "sha256": "3b8b4f4fb19aa8a7aef0624d660544b9271c0170c7aef9cd51a4907de186bed5"
+  },
+  {
+   "path": "assets/figures/web/okawa-biased-consensus_fig1.png",
+   "bytes": 219440,
+   "sha256": "726c1688970e737059dfdf051233b20a677c40d2d0ad7b57fc896fcad816aab5"
+  },
+  {
+   "path": "assets/figures/web/okawa-biased-consensus_fig2.png",
+   "bytes": 294226,
+   "sha256": "3db2c9dbdadce00ae342fbb5205d328c503d8cd047092dbdb331afecedd930c1"
+  },
+  {
+   "path": "assets/figures/web/opus5-card-multiagent_fig1.png",
+   "bytes": 318181,
+   "sha256": "abe52ccf488069271db0ccba4f878cc9ff4fc79c3dbc4fffecdea24cc2c3ff1b"
+  },
+  {
+   "path": "assets/figures/web/opus55-card_fig1.png",
+   "bytes": 178466,
+   "sha256": "12a16f50936dc250fa5ca53fdca8a3b26368b6f9dc068a4327bd492425b686d6"
+  },
+  {
+   "path": "assets/figures/web/opus55-card_fig3.png",
+   "bytes": 198957,
+   "sha256": "13397c91aa0e693fbf60ce559acdf057195a4523b5cfb693b7cf8620f55699de"
+  },
+  {
+   "path": "assets/figures/web/opus55-card_fig5.png",
+   "bytes": 274942,
+   "sha256": "8725a6c1dff1c58655f256fadd15074f933e03fb91f74481ad8e3296ebad9a69"
+  },
+  {
+   "path": "assets/figures/web/recursive-language-models_fig1.png",
+   "bytes": 197248,
+   "sha256": "df6d5495fb2507d09792d47623dbd271c9b9d0dd9ae7391d8480f0f864374484"
+  },
+  {
+   "path": "assets/figures/web/sat-teams_fig1.png",
+   "bytes": 119282,
+   "sha256": "fc146a4b58fa4d9e97bdce5800cba6dc3621583f2ff54a4bde4b35e03a2ac533"
+  },
+  {
+   "path": "assets/figures/web/sat-teams_fig2.png",
+   "bytes": 476765,
+   "sha256": "53b0e10e276b42cfed1c976f873443b93610966da0da457589104ebc7f878525"
+  },
+  {
+   "path": "assets/figures/web/semantic-collapse_fig1.png",
+   "bytes": 476685,
+   "sha256": "b20146e897367db4452b056fdc835266f5809043f1cc888df0d67a1cb081cbc2"
+  },
+  {
+   "path": "assets/figures/web/semantic-collapse_fig2.png",
+   "bytes": 479790,
+   "sha256": "e83cac125d84164a8fe41546df1b894e3364258e2c5a553f25e5f8998c9746fc"
+  },
+  {
+   "path": "assets/figures/web/shutdown-sabotage_fig3.png",
+   "bytes": 145894,
+   "sha256": "af33755789ec999cd556c760f26872bc7a087902988497e108bcbe9b11b4460f"
+  },
+  {
+   "path": "assets/figures/web/test-time-communication_fig1.png",
+   "bytes": 196163,
+   "sha256": "c691a96982ae4b7e5365e8ada2982e9263321b1c1eb4ae4b95dad7dd71ba89a8"
+  },
+  {
+   "path": "assets/figures/web/test-time-communication_fig3.png",
+   "bytes": 152208,
+   "sha256": "378b55411ce11116dc169236a44fb8e17dda225d38b71f7b7eeaf5d8944cc6af"
+  },
+  {
+   "path": "assets/figures/web/wiki-copying_fig1.png",
+   "bytes": 215585,
+   "sha256": "52d199651856fe6f7d6d04eea44b059f6d12bed93cb479f3dea664f13bf5ba19"
+  },
+  {
+   "path": "assets/figures/web/wiki-copying_fig4.png",
+   "bytes": 208762,
+   "sha256": "a38e0e1f5242ee1dd0cbe88f4605203bec09dbb48d6e15fac2a66d371b8feee7"
+  },
+  {
+   "path": "assets/figures/wiki-copying_fig1.png",
+   "bytes": 173823,
+   "sha256": "0020ba140e5b0991eb3c83d6960c3582d241a6b147b82223f714c1414c6af88d"
+  },
+  {
+   "path": "assets/figures/wiki-copying_fig4.png",
+   "bytes": 131765,
+   "sha256": "40fde6c58315eb221bc41c21ce2ba44f44bf2c29e9f4caa156443883b10b479e"
+  },
+  {
+   "path": "assets/js/scenes.js",
+   "bytes": 47010,
+   "sha256": "863992d88a70cb063d61afa79690c06c5fb446eef3e9d462469592d5a149d948"
+  },
+  {
+   "path": "assets/js/site.js",
+   "bytes": 26395,
+   "sha256": "8bdebfd69baf0faf7439b2c4e57353cd785917c816d4e7d70058d24c99f49b54"
+  },
+  {
+   "path": "assets/js/story.js",
+   "bytes": 6173,
+   "sha256": "9a4910973716f4315f2874a8af5938a3c48191d385d16798a61db781435b7b32"
+  },
+  {
+   "path": "data/catalogue-2026-10-19.json",
+   "bytes": 567724,
+   "sha256": "ce19734378180213378d4edeb4f63478ff3bacc32990c16585bb2c97217d6b9a"
+  },
+  {
+   "path": "data/references-2026-10-19.bib",
+   "bytes": 105261,
+   "sha256": "fc8b6fceb090dbd87a561d4f3248d2327cd8450ff09dab03edb37b307ce0ce2c"
+  },
+  {
+   "path": "data/works.bib",
+   "bytes": 101750,
+   "sha256": "350374c287d182855a0d89bcf8cffd004906e8fdcfbe7135ffdec5aef6f9f460"
+  },
+  {
+   "path": "data/works.json",
+   "bytes": 510779,
+   "sha256": "cf491351f3683f72cb1bd79fdf2bcba3075fcadda00e173123fd88cdbc761c71"
+  },
+  {
+   "path": "en/about.html",
+   "bytes": 1841,
+   "sha256": "f39e696196faab26ed277c2a9496552e037a4e86d75b7e6d500964a9b1f78fec"
+  },
+  {
+   "path": "en/atlas.html",
+   "bytes": 48356,
+   "sha256": "807b93bd094a1fb59e7e1f3ab5eda78b2239d12e130ac6c658429bbed2cf61bd"
+  },
+  {
+   "path": "en/ch01.html",
+   "bytes": 3651,
+   "sha256": "e40026595d43bbe61a3cb4c4b75539662ef57f82dd1252e126269c80193b6a1a"
+  },
+  {
+   "path": "en/ch02.html",
+   "bytes": 1942,
+   "sha256": "eb58844bbe7b61afcba7daf15d03704d09c91024279d90b593801fabeb7fe1e8"
+  },
+  {
+   "path": "en/ch03.html",
+   "bytes": 7696,
+   "sha256": "7253601128ae5e87e925db5270acd6e55fdfd067bdb4085edf85bc4102a27047"
+  },
+  {
+   "path": "en/ch04.html",
+   "bytes": 12195,
+   "sha256": "94b73dcb1247d8fb196d81bba5fd8c028ffb42ad62cab52f216fd348be17a4e4"
+  },
+  {
+   "path": "en/ch05.html",
+   "bytes": 9794,
+   "sha256": "41809e23c05fc0f6d318178c2806a64236c662b0974b466d72a4b8ee1d5ae571"
+  },
+  {
+   "path": "en/ch06.html",
+   "bytes": 7834,
+   "sha256": "ed649594e6f06735f2b115666f268f4db246cee2ba22dcb2f40bdafdf95ff475"
+  },
+  {
+   "path": "en/ch07.html",
+   "bytes": 13462,
+   "sha256": "4aae75ac213022a2dd89fade78d173feea0ec87d07b4d4018df4f13fc19c1679"
+  },
+  {
+   "path": "en/ch08.html",
+   "bytes": 10794,
+   "sha256": "40ceb9b796bb8461f4155c72dd47d7b7248183f8b15b221e8968087b224881ad"
+  },
+  {
+   "path": "en/ch09.html",
+   "bytes": 8097,
+   "sha256": "eb1f60e1c16e9b67e36b72c24ae97c67847a435fad1f701b5011f127d6298586"
+  },
+  {
+   "path": "en/ch10.html",
+   "bytes": 6926,
+   "sha256": "edc0fbf132733804e285ef5fb2cacf0a852920784c460684381427b4ac52130b"
+  },
+  {
+   "path": "en/ch11.html",
+   "bytes": 1286,
+   "sha256": "5d59985a29728403fe04e85788fd79b9874918d16b264c5381051a5c4315f57c"
+  },
+  {
+   "path": "en/full.html",
+   "bytes": 69401,
+   "sha256": "026aa3577f63ac6fa4c90be41f6080192a43ca3206640c1122a03407dd3499bb"
+  },
+  {
+   "path": "en/glossary.html",
+   "bytes": 1289,
+   "sha256": "cc8832c191f0cfdfd73d2ec40ace2cd5d12fc8ad4dd614a9d35804353d5792dd"
+  },
+  {
+   "path": "en/sources.html",
+   "bytes": 48626,
+   "sha256": "c2d11c31afdf7ea0e49fe78f3c485bb04fac6f087e7bf72e970172da316f3617"
+  },
+  {
+   "path": "en/survey-2026-10-19.html",
+   "bytes": 1748386,
+   "sha256": "d9a4f067ab2e2586bcb23622a351110edcde24fc9a9ea0e4102797f4ab1e7e48"
+  },
+  {
+   "path": "ru/about.html",
+   "bytes": 2056,
+   "sha256": "e87ab0b4761aec89b3b487209b8dcc0562359212fe854d2bbe6f57ac42d3c6be"
+  },
+  {
+   "path": "ru/atlas.html",
+   "bytes": 49181,
+   "sha256": "527aef8a1618d3370e57665bb6433c5a9df79523152443d950baf23bef951ffc"
+  },
+  {
+   "path": "ru/ch01.html",
+   "bytes": 4093,
+   "sha256": "de951204bcee2dc077b736049c4a76c09f64ceb998923aa52b065fe1487657cb"
+  },
+  {
+   "path": "ru/ch02.html",
+   "bytes": 2092,
+   "sha256": "12bdca187f48ca863a861473f77ef172139026285eda6e8ed2229662cc94cdea"
+  },
+  {
+   "path": "ru/ch03.html",
+   "bytes": 8457,
+   "sha256": "b10f10b5c81d58d288a364cacddd6dcb42dbd63a57907ee4f3e4d9ae35d833bb"
+  },
+  {
+   "path": "ru/ch04.html",
+   "bytes": 13113,
+   "sha256": "4aaf507637b2c73cfc6131d065cfe90d6ebc2fc29202d5e5e600baf5159381e5"
+  },
+  {
+   "path": "ru/ch05.html",
+   "bytes": 10443,
+   "sha256": "41b1da7280f96424de356d009e4e942d00b62054ee9dce1259bc528fd9be3532"
+  },
+  {
+   "path": "ru/ch06.html",
+   "bytes": 8290,
+   "sha256": "ea5d167f8104d97a8ec0ed8d0fbb5d5934e4d6c679e790e2d779ff9197203bb5"
+  },
+  {
+   "path": "ru/ch07.html",
+   "bytes": 14062,
+   "sha256": "5bedd6a17215ce2e0cea02a2340d4b241b0d956698eaa99ece28a4e365f00327"
+  },
+  {
+   "path": "ru/ch08.html",
+   "bytes": 11555,
+   "sha256": "2a9d0c78d7607d99f188a28caebb748e9526f737e4beebbfa32fec6cc4fa0a6b"
+  },
+  {
+   "path": "ru/ch09.html",
+   "bytes": 8521,
+   "sha256": "9d5a866097e1059932fb242629eba497172f08a2f05a48e5a242f4a4e3c2b25f"
+  },
+  {
+   "path": "ru/ch10.html",
+   "bytes": 7353,
+   "sha256": "7135ec005ddc2e6d4da2d0829b3ed3531235cc0a9aa51057f3402fdd407b652c"
+  },
+  {
+   "path": "ru/ch11.html",
+   "bytes": 1411,
+   "sha256": "7247d5d1d53bdd87f55dc3351130d688c7d193e4851424f38d06ef0005b3d840"
+  },
+  {
+   "path": "ru/full.html",
+   "bytes": 73830,
+   "sha256": "228be61d53cc671f07d023e0f78872d2b39376c133763837b5b1a48e384c0cc9"
+  },
+  {
+   "path": "ru/glossary.html",
+   "bytes": 1398,
+   "sha256": "0c30eb14f8b70ae85f5a7a73e27d4345a799d9b1210658898b8f6f59150d5970"
+  },
+  {
+   "path": "ru/sources.html",
+   "bytes": 49455,
+   "sha256": "a8de2ee791daa9a92c9f4ea7db8f791261dcd24c1c32a17f2c046c545f37e831"
+  },
+  {
+   "path": "ru/survey-2026-10-19.html",
+   "bytes": 2157446,
+   "sha256": "de088f220631650125a4b0b6052ad59bcc49d9b4fad5ce12585cfe75e4395f89"
+  }
+ ],
+ "content": [
+  {
+   "path": "FORMAT.md",
+   "bytes": 9150,
+   "sha256": "e2d1797be78765b95533442410de5dc3f108bbb1f59fc5f1d1d5173d6f93ca5a"
+  },
+  {
+   "path": "en/about.md",
+   "bytes": 5301,
+   "sha256": "76698807c6308544c6aa6aca0975ed0645aa9864f857ce488c31856113e57efc"
+  },
+  {
+   "path": "en/atlas.md",
+   "bytes": 877,
+   "sha256": "57cd7de1db9ec4d0fdb5f1ed5fee217b73e3fda621e957152c5cb34b8d301300"
+  },
+  {
+   "path": "en/ch01.md",
+   "bytes": 16642,
+   "sha256": "a1a9e720b3e46606b46b2188426e2e8fd7209c18e9c24c8e61cb3262285dbac3"
+  },
+  {
+   "path": "en/ch02.md",
+   "bytes": 22003,
+   "sha256": "0a7d0d330f0a4b541659866ead4c3f32ed1e28fa3a3a1419c846e3b0918d9023"
+  },
+  {
+   "path": "en/ch03.md",
+   "bytes": 29026,
+   "sha256": "a1e79dc638867e65cb07c96d2a7cf24cd0876d03bbaa65124971b3b85264e06b"
+  },
+  {
+   "path": "en/ch04.md",
+   "bytes": 60389,
+   "sha256": "b6b820f94fd62969aea6485f04786f02ca89663ee3cb922f182eb960b0532b9a"
+  },
+  {
+   "path": "en/ch05.md",
+   "bytes": 51195,
+   "sha256": "1ab8a50369348a48f22126d8bff13376ef188090cab06cfe51ccbce9c75fa49b"
+  },
+  {
+   "path": "en/ch06.md",
+   "bytes": 40441,
+   "sha256": "c9e2a025a6b04a805a6d79e700f08585b4832075de54b2ce8ccb0b812c7d5504"
+  },
+  {
+   "path": "en/ch07.md",
+   "bytes": 55385,
+   "sha256": "795607ace1ae23d9c42261c885dce7e8837516a66805144142e57250a58e8157"
+  },
+  {
+   "path": "en/ch08.md",
+   "bytes": 48062,
+   "sha256": "ea74e1fd2d837903e65a863045d24157d361b4be210fd67e5f8dd3f316e043df"
+  },
+  {
+   "path": "en/ch09.md",
+   "bytes": 42588,
+   "sha256": "a7156aac610e57423e3b312f2195786c7cef3c3ebe7c1b8faff84fb78ce8eca3"
+  },
+  {
+   "path": "en/ch10.md",
+   "bytes": 34989,
+   "sha256": "036d9e352f7a333d718cb6ef920d6709f7c8e55fa458daa726bbfb1682c70675"
+  },
+  {
+   "path": "en/ch11.md",
+   "bytes": 7172,
+   "sha256": "4b760460701ff6bc758c7efb6c75fe69355c0ee3102663f44ba2dfcd5ab3e228"
+  },
+  {
+   "path": "en/glossary.md",
+   "bytes": 3652,
+   "sha256": "c301733194a6c9c8889bd38c096dac202980169fd3c7585acdfd2babbe54e286"
+  },
+  {
+   "path": "en/index.md",
+   "bytes": 8169,
+   "sha256": "be8e575546bada23ab22a9f220c602a233055c92fddcc3104ed1275ff582d64f"
+  },
+  {
+   "path": "en/sources.md",
+   "bytes": 927,
+   "sha256": "fca3ad11067067ccff7cdc6806e105e04a61361cf611f73ebff97e43965873a7"
+  },
+  {
+   "path": "ru/about.md",
+   "bytes": 7863,
+   "sha256": "32989859259ab9525b462a41d29bf9082fa4d5651b54d1c99917265bc982917b"
+  },
+  {
+   "path": "ru/atlas.md",
+   "bytes": 1405,
+   "sha256": "0760eb7e048845adb6937e12164f56823ceb215b87442e64bbb6010dd0abe352"
+  },
+  {
+   "path": "ru/ch01.md",
+   "bytes": 26072,
+   "sha256": "3cd326741fc5f7609547559347b757da434b645fa83b91982bf0b45c794007af"
+  },
+  {
+   "path": "ru/ch02.md",
+   "bytes": 30932,
+   "sha256": "abd005ea0a8a92a07ec7fccc72f16a6e84622bd2ce965a63502c248a2504f6e2"
+  },
+  {
+   "path": "ru/ch03.md",
+   "bytes": 44405,
+   "sha256": "5639aef3b04a23443102a3a34285e33a2a437f7d6008dedcc93ab2da429a64fd"
+  },
+  {
+   "path": "ru/ch04.md",
+   "bytes": 92704,
+   "sha256": "ddf4d0f16f382d1d8a9550bca5b9b664a613bbede18720eb5adf2a6548aadebc"
+  },
+  {
+   "path": "ru/ch05.md",
+   "bytes": 80266,
+   "sha256": "98e2a5621154828f188703d6758ff085caa715303b492d3b28e1d723dff3acd3"
+  },
+  {
+   "path": "ru/ch06.md",
+   "bytes": 60406,
+   "sha256": "8ef6517e4f9bbbd5c5eb159ab47a3d16fc26e29b7a496f82359245c13492ade3"
+  },
+  {
+   "path": "ru/ch07.md",
+   "bytes": 85532,
+   "sha256": "5b657b22e17b76a7dce412ccef8972cce5290bc3eeed0c2e31ba525733096298"
+  },
+  {
+   "path": "ru/ch08.md",
+   "bytes": 72791,
+   "sha256": "4951e4add02750fc4dfae108d20ca5d29845c51e1cdcb8de31328d6c12c177fb"
+  },
+  {
+   "path": "ru/ch09.md",
+   "bytes": 64240,
+   "sha256": "5c14ee101feb6987ba557ac29def3d220046fadc50e5bdc8f7dabaa2cb81a918"
+  },
+  {
+   "path": "ru/ch10.md",
+   "bytes": 52642,
+   "sha256": "4cc1947bc4bda0f07975e744714d0d75e05ee2e2d1a5111505cab09ed1709414"
+  },
+  {
+   "path": "ru/ch11.md",
+   "bytes": 11455,
+   "sha256": "a231d0918da258163446aacc0a051496eef592d691f3284ff36a796e11e9fd57"
+  },
+  {
+   "path": "ru/glossary.md",
+   "bytes": 6076,
+   "sha256": "9197729b9b8cb3a83328922946f96b804cd5e4e51432e5c4b05c86936298a0a4"
+  },
+  {
+   "path": "ru/index.md",
+   "bytes": 13799,
+   "sha256": "25107d6dee6c62affdaa83cd41f1b198e1507a26a172547eb597933b3c5ced54"
+  },
+  {
+   "path": "ru/sources.md",
+   "bytes": 1531,
+   "sha256": "4f7f3c945b69bf085012fb53cee3d1082497f9dd3d9143ef45e3eeb3bae28c6c"
+  }
+ ],
+ "originals": [
+  {
+   "path": "assets/figures/agensh-1024_fig1.png",
+   "bytes": 76776,
+   "sha256": "e3d6afb6a1efdfec776dd269f4ba51284797a79f7005234e08dde07fc9d3cb54"
+  },
+  {
+   "path": "assets/figures/agensh-1024_fig2.png",
+   "bytes": 103323,
+   "sha256": "35237ac3797df0c14353cc33d31eea18b7bd49c3a0842027c6435558dd1f5808"
+  },
+  {
+   "path": "assets/figures/ai-organizations_fig1.png",
+   "bytes": 198001,
+   "sha256": "cc502ebf28664be89210d325377bcaca529dcbba6d31eaf2bd7e4e884e935bb1"
+  },
+  {
+   "path": "assets/figures/anthropic-alignment-assessment-cyber_fig1.png",
+   "bytes": 86597,
+   "sha256": "5a287b6c2336917c2112d09946e3de1cdc5218eaa0a80560f85fe2a42181b52c"
+  },
+  {
+   "path": "assets/figures/anthropic-art-enzymes_fig1.png",
+   "bytes": 250911,
+   "sha256": "1eb409af8a04cf3429cedaa61ca95255c40153e9346853d2ed493b360bedcce9"
+  },
+  {
+   "path": "assets/figures/anthropic-c-compiler_fig2.png",
+   "bytes": 152454,
+   "sha256": "450783b1848c818d607fb688e30d905179785e4fcfd2adaf41cce43cfc695740"
+  },
+  {
+   "path": "assets/figures/anthropic-patterns_fig5.png",
+   "bytes": 115382,
+   "sha256": "51df82fceba7894c303aabb116315d4cf6627b8d7f050748694b57315535a88c"
+  },
+  {
+   "path": "assets/figures/artificial-hivemind_fig1.png",
+   "bytes": 438227,
+   "sha256": "03e0c98b7d0aa220f551c3e2cfa50cb64c15c821b8d84d28e3a020a6833c3a6c"
+  },
+  {
+   "path": "assets/figures/artificial-hivemind_fig5.png",
+   "bytes": 150663,
+   "sha256": "26958203d171e95d5acfe36b5d6e915cbff478dbc2353a1879fa600ba4abaef4"
+  },
+  {
+   "path": "assets/figures/attractor-states_fig1.png",
+   "bytes": 209609,
+   "sha256": "a84d26a63e7216decf825b07b079e85f77000701fe642eba1d680ee168d0cc2b"
+  },
+  {
+   "path": "assets/figures/attractor-states_fig4.png",
+   "bytes": 102951,
+   "sha256": "7244aae43c812ff80e803b69bca54ba2a6c406b229d82987c0845b5fc72527a1"
+  },
+  {
+   "path": "assets/figures/automated-w2s-researcher_fig3.png",
+   "bytes": 196125,
+   "sha256": "e377de79e21a45f82a88f333c5a375805494200cc6833330de8c47b4d1bbd74f"
+  },
+  {
+   "path": "assets/figures/automated-w2s-researcher_fig4.png",
+   "bytes": 193839,
+   "sha256": "6428a3132189260c5b1cfd86f442bbf3474ea10eb1300ce3abcefadd6a7827f3"
+  },
+  {
+   "path": "assets/figures/cursor-scaling_fig1.png",
+   "bytes": 29072,
+   "sha256": "aa677f041fe9dbb2a4de948b5f0a055b441d69e5fafbea1993f5e790dc388f15"
+  },
+  {
+   "path": "assets/figures/cursor-scaling_fig2.png",
+   "bytes": 35791,
+   "sha256": "53e6e8af9306266f0fc710538207eeb6e9cb5e2527e3c3538dedd9f9228e9d47"
+  },
+  {
+   "path": "assets/figures/deepmind-cheating-whistleblowing_fig1.png",
+   "bytes": 203540,
+   "sha256": "83385eeeccd2bdc059442cd335a023fa30cc46a908aabdfb99454763f19e347e"
+  },
+  {
+   "path": "assets/figures/flag-game_fig2_hires.png",
+   "bytes": 322518,
+   "sha256": "027aaa7f5f798bce0f5fbee9658a145377509c57171282345a5a202dba2fcd5a"
+  },
+  {
+   "path": "assets/figures/hf-incident-case_fig1.png",
+   "bytes": 385613,
+   "sha256": "e2c6234d04027586ec0425bec38895f1d57b31c3c8dad90772d4b081e31e0130"
+  },
+  {
+   "path": "assets/figures/hf-incident-case_fig2.png",
+   "bytes": 352882,
+   "sha256": "eec9ad53d248c08c71d07854ef42dd35ac32acdf7d63bd4bc2e80be0d9d91891"
+  },
+  {
+   "path": "assets/figures/kim-scaling-agent-systems_fig3.png",
+   "bytes": 87907,
+   "sha256": "5d1f401ad29b5b7ac82421fc23fe25eea91f799782b118f557d1c024b43adf1b"
+  },
+  {
+   "path": "assets/figures/kim-scaling-agent-systems_fig4.png",
+   "bytes": 82301,
+   "sha256": "aaf4e35ece0b822202709dc7001e9d09c33693054c66afe9d8cd5f25be6de965"
+  },
+  {
+   "path": "assets/figures/kimi-agent-swarm_fig3.png",
+   "bytes": 289276,
+   "sha256": "7db0c6c1482da518a426ba1f3c4c5511ea719f356dddcf8f10871df215a8b0f6"
+  },
+  {
+   "path": "assets/figures/mind-viruses_fig8.png",
+   "bytes": 97239,
+   "sha256": "0f4e2b5074ab0393c42abbfd52636e7ed8dce59cda6d12151be45c74d9eb1608"
+  },
+  {
+   "path": "assets/figures/mythos-preview-self-interactions_fig2.png",
+   "bytes": 263862,
+   "sha256": "8846d65756e3608b8eb73b2d4952e6f67dab75061529796e1d729d737e12406a"
+  },
+  {
+   "path": "assets/figures/okawa-biased-consensus_fig1.png",
+   "bytes": 188416,
+   "sha256": "7d18234464c367cd667e3b7c57f684fe77ebd125bde5d7a7c655ba0080820003"
+  },
+  {
+   "path": "assets/figures/okawa-biased-consensus_fig2.png",
+   "bytes": 253075,
+   "sha256": "08343b29237cddbf921fb22ab21d69bdfdd637500ce8782e1df481c325cd9961"
+  },
+  {
+   "path": "assets/figures/openai-navier-stokes_fig1.png",
+   "bytes": 49659,
+   "sha256": "37d888981cd958fd9465d64c5c9facc2eb9d514bdf04984912d7697ef1bd6d73"
+  },
+  {
+   "path": "assets/figures/opus5-card-multiagent_fig1.png",
+   "bytes": 222047,
+   "sha256": "bcec86545f5ecea6793074f800947a5b67cbe598eb6a168eb571340a423d7323"
+  },
+  {
+   "path": "assets/figures/opus55-card_fig1.png",
+   "bytes": 121895,
+   "sha256": "b18b4b548a79932b5c7b2cadccaf437ce7b1eba2aeacabe525cc4726f09b7dad"
+  },
+  {
+   "path": "assets/figures/opus55-card_fig3.png",
+   "bytes": 140597,
+   "sha256": "07740890f4d96cfb55e3152414af0c680dd120b67c00530c9d372125e71734e3"
+  },
+  {
+   "path": "assets/figures/opus55-card_fig5.png",
+   "bytes": 206728,
+   "sha256": "8b935da3a10d61d207b3a8680995e0799f63011b04f25bb2decd60cfdb3605db"
+  },
+  {
+   "path": "assets/figures/ord-swarm-scaling_fig3.png",
+   "bytes": 272686,
+   "sha256": "f6134896738471636710f6a4afac43bf485032070a629707083a7bc70a7a1446"
+  },
+  {
+   "path": "assets/figures/peer-preservation_fig1.png",
+   "bytes": 44106,
+   "sha256": "aff2c27c3a28860ce33879d572c1e49d301bd58cd32f0941775323ef1bf88867"
+  },
+  {
+   "path": "assets/figures/recursive-language-models_fig1.png",
+   "bytes": 100226,
+   "sha256": "0467e973dbaf9dc4b9162757b56256b9690e87adc81839295a51f84554c6514c"
+  },
+  {
+   "path": "assets/figures/recursive-language-models_fig4.png",
+   "bytes": 142478,
+   "sha256": "1f12125a2f44827060ff9ba9b7cc729cb4859594bf3e9d1ecc55c46069fbf27c"
+  },
+  {
+   "path": "assets/figures/sat-teams_fig1.png",
+   "bytes": 61286,
+   "sha256": "311a87a8214a43dcecc1eba7ad191eca5f50e7461a7e4f9754779b124f9ff71b"
+  },
+  {
+   "path": "assets/figures/sat-teams_fig2.png",
+   "bytes": 251929,
+   "sha256": "d45edddccd98fbc92013a2f72a2ef513bb16f6b4443f5022ab67c4f36f88b03a"
+  },
+  {
+   "path": "assets/figures/semantic-collapse_fig1.png",
+   "bytes": 461991,
+   "sha256": "a5645f02b32c0b0810614792c2d94ab8c96c0bf44908189a226d9cd491467718"
+  },
+  {
+   "path": "assets/figures/semantic-collapse_fig2.png",
+   "bytes": 558296,
+   "sha256": "971a8ad10ee1123dafd19b06b303193476664c7ddb8649dc01094950c3265f98"
+  },
+  {
+   "path": "assets/figures/shutdown-sabotage_fig3.png",
+   "bytes": 103308,
+   "sha256": "7959b6e25a6aa53226a42e5eabe0d554901f8f3bc1573117a4ddae3f1e089e68"
+  },
+  {
+   "path": "assets/figures/teams-hold-experts-back_fig1.png",
+   "bytes": 75506,
+   "sha256": "49a7a4d526c33e2ac04a8995eb84e4a61d21cb54045406f3ea4f2a64eddac76a"
+  },
+  {
+   "path": "assets/figures/teams-hold-experts-back_fig3.png",
+   "bytes": 57424,
+   "sha256": "4ab4804d78bd9d0648febaed6ba187fa2f89204b8005a7bbeb61d5cb68a0f981"
+  },
+  {
+   "path": "assets/figures/test-time-communication_fig1.png",
+   "bytes": 125200,
+   "sha256": "1e8f4f26b1394eed3ac0056780504334c7f4fe8497cf3c5cd1e70ca200da542d"
+  },
+  {
+   "path": "assets/figures/test-time-communication_fig3.png",
+   "bytes": 84584,
+   "sha256": "8176ddc0afcc7c9f4dc4af71667fc47ee03b7972941668dc6796ce1a7d0182b1"
+  },
+  {
+   "path": "assets/figures/wiki-copying_fig1.png",
+   "bytes": 173823,
+   "sha256": "0020ba140e5b0991eb3c83d6960c3582d241a6b147b82223f714c1414c6af88d"
+  },
+  {
+   "path": "assets/figures/wiki-copying_fig4.png",
+   "bytes": 131765,
+   "sha256": "40fde6c58315eb221bc41c21ce2ba44f44bf2c29e9f4caa156443883b10b479e"
+  }
+ ],
+ "renderer_inputs": [
+  {
+   "path": "data/works.json",
+   "bytes": 510779,
+   "sha256": "cf491351f3683f72cb1bd79fdf2bcba3075fcadda00e173123fd88cdbc761c71"
+  },
+  {
+   "path": "data/stats.json",
+   "bytes": 678,
+   "sha256": "e3469f7831d6b5df5391daa3c76031136c7e32f1e8cd7e2f454fcc806961b29a"
+  },
+  {
+   "path": "data/figures.json",
+   "bytes": 34723,
+   "sha256": "17774b073e2415f9f73be3eb0d7c3e3c2071834f434e32d0be8fd585cf778375"
+  },
+  {
+   "path": "data/registry_overrides.json",
+   "bytes": 37203,
+   "sha256": "d6e0d92de7f376acc120a7c45257d4c6fb503a1dbdb023c127f4798dc993f7d4"
+  },
+  {
+   "path": "data/bib/works.bib",
+   "bytes": 101750,
+   "sha256": "350374c287d182855a0d89bcf8cffd004906e8fdcfbe7135ffdec5aef6f9f460"
+  },
+  {
+   "path": "data/i18n/passports.json",
+   "bytes": 68921,
+   "sha256": "fd791f4b5eb74dda23f30653cc178e8539a5460be5d55a6bcaea93cc397d59eb"
+  },
+  {
+   "path": "data/i18n/passports_ru.json",
+   "bytes": 45544,
+   "sha256": "c6f1bf9f3fabd2fe2c115171f2d0651abaca752391b1de4eff6695dcc01181f9"
+  },
+  {
+   "path": "data/i18n/passports_2026-10-19.json",
+   "bytes": 9771,
+   "sha256": "f64765a7ebf2c2be69704abb027dad457dd2d1c7e207e58ca2158c2cf0a18dff"
+  },
+  {
+   "path": "updates/2026-10-19/catalogue.json",
+   "bytes": 567724,
+   "sha256": "ce19734378180213378d4edeb4f63478ff3bacc32990c16585bb2c97217d6b9a"
+  },
+  {
+   "path": "updates/2026-10-19/registry-delta.json",
+   "bytes": 10354,
+   "sha256": "84aaafef705b3d079ef76646d7103d9ceb7580a5d05a1e8ebc90681e032f6edf"
+  },
+  {
+   "path": "updates/2026-10-19/references.bib",
+   "bytes": 3797,
+   "sha256": "08aa21fe083765ccd6690a4b48ccd44f4137044c5853aae291887579c9c47c1b"
+  },
+  {
+   "path": "assets/charts/dash_mechanisms_dark.png",
+   "bytes": 182182,
+   "sha256": "1676dd36151109ba75c237a789f3d8b7bd3098a6983186587e717124b5c42d57"
+  },
+  {
+   "path": "assets/charts/dash_mechanisms_en_dark.png",
+   "bytes": 172075,
+   "sha256": "9ef96fbd0b3cbcefb1156fdc1f38f21eddc2e2ac45791965a2a29c118c7611b9"
+  },
+  {
+   "path": "assets/charts/dash_mechanisms_en_light.png",
+   "bytes": 174948,
+   "sha256": "0c6fbbb7d6e32031d7ecaac15e0f68b237630fb166ac9c1033e5f7188b7d6e2e"
+  },
+  {
+   "path": "assets/charts/dash_mechanisms_ru_dark.png",
+   "bytes": 169940,
+   "sha256": "047ba3c6735794f53260b526292fa928d23a1e35827bdf8ab389b251a241770f"
+  },
+  {
+   "path": "assets/charts/dash_mechanisms_ru_light.png",
+   "bytes": 172906,
+   "sha256": "de4a072e1f738ea1a63c0a8a504a6128b967d7f00e3e0bf5360ddc88d4874ba8"
+  },
+  {
+   "path": "assets/charts/dash_models_dark.png",
+   "bytes": 98177,
+   "sha256": "2566958ad580d187c54278de349efff812f35670a1a0c6e7ee47a26f0a9c7d45"
+  },
+  {
+   "path": "assets/charts/dash_models_en_dark.png",
+   "bytes": 83798,
+   "sha256": "1ee5715fc6a889e832f022f30e4fd746578c4e8d6f9967b777d319451a02f541"
+  },
+  {
+   "path": "assets/charts/dash_models_en_light.png",
+   "bytes": 85551,
+   "sha256": "6397c85a75abbc209d5e7401250587b45ed08367ae6a80996faff8b242f70840"
+  },
+  {
+   "path": "assets/charts/dash_models_ru_dark.png",
+   "bytes": 87893,
+   "sha256": "a8dca684bec7d9153a3d3bfb9b0fa138f28dbe1b184c805fd98e45dc7a89e336"
+  },
+  {
+   "path": "assets/charts/dash_models_ru_light.png",
+   "bytes": 89635,
+   "sha256": "93351dd724fc3f1ff4a83ef6b00158d5592999c0a22caaf16f1d31ec442f0e32"
+  },
+  {
+   "path": "assets/charts/dash_orgs_dark.png",
+   "bytes": 121572,
+   "sha256": "b87530f021099048147d85cf5e58af91e3fc14b517e823803754d93db41a07b5"
+  },
+  {
+   "path": "assets/charts/dash_orgs_en_dark.png",
+   "bytes": 102211,
+   "sha256": "98367620a44e126fb8633939d7dd29f6111061224962945eb127bda01aa0d892"
+  },
+  {
+   "path": "assets/charts/dash_orgs_en_light.png",
+   "bytes": 104198,
+   "sha256": "270835c461907872608a1e76b5c5806111517817252d7e604968593a7c03f742"
+  },
+  {
+   "path": "assets/charts/dash_orgs_ru_dark.png",
+   "bytes": 108365,
+   "sha256": "68ba85f98d355fdbb11763fa925b724370dd1a9e1e8e05e2204e02e7e6cf1092"
+  },
+  {
+   "path": "assets/charts/dash_orgs_ru_light.png",
+   "bytes": 110630,
+   "sha256": "3f86577bb6f067794ce54373defa4bee31ee76d6a4ccc9834787c6623ebb6d23"
+  },
+  {
+   "path": "assets/charts/dash_scale_dark.png",
+   "bytes": 246226,
+   "sha256": "7bc9fb16c84645faa4c711cf6d1990e3292dcfecf62fd07c2217e93b68c1be2c"
+  },
+  {
+   "path": "assets/charts/dash_scale_en_dark.png",
+   "bytes": 220387,
+   "sha256": "92f346ddb9dd319383996758f94a87e7ae77a2e899b26924f5d27194305cb4a5"
+  },
+  {
+   "path": "assets/charts/dash_scale_en_light.png",
+   "bytes": 224646,
+   "sha256": "934b97ff343fa246d34c65618d2326ebe6caa8ca9084c655cf180ac1b4cfb85f"
+  },
+  {
+   "path": "assets/charts/dash_scale_ru_dark.png",
+   "bytes": 232210,
+   "sha256": "42fd1f8f229182cae65a60424cf865a4929550e5b4fad0966362972a67dd7d53"
+  },
+  {
+   "path": "assets/charts/dash_scale_ru_light.png",
+   "bytes": 237565,
+   "sha256": "2b2184bf0027a62d5f30eb45b980525fcaed45473482bf0679b54687fa8a5f28"
+  },
+  {
+   "path": "assets/charts/dash_timeline_dark.png",
+   "bytes": 65000,
+   "sha256": "e0d164a3d81e976303269291f4e738fd58316f29271ef9c23f44185988c2e980"
+  },
+  {
+   "path": "assets/charts/dash_timeline_en_dark.png",
+   "bytes": 67585,
+   "sha256": "3a8247b0040c7beee2cad786f50d2e2fa2beaa1cdbdcfa05b4cf0b98246c07d6"
+  },
+  {
+   "path": "assets/charts/dash_timeline_en_light.png",
+   "bytes": 69954,
+   "sha256": "173df37e6d2a0135a21f1762af41f7080bd2d496603ffd42862adabe94af0e38"
+  },
+  {
+   "path": "assets/charts/dash_timeline_ru_dark.png",
+   "bytes": 69075,
+   "sha256": "830f474e2093979bf6b645d76c42037691d17301475c5a9daefcfab806f5fbef"
+  },
+  {
+   "path": "assets/charts/dash_timeline_ru_light.png",
+   "bytes": 70816,
+   "sha256": "7db371bf25ce7b7db7c9c74efc84a3dac9b0bd1b355c773627c1a767a89d7b85"
+  },
+  {
+   "path": "assets/charts/dash_topics_dark.png",
+   "bytes": 195090,
+   "sha256": "088b8f9001393bd40b58da222f98e1c2d5fc8c0ec76c3d030a2f7b5e2b320e82"
+  },
+  {
+   "path": "assets/charts/dash_topics_en_dark.png",
+   "bytes": 170100,
+   "sha256": "55ab8609c2c9c5f16fcd3c0063b787f8cebb84c4339ab8daa7d7325f4a875dda"
+  },
+  {
+   "path": "assets/charts/dash_topics_en_light.png",
+   "bytes": 175033,
+   "sha256": "65b0133fa84234f3c02df95b2ed9dac8828b317733ae249cf406185318208eb8"
+  },
+  {
+   "path": "assets/charts/dash_topics_ru_dark.png",
+   "bytes": 177391,
+   "sha256": "2175414bbf4480ba2e656c6e4a9de912e8cca9c4ac1a4cdf7cb487ba736483ea"
+  },
+  {
+   "path": "assets/charts/dash_topics_ru_light.png",
+   "bytes": 182051,
+   "sha256": "913e160c259cffafee96ab7ed174c664d0e63d617d4e43a64c02913d9d346539"
+  }
+ ],
+ "live_links": [
+  "../paper/index.html",
+  "../paper/swarm-dynamics.pdf",
+  "../paper/swarm-dynamics-source.zip"
+ ]
+}

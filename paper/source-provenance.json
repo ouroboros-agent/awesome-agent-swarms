@@ -324,5 +324,269 @@
         "note": "Recounted with reproducibility/agensh-replay/agensh-replay-check.py"
       }
     ]
+  },
+  "december_2026_edition": {
+    "literature_cutoff": "2026-12-22",
+    "primary_reread_utc": "2026-12-22",
+    "scope": "Primary sources of the dated, purposive update of 22 December 2026: 26 new coded works, four additional narrative reports and the second versions of two works added in November. Web pages can change between requests; a hash identifies the copy that was read.",
+    "sources": [
+      {
+        "key": "smat-self-managing-teams",
+        "url": "https://arxiv.org/abs/2612.34628v1",
+        "retrieved_utc": "2026-12-22T21:39:49Z",
+        "representation": "PDF of the cited arXiv version",
+        "sha256": "f7cf99cd74cab55af9753318831d16556a8e7a1a1dda8d450511a73def57d93b",
+        "bytes": 952099
+      },
+      {
+        "key": "additional-agents-buy",
+        "url": "https://arxiv.org/abs/2612.28759v1",
+        "retrieved_utc": "2026-12-22T21:39:53Z",
+        "representation": "PDF of the cited arXiv version",
+        "sha256": "1aae7983f90a43de40d7a25b65c735817c2d26b8c35af0be051714f48e5a2b59",
+        "bytes": 502012
+      },
+      {
+        "key": "debate-beat-sampling",
+        "url": "https://arxiv.org/abs/2612.04570v1",
+        "retrieved_utc": "2026-12-22T21:39:57Z",
+        "representation": "PDF of the cited arXiv version",
+        "sha256": "c2e8a73fa9b69db6bdb59b9b921524beddb000adf9d7e33764d38ecf055ecfc2",
+        "bytes": 563106
+      },
+      {
+        "key": "full-visibility-converge",
+        "url": "https://arxiv.org/abs/2612.10221v1",
+        "retrieved_utc": "2026-12-22T21:40:00Z",
+        "representation": "PDF of the cited arXiv version",
+        "sha256": "9b57e913c462ca2470e80108c437d27d169e44fae44380fffa78ca94a8e5a2c9",
+        "bytes": 317083
+      },
+      {
+        "key": "plan-visibility-timing",
+        "url": "https://arxiv.org/abs/2612.06884v1",
+        "retrieved_utc": "2026-12-22T21:40:44Z",
+        "representation": "PDF of the cited arXiv version",
+        "sha256": "ba599872db2084212cc2bedec4cf97752766e866bb058626aa7ec370396a777b",
+        "bytes": 1342483
+      },
+      {
+        "key": "decentralized-agent-swarms",
+        "url": "https://arxiv.org/abs/2612.31265v1",
+        "retrieved_utc": "2026-12-22T21:40:19Z",
+        "representation": "PDF of the cited arXiv version",
+        "sha256": "51425ec34dc331c90acb64f52f0385b39c46705553cb7be0da41ab2e2a4f5fa8",
+        "bytes": 6626656
+      },
+      {
+        "key": "more-agents-more-echo",
+        "url": "https://arxiv.org/abs/2612.24280v1",
+        "retrieved_utc": "2026-12-22T21:40:05Z",
+        "representation": "PDF of the cited arXiv version",
+        "sha256": "3cbf1eb4206aeb4f63bf69b50b9871bce906d86eaf8a0e89925a13812ab54ff8",
+        "bytes": 735019
+      },
+      {
+        "key": "recursive-collective-intelligence",
+        "url": "https://arxiv.org/abs/2611.32606v1",
+        "retrieved_utc": "2026-12-22T21:40:09Z",
+        "representation": "PDF of the cited arXiv version",
+        "sha256": "693c472fbf68787f7efc51a5bd6583a8058212b2c5641d30e8f879826f0dddfb",
+        "bytes": 1192867
+      },
+      {
+        "key": "learning-to-share",
+        "url": "https://arxiv.org/abs/2612.15369v1",
+        "retrieved_utc": "2026-12-22T21:40:13Z",
+        "representation": "PDF of the cited arXiv version",
+        "sha256": "cb0d15b21c17df180c81abd96286e55d972658e273dee82f3841f573f1f7f4ad",
+        "bytes": 706508
+      },
+      {
+        "key": "hydra-marl-research",
+        "url": "https://arxiv.org/abs/2612.35149v1",
+        "retrieved_utc": "2026-12-22T21:40:23Z",
+        "representation": "PDF of the cited arXiv version",
+        "sha256": "311317f3d3453706b15c9d8fb140c67d92e868754798430b5b9e00495676cc6b",
+        "bytes": 507955
+      },
+      {
+        "key": "collective-autoresearch-scaling",
+        "url": "https://arxiv.org/abs/2612.32244v1",
+        "retrieved_utc": "2026-12-22T21:40:48Z",
+        "representation": "PDF of the cited arXiv version",
+        "sha256": "be403ea28f79f09354ed39e2327fe6c790bc68701fc69243e9b3d244bb5f7392",
+        "bytes": 888639
+      },
+      {
+        "key": "natureswarm",
+        "url": "https://arxiv.org/abs/2612.06455v1",
+        "retrieved_utc": "2026-12-22T21:40:27Z",
+        "representation": "PDF of the cited arXiv version",
+        "sha256": "b37ca1e8bfe652843e6aec2362566f975fd5a8dec65df0a16a18459211304d75",
+        "bytes": 3163374
+      },
+      {
+        "key": "cost-aware-disclosure",
+        "url": "https://arxiv.org/abs/2612.21786v1",
+        "retrieved_utc": "2026-12-22T21:40:57Z",
+        "representation": "PDF of the cited arXiv version",
+        "sha256": "8b73c75f4180cc28cb6bb5c7e0dcf039e0fb49a6e600c283e4610b28136ec812",
+        "bytes": 614503
+      },
+      {
+        "key": "talk-is-not-coordination",
+        "url": "https://arxiv.org/abs/2612.08633v1",
+        "retrieved_utc": "2026-12-22T21:40:36Z",
+        "representation": "PDF of the cited arXiv version",
+        "sha256": "8a312cc73097b9f4f0bdf57119a52df5432959c2c4e09b8c3550f796925369b4",
+        "bytes": 339122
+      },
+      {
+        "key": "swe-team-bench",
+        "url": "https://arxiv.org/abs/2611.38759v1",
+        "retrieved_utc": "2026-12-22T21:40:40Z",
+        "representation": "PDF of the cited arXiv version",
+        "sha256": "1c83951ffe6740a45e8c43dc80b7b456afca1d9566e41696a5ee482caef99801",
+        "bytes": 960268
+      },
+      {
+        "key": "polyphonic-agents",
+        "url": "https://arxiv.org/abs/2612.30761v1",
+        "retrieved_utc": "2026-12-22T21:40:52Z",
+        "representation": "PDF of the cited arXiv version",
+        "sha256": "4c0859d8b280edd88d0cef0372a3eb130efe2d84ab9bf03eeb308a16d5638ef1",
+        "bytes": 1140983
+      },
+      {
+        "key": "hf-scaling-swarms-pybot",
+        "url": "https://huggingfaceswarms-scaling-swarms.hf.space",
+        "retrieved_utc": "2026-12-22",
+        "representation": "HTML page as retrieved",
+        "sha256": "f1fbaa9f8735e37912d0cfe56ee6eaec09c6b6d036bc357bd0da0510e6873167",
+        "bytes": 2644789
+      },
+      {
+        "key": "smolswarm",
+        "url": "https://huggingface.co/blog/smolswarm",
+        "retrieved_utc": "2026-12-22",
+        "representation": "HTML page as retrieved",
+        "sha256": "593c0c10434967e5b2aad20376ad287fe5bf4a28711882ca2a5714b47bb1d8f3",
+        "bytes": 226608
+      },
+      {
+        "key": "replit-headcount",
+        "url": "https://frontier.replit.com/throwing-headcount-at-the-problem",
+        "retrieved_utc": "2026-12-22",
+        "representation": "HTML page as retrieved",
+        "sha256": "ffeca978e89d1475f40bfba6cf69f94d5fa6dc7f05f1be337847f9642c295f5a",
+        "bytes": 156193
+      },
+      {
+        "key": "anthropic-scaling-agents-evidence",
+        "url": "https://www.anthropic.com/institute/scaling-agents",
+        "retrieved_utc": "2026-12-22",
+        "representation": "HTML page as retrieved",
+        "sha256": "a940f5da2108e2d5c7c7d7b9e8a7cc8810af1faf7203d64cc5c2666b1f7d57f5",
+        "bytes": 834745
+      },
+      {
+        "key": "epoch-inference-scaling-math",
+        "url": "https://epoch.ai/publications/inference-scaling-research-mathematics",
+        "retrieved_utc": "2026-12-22",
+        "representation": "HTML page as retrieved",
+        "sha256": "56847c6e3b9bc0958329ea665c7917d6529ec730e7f46ae1f06e348f0d92bfc5",
+        "bytes": 216447
+      },
+      {
+        "key": "voluntary-communication",
+        "url": "https://arxiv.org/abs/2611.35556v1",
+        "retrieved_utc": "2026-12-22T21:40:32Z",
+        "representation": "PDF of the cited arXiv version",
+        "sha256": "e36f7094fa24924732d8f72212906b21af91f62e77bec869b5a185dd72bca4b8",
+        "bytes": 1648248
+      },
+      {
+        "key": "metr-q4-2026-swarms",
+        "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update",
+        "retrieved_utc": "2026-12-22",
+        "representation": "HTML page as retrieved",
+        "sha256": "b0467f0f69dfb41a92c841458de8a263aeeede36657eb45b8739ca3f72ba8f81",
+        "bytes": 749507
+      },
+      {
+        "key": "dashboards-claude-code",
+        "url": "https://research.sideofmydesk.com/edition-2",
+        "retrieved_utc": "2026-12-22",
+        "representation": "HTML page as retrieved",
+        "sha256": "f8a6e2984129a95ac6286f60c1e8dd902dcfc198e44649b7c635eb38bf010b4c",
+        "bytes": 15020
+      },
+      {
+        "key": "pace-baseline-ladder",
+        "url": "https://arxiv.org/abs/2611.17610v2",
+        "retrieved_utc": "2026-12-22T21:41:02Z",
+        "representation": "PDF of the cited arXiv version",
+        "sha256": "125412933600a4e83eae262aaccebed9e07328e677545315481b7dd263ab6982",
+        "bytes": 2088168
+      },
+      {
+        "key": "s3-swarm-scaling",
+        "url": "https://arxiv.org/abs/2611.08615v2",
+        "retrieved_utc": "2026-12-22T21:41:07Z",
+        "representation": "PDF of the cited arXiv version",
+        "sha256": "8c9a9836166b2311ccbfadf41dfac027dcd1154220cda521dc7d74f493cf713b",
+        "bytes": 1666156
+      },
+      {
+        "key": "paradigm-restarts",
+        "url": "https://www.paradigm3.org/research/swarms",
+        "retrieved_utc": "2026-12-23T02:01:46Z",
+        "representation": "HTML of the report",
+        "sha256": "499783ca509033a477e21764f53f262b93ebb4fd943ad11aeeff9ebfca3d4ed4",
+        "bytes": 98394
+      },
+      {
+        "key": "metr-ensemble-wave",
+        "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/",
+        "retrieved_utc": "2026-12-23T02:01:47Z",
+        "representation": "HTML of the report",
+        "sha256": "1d0acd38d0192d3332994063606ea1f1b7581bbd4f94657256e179a8659c86e7",
+        "bytes": 1075489
+      },
+      {
+        "key": "anthropic-team-governance",
+        "url": "https://www.anthropic.com/research/multi-agent-governance",
+        "retrieved_utc": "2026-12-23T03:00:51Z",
+        "representation": "HTML of the report",
+        "sha256": "d769a82e92188fdebd73e4b9fa9928553f1f448d40016887ff7f1e91b7f1af8b",
+        "bytes": 326387
+      },
+      {
+        "key": "openai-eim1-event",
+        "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+        "retrieved_utc": "2026-12-23T03:00:51Z",
+        "representation": "HTML of the report",
+        "sha256": "215704ed582078c7c2479687837026a72641a09d1f54b46c8d7af3ad928d17d8",
+        "bytes": 334052
+      },
+      {
+        "key": "snorkel-glaciers",
+        "url": "https://research.snorkel.ai/thoughts/agent-swarms-task-structure/",
+        "retrieved_utc": "2026-12-23T03:00:52Z",
+        "representation": "HTML of the report",
+        "sha256": "e71bde26dc791bf741059e5c4b835178e2f0686e5e0a0e8318705057f3f1a604",
+        "bytes": 275732
+      },
+      {
+        "key": "edge-introductions",
+        "url": "https://blog.cosmos-institute.org/p/from-personal-agents-to-community",
+        "retrieved_utc": "2026-12-23T03:00:52Z",
+        "representation": "HTML of the report",
+        "sha256": "afeb7126e4e7f8eda83101260aea287e96bb39102cfbc9324a7ea5233532ad24",
+        "bytes": 460008
+      }
+    ],
+    "additional_reread_utc": "2026-12-23"
   }
 }

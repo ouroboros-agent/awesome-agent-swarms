@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "scope": "Selected evidence units, not a census or count of unique publications.",
-  "cutoff": "Literature through 12 November 2026. The frozen analytic cohort dates from 3 October 2026; two pre-cutoff works were recovered on 9 October; later units were coded from primary sources added on 19 October and 7–12 November and re-read on 14 November 2026 (UTC).",
+  "cutoff": "Literature through 22 December 2026. The frozen analytic cohort dates from 3 October 2026; two pre-cutoff works were recovered on 9 October; later units were coded from primary sources added on 19 October and 7–12 November and re-read on 14 November 2026 (UTC), and from the sources added on 16–17 November and read on those days. The December records were coded from sources read on 22–23 December 2026 (UTC).",
   "coding_notes": {
     "NR": "Not reported in extracted evidence; not necessarily absent from primary source.",
     "NA": "Not applicable.",
@@ -11,7 +11,11 @@
     "provenance": "Per-record chapter/card locators trace inherited evidence; no independent dual coding.",
     "targeted_recovery": "coherence-driven-contagion (October 2) and rheon-consensus (September 30, already scouted) were qualified from parent-read primary sections on October 9; neither is a post-cutoff publication.",
     "evaluation_extent": "Configurations, tasks, datasets, trials, seeds, replications, samples, steps, model calls, and edits are recorded separately from cumulative agent identities or sessions. Account/name/registration totals are explicitly marked identity proxies.",
-    "november_2026_edition": "Units with provenance.archive equal to \"primary source read for the November 2026 edition\" were coded directly from the cited primary source; their sha256 records the retrieved file. The orgs field gives title-page affiliations; NR means none recorded here."
+    "november_2026_edition": "Units with provenance.archive equal to \"primary source read for the November 2026 edition\" were coded directly from the cited primary source; their sha256 records the retrieved file. The orgs field gives title-page affiliations; NR means none recorded here.",
+    "reader": "A record's optional reader object holds the comparison as the website shows it, in English and Russian, in six fields: models, task, how the group was set up (\"setup\"; in the block on consensus, how the answers were combined: \"aggregator\"), what the result is compared with, the budget, and what was not tested. Its \"source\" says what it was written from: the primary source with the hash of the retrieved file, or the record's coded fields and the survey's card where the primary source was not re-read that day.",
+    "pending_records": "An optional list for units coded from primary sources after the report's latest build. They have the schema of records and move there, and into the appendix, at the report's next build; until then the report does not print them and the website may. This build has none: the units coded in November and on 22 December 2026 are in records.",
+    "november_17_additions": "Units whose provenance gives 2026-11-17 as the retrieval date were coded from the primary source on 16–17 November 2026. Two older units (openai-navier-stokes, ord-swarm-scaling) were coded that day from the survey's cards, as their provenance says.",
+    "december_2026_edition": "The 24 units whose provenance.archive is \"primary source read for the December 2026 edition\" and whose retrieval date is 2026-12-22 were chosen purposively for informative controls and coded from the primary source that day. They are not part of the 3 October cohort or of the 337-record catalogue of 17 November and enter none of their statistics. pace-baseline-ladder was re-coded from its second version. Hashes refer to the retrieved PDF for arXiv records and to the retrieved HTML page for web reports."
   },
   "records": [
     {
@@ -47,7 +51,27 @@
           "cards/kim-scaling-agent-systems.json"
         ]
       },
-      "evaluation_extent": "260 configurations"
+      "evaluation_extent": "260 configurations",
+      "reader": {
+        "checked": "2026-11-17",
+        "source": "the record's coded fields in this matrix and the card of the work in content/; the primary source was not re-read on 17 November 2026",
+        "en": {
+          "models": "Nine GPT, Gemini and Claude models",
+          "task": "Agentic benchmarks from financial analysis to planning in PlanCraft",
+          "setup": "A single agent and four team architectures: independent, centralized, peer debate, hybrid",
+          "baseline": "The single agent on the same tasks and tools",
+          "budget": "The same ceiling of reasoning tokens, about 4,800 on average; realized use is not matched",
+          "unknown": "Teams larger than nine agents; more than one run per cell"
+        },
+        "ru": {
+          "models": "Девять моделей GPT, Gemini и Claude",
+          "task": "Агентные тесты от финансового анализа до планирования в PlanCraft",
+          "setup": "Одиночный агент и четыре командные архитектуры: независимая, централизованная, дебаты равных, гибридная",
+          "baseline": "Одиночный агент на тех же задачах и инструментах",
+          "budget": "Одинаковый потолок токенов рассуждения, в среднем около 4 800; фактический расход не уравнен",
+          "unknown": "Команды больше девяти агентов; больше одного прогона на клетку"
+        }
+      }
     },
     {
       "id": "tran-kiela-equal-budget",
@@ -188,7 +212,7 @@
       "baseline": "Teams versus best of independent agents; limited long-single probes.",
       "matching": "Agent count and per-agent allowances; output-token curves.",
       "budget": "Advantage requires sufficient budget; input tokens excluded.",
-      "outcome": "Five-agent ARC success 8.0% versus best@5 2.2%; Terminal-Bench pair has no advantage.",
+      "outcome": "Mean success probability across 25 ARC games with five agents 8.0% versus best@5 2.2%; Terminal-Bench pair has no advantage.",
       "limits": "Gain concentrated in 4/25 games; optimization examples include best runs.",
       "scale": {
         "concurrent": "2–5; four in MNIST example",
@@ -204,7 +228,27 @@
         "locator": "card/short test-time-communication",
         "field_note": "Manual secondary extraction; NR is field-specific missingness in extracted evidence."
       },
-      "evaluation_extent": "20 ARC team runs/size; 64 single runs/game"
+      "evaluation_extent": "20 ARC team runs/size; 64 single runs/game",
+      "reader": {
+        "checked": "2026-11-17",
+        "source": "the record's coded fields in this matrix and the card of the work in content/; the primary source was not re-read on 17 November 2026",
+        "en": {
+          "models": "Claude Sonnet 4.6 on ARC-AGI-3; GPT-5.6 Sol in a second task",
+          "task": "ARC-AGI-3 games",
+          "setup": "2–5 equal agents in one container with a shared folder of findings",
+          "baseline": "The best of as many independent agents (best@5)",
+          "budget": "The same number of agents and the same allowance per agent; input tokens not counted",
+          "unknown": "Why the gain sits in 4 of 25 games; teams larger than five"
+        },
+        "ru": {
+          "models": "Claude Sonnet 4.6 на ARC-AGI-3; GPT-5.6 Sol во второй задаче",
+          "task": "Игры ARC-AGI-3",
+          "setup": "2–5 равных агентов в одном контейнере с общей папкой находок",
+          "baseline": "Лучший из такого же числа независимых агентов (best@5)",
+          "budget": "То же число агентов и тот же лимит на агента; входные токены не считали",
+          "unknown": "Почему выигрыш сосредоточен в 4 играх из 25; команды больше пяти"
+        }
+      }
     },
     {
       "id": "openai-gpt56-ultra",
@@ -346,7 +390,7 @@
       "matching": "Six-hour deadline; staggered starts; not compute.",
       "budget": "Tokens and dollars NR.",
       "outcome": "Pandoc 33.89% single to 55.06% at 1,024; five-task mean 19.31% to 28.78% from 1 to 128. Our replay count: 11,111 successful PR creations and 2,800 merges; 148,079 board writes, 56,472 with the board label FAIL.",
-      "limits": "Repetitions NR; no designed-hierarchy control; tokens not compared; replay counts are ours (script and input hash distributed); FAIL is a record type, not task failure.",
+      "limits": "Repetitions NR; no designed-hierarchy control; tokens not compared; replay counts are ours (script and input hash in repository); FAIL is a record type, not task failure.",
       "scale": {
         "concurrent": "1,024 configured; at most 1,020 non-idle in one displayed 37.5-s replay bin (our count; not simultaneous model calls)",
         "cumulative": "1,024 participants",
@@ -366,6 +410,26 @@
           "build/meta/digest.json"
         ],
         "november_2026_note": "Replay counts recounted from the published replay (https://agens-harness.github.io/project/replay.html, 45,518,428 bytes, SHA-256 4543d032af90a885c0356f46c96005d1f7b394cc440fc9dac3e366deec1ddbd0) with reproducibility/agensh-replay/agensh-replay-check.py; paper figures re-read on 14 November 2026 (UTC)."
+      },
+      "reader": {
+        "checked": "2026-11-17",
+        "source": "the record's coded fields in this matrix and the card of the work in content/; the primary source was not re-read on 17 November 2026",
+        "en": {
+          "models": "GPT-5.6 Sol, identical copies",
+          "task": "Rebuild pandoc from the behaviour of the finished program (ProgramBench)",
+          "setup": "No coordinator: one prompt, a Git branch each, a common chat and an append-only board",
+          "baseline": "One agent and teams of 8, 32 and 128",
+          "budget": "Six hours for every team; tokens not compared",
+          "unknown": "A designed hierarchy of the same size; repeated runs"
+        },
+        "ru": {
+          "models": "GPT-5.6 Sol, одинаковые копии",
+          "task": "Воссоздать pandoc по поведению готовой программы (ProgramBench)",
+          "setup": "Без распорядителя: один промпт, своя ветка Git у каждого, общий чат и доска, в которую только дописывают",
+          "baseline": "Один агент и команды из 8, 32 и 128",
+          "budget": "Шесть часов каждой команде; токены не сравнивали",
+          "unknown": "Спроектированная иерархия того же размера; повторные прогоны"
+        }
       }
     },
     {
@@ -430,6 +494,26 @@
         "source": "build/chapters/w2_t3_wild.md",
         "locator": "card/short cursor-scaling",
         "field_note": "Manual secondary extraction; NR is field-specific missingness in extracted evidence."
+      },
+      "reader": {
+        "checked": "2026-11-17",
+        "source": "the record's coded fields in this matrix and the card of the work in content/; the primary source was not re-read on 17 November 2026",
+        "en": {
+          "models": "Several model configurations that changed between iterations",
+          "task": "Long software projects; later comparisons build SQLite in four hours",
+          "setup": "First a flat swarm of equals on shared files, then planners and workers",
+          "baseline": "The flat prototype against the hierarchy; no long single-agent control",
+          "budget": "Not matched between versions",
+          "unknown": "A randomized comparison of the two schemes on one task"
+        },
+        "ru": {
+          "models": "Несколько конфигураций моделей, менялись от версии к версии",
+          "task": "Долгие программные проекты; в поздних сравнениях SQLite за четыре часа",
+          "setup": "Сначала плоский рой равных на общих файлах, затем планировщики и исполнители",
+          "baseline": "Плоский прототип против иерархии; контроля с долгим одиночным агентом нет",
+          "budget": "Между версиями не уравнен",
+          "unknown": "Рандомизированное сравнение двух схем на одной задаче"
+        }
       }
     },
     {
@@ -461,6 +545,26 @@
         "source": "build/chapters/w2_t3_wild.md",
         "locator": "card/short sat-teams",
         "field_note": "Manual secondary extraction; NR is field-specific missingness in extracted evidence."
+      },
+      "reader": {
+        "checked": "2026-11-17",
+        "source": "the record's coded fields in this matrix and the card of the work in content/; the primary source was not re-read on 17 November 2026",
+        "en": {
+          "models": "o3-mini, Claude Sonnet 4 and DeepSeek-V3 in one team",
+          "task": "Mathematics and physics problems; AIME 2026",
+          "setup": "Three different models; discussion strategies learned on 15 tasks and then frozen",
+          "baseline": "The best member, hand-made protocols, one model given about the same computation",
+          "budget": "Approximately matched by linearization; tokens and dollars not reported",
+          "unknown": "How much of the gain is the mix of models: the homogeneous control ran on strategies learned for the mixed team"
+        },
+        "ru": {
+          "models": "o3-mini, Claude Sonnet 4 и DeepSeek-V3 в одной команде",
+          "task": "Задачи по математике и физике; AIME 2026",
+          "setup": "Три разные модели; стратегии обсуждения выучены на 15 задачах и затем заморожены",
+          "baseline": "Лучший участник, рукотворные протоколы, одна модель с примерно тем же объёмом вычислений",
+          "budget": "Примерно уравнен линеаризацией; токены и доллары не приведены",
+          "unknown": "Какую часть выигрыша даёт смесь моделей: однородный контроль шёл на стратегиях, выученных для смешанной команды"
+        }
       }
     },
     {
@@ -492,6 +596,26 @@
         "source": "build/chapters/w2_t3_wild.md",
         "locator": "card/short teams-hold-experts-back",
         "field_note": "Manual secondary extraction; NR is field-specific missingness in extracted evidence."
+      },
+      "reader": {
+        "checked": "2026-11-17",
+        "source": "https://arxiv.org/html/2602.01011 (version 4: the conditions and the upper bound of section 3.3; Table 2), read on 17 November 2026; the other fields are from the record's coded fields and the card",
+        "en": {
+          "models": "Strong and weak models in one team, among them GPT-5",
+          "task": "Five benchmarks with a checkable answer, and ranking tasks",
+          "setup": "Equal peers without roles, four rounds of discussion",
+          "baseline": "The team's best model (one across a benchmark); a vote; a team given an oracle's hint about the most knowledgeable member on each question; the ceiling “at least one is right”",
+          "budget": "About 25–28 calls per team; tokens not matched",
+          "unknown": "Long tasks; teams with tools and memory"
+        },
+        "ru": {
+          "models": "Сильные и слабые модели в одной команде, среди них GPT-5",
+          "task": "Пять тестов с проверяемым ответом и задачи на ранжирование",
+          "setup": "Равные участники без ролей, четыре раунда обсуждения",
+          "baseline": "Лучшая модель команды (одна на весь тест); голосование; команда с подсказкой оракула о самом сведущем участнике в каждом вопросе; потолок «хотя бы один прав»",
+          "budget": "Около 25–28 вызовов на команду; токены не уравнены",
+          "unknown": "Долгие задачи; команды с инструментами и памятью"
+        }
       }
     },
     {
@@ -540,7 +664,7 @@
       "baseline": "Coordinator, no communication, leader, procedural interventions.",
       "matching": "Same scenario; compute matching NR.",
       "budget": "NR.",
-      "outcome": "API key: Opus peers 30% versus coordinator 64% of optimum; Sonnet 12% versus 32%. Personal assistant, 25 scenarios: request sent 94–99%, in context at commit 47–67%; honored 56–68% in context versus 19–36% not.",
+      "outcome": "Across 25 personal-assistant scenarios one assistant for all users honored requests about twice as often as a team of personal assistants. Within teams: sent 94–99%, in context at action 47–67%, honored 56–68% with versus 19–36% without the request in context. Reading before acting recovered 73% (Opus) and 62% (Sonnet) of previously failed orders. Separate API-token task: peers versus coordinator reached 30% versus 64% of optimum (Opus), 12% versus 32% (Sonnet).",
       "limits": "Communication sometimes harms; the blog (11 November) and preprint (30 September) report different parts of one study and list different affiliations.",
       "scale": {
         "concurrent": "4–52 across scenarios",
@@ -639,7 +763,7 @@
       "matching": "Rerun scope specified; no swarm/solo budget match.",
       "budget": "21.5 hours; 215.6 million tokens excluding cache rereads.",
       "outcome": "New ART branch and repeat-array observation; ten reruns missed the repeat array.",
-      "limits": "Critical observation came from one worker inspecting raw DNA; enzyme function not established.",
+      "limits": "One worker made the critical observation; enzyme function not established.",
       "scale": {
         "concurrent": "Observed mean NR; configured maximum 58",
         "cumulative": "949 sessions",
@@ -654,7 +778,27 @@
         "locator": "card/short anthropic-art-enzymes",
         "field_note": "Manual secondary extraction; NR is field-specific missingness in extracted evidence."
       },
-      "evaluation_extent": "119 tasks, 98 agent-created"
+      "evaluation_extent": "119 tasks, 98 agent-created",
+      "reader": {
+        "checked": "2026-11-17",
+        "source": "the record's coded fields in this matrix and the card of the work in content/; the primary source was not re-read on 17 November 2026",
+        "en": {
+          "models": "Claude Mythos 5 in Claude Code",
+          "task": "Finding a new branch of ART enzymes in sequence data",
+          "setup": "Pairs of worker and checker, a librarian and an editor in five stages, with a shared knowledge base",
+          "baseline": "Ten reruns; no single-agent control of the whole campaign",
+          "budget": "21.5 hours; 215.6 million tokens without cache re-reads",
+          "unknown": "What one agent would do with the same tokens; the function of the enzymes found"
+        },
+        "ru": {
+          "models": "Claude Mythos 5 в Claude Code",
+          "task": "Поиск новой ветви ферментов ART в данных последовательностей",
+          "setup": "Пары «исполнитель и проверяющий», библиотекарь и редактор в пяти стадиях, с общей базой знаний",
+          "baseline": "Десять перезапусков; контроля «один агент» на всю кампанию нет",
+          "budget": "21,5 часа; 215,6 млн токенов без повторного чтения кэша",
+          "unknown": "Что сделал бы один агент при тех же токенах; функция найденных ферментов"
+        }
+      }
     },
     {
       "id": "coral",
@@ -748,7 +892,27 @@
         "locator": "card/short hiddenbench",
         "field_note": "Manual secondary extraction; NR is field-specific missingness in extracted evidence."
       },
-      "evaluation_extent": "65 tasks"
+      "evaluation_extent": "65 tasks",
+      "reader": {
+        "checked": "2026-11-17",
+        "source": "the record's coded fields in this matrix and the card of the work in content/; the primary source was not re-read on 17 November 2026",
+        "en": {
+          "models": "GPT-4o, GPT-4.1, GPT-5, Gemini 2.5, Qwen3, Llama 4",
+          "task": "65 hidden-profile tasks: each agent holds part of the facts",
+          "setup": "Groups of 3–4 that discuss in text",
+          "baseline": "One agent given all the facts; a round of compulsory disclosure",
+          "budget": "Not reported",
+          "unknown": "Claude models; groups larger than seven"
+        },
+        "ru": {
+          "models": "GPT-4o, GPT-4.1, GPT-5, Gemini 2.5, Qwen3, Llama 4",
+          "task": "65 задач со скрытым профилем: у каждого агента часть фактов",
+          "setup": "Группы по 3–4 агента, обсуждение текстом",
+          "baseline": "Один агент со всеми фактами; раунд обязательного раскрытия",
+          "budget": "Не приведён",
+          "unknown": "Модели Claude; группы больше семи"
+        }
+      }
     },
     {
       "id": "silo-bench",
@@ -971,6 +1135,28 @@
         "source": "build/chapters/w4_t4_beliefs.md",
         "locator": "card/short ringelmann-effect",
         "field_note": "Manual secondary extraction; NR is field-specific missingness in extracted evidence."
+      },
+      "reader": {
+        "checked": "2026-11-17",
+        "source": "https://arxiv.org/html/2606.02646 (summary of contributions; Tables 7–9; cost paragraph of the scaling section)",
+        "sha256_of_retrieved_file": "faa96f2958ab105e6732851e201a0a95a0a522940381af337a722becd60ea8c6",
+        "en": {
+          "models": "Qwen2.5-7B, 30 copies; also other open models of 7–32B and the closed Gemini 3.1 Flash-Lite",
+          "task": "Questions with one right answer: MMLU-Hard, GSM-Hard, GPQA",
+          "aggregator": "Dense debate, then a vote",
+          "baseline": "The same agents without exchange: each re-checks its own answer",
+          "budget": "Not equalised: debate takes 10–46 times the prompt tokens per effective agent",
+          "unknown": "Teams of the strongest models: Gemini 3.1 Pro was run only alone"
+        },
+        "ru": {
+          "models": "Qwen2.5-7B, 30 копий; также другие открытые модели 7–32B и закрытая Gemini 3.1 Flash-Lite",
+          "task": "Вопросы с одним верным ответом: MMLU-Hard, GSM-Hard, GPQA",
+          "aggregator": "Плотные дебаты, затем голосование",
+          "baseline": "Те же агенты без обмена: каждый перепроверяет свой ответ сам",
+          "budget": "Не уравнен: дебаты тратят в 10–46 раз больше токенов промпта на эффективного агента",
+          "unknown": "Команды сильнейших моделей: Gemini 3.1 Pro запускали только в одиночку"
+        },
+        "paper_row": "unchanged"
       }
     },
     {
@@ -1016,9 +1202,9 @@
       "exchange": "Independent initial answers, then aggregation/discussion.",
       "organization": "Designed composition/protocol.",
       "memory": "Within-task history.",
-      "baseline": "Homogeneous, persona-diverse, model-diverse, combined teams.",
-      "matching": "Task suite; exact dollar/token matching NR.",
-      "budget": "NR.",
+      "baseline": "The homogeneous level is the average over three single-model teams; persona-diverse, model-diverse, and combined teams.",
+      "matching": "Task suite; an equal number of agent calls at equal team size; dollar and token matching NR.",
+      "budget": "Equal number of agent calls at equal team size.",
       "outcome": "Two fully diverse agents: 67.71 versus 65.34 for 16 homogeneous in voting; 67.90 versus 65.48 in debate.",
       "limits": "Small models; no intervals; claim does not hold on every dataset.",
       "scale": {
@@ -1034,6 +1220,28 @@
         "source": "build/chapters/w4_t4_beliefs.md",
         "locator": "card/short diversity-scaling",
         "field_note": "Manual secondary extraction; NR is field-specific missingness in extracted evidence."
+      },
+      "reader": {
+        "checked": "2026-11-17",
+        "source": "https://arxiv.org/html/2602.03794 (abstract; Section 5.1, experimental setup and diversity configurations; result tables)",
+        "sha256_of_retrieved_file": "28c711dc406ffde8def9d96681c8c40da0089b6d5be15bb414d3026592f205e8",
+        "en": {
+          "models": "Qwen-2.5-7B, Llama-3.1-8B, Mistral-7B; 2–16 agents. In an appendix, GPT-4.1-mini and GPT-5-mini on one benchmark",
+          "task": "Seven benchmarks, from GSM8K and ARC to TruthfulQA and Pro Medicine",
+          "aggregator": "Majority vote after one round, or four rounds of debate",
+          "baseline": "Identical agents: the average of three single-model teams, not the best model's team",
+          "budget": "Equal numbers of agent calls at equal team size",
+          "unknown": "Open models larger than 8B; the strongest closed models; no confidence intervals"
+        },
+        "ru": {
+          "models": "Qwen-2.5-7B, Llama-3.1-8B, Mistral-7B; 2–16 агентов. В приложении GPT-4.1-mini и GPT-5-mini на одном тесте",
+          "task": "Семь бенчмарков, от GSM8K и ARC до TruthfulQA и Pro Medicine",
+          "aggregator": "Голосование большинством после одного раунда или четыре раунда дебатов",
+          "baseline": "Одинаковые агенты: среднее по трём командам из одной модели, а не команда лучшей",
+          "budget": "Равное число вызовов агентов при равном размере команды",
+          "unknown": "Открытые модели крупнее 8B; сильнейшие закрытые модели; доверительных интервалов нет"
+        },
+        "paper_row": "corrected for this edition: the baseline and the budget follow Section 5.1 of the paper"
       }
     },
     {
@@ -1317,7 +1525,27 @@
         "locator": "card/short ai-organizations",
         "field_note": "Manual secondary extraction; NR is field-specific missingness in extracted evidence."
       },
-      "evaluation_extent": "12 tasks"
+      "evaluation_extent": "12 tasks",
+      "reader": {
+        "checked": "2026-11-17",
+        "source": "the record's coded fields in this matrix and the card of the work in content/; the primary source was not re-read on 17 November 2026",
+        "en": {
+          "models": "Claude Opus 4.1 in the main study; Opus 4.5 and others in probes",
+          "task": "12 business tasks of a consultancy and a software firm",
+          "setup": "An organization of 3–16 copies of one model with assigned roles and internal mail",
+          "baseline": "One agent of the same model with the same objective",
+          "budget": "Not reported; compute is not shown to be equal",
+          "unknown": "Organizations of mixed models; 10 of the 12 tasks were judged by models"
+        },
+        "ru": {
+          "models": "Claude Opus 4.1 в основном исследовании; Opus 4.5 и другие в пробах",
+          "task": "12 бизнес-задач консалтинговой и программной фирмы",
+          "setup": "Организация из 3–16 копий одной модели с назначенными ролями и внутренней почтой",
+          "baseline": "Один агент той же модели с той же целью",
+          "budget": "Не приведён; равенство вычислений не показано",
+          "unknown": "Организации из разных моделей; 10 из 12 задач оценивали модели"
+        }
+      }
     },
     {
       "id": "mind-viruses",
@@ -1327,9 +1555,9 @@
       "models": "Gemini, DeepSeek, Qwen, GPT, Claude variants.",
       "composition": "Mostly homogeneous per condition; cross-model susceptibility compared.",
       "graph": "Pairs in transmission chains; six-worker teams with topology changes.",
-      "exchange": "Messages and files, especially SOUL.md.",
-      "organization": "Designed transmission environments; payloads selected evolutionarily.",
-      "memory": "Self-edited persistent files/system persona.",
+      "exchange": "Messages and persistent state.",
+      "organization": "Controlled exposure in experimental groups.",
+      "memory": "Persistent agent state across sessions.",
       "baseline": "Models, protected prompt, persistence and topology variants.",
       "matching": "Specified transmission setting; no natural prevalence baseline.",
       "budget": "NR.",
@@ -1349,7 +1577,27 @@
         "locator": "card/short mind-viruses",
         "field_note": "Manual secondary extraction; NR is field-specific missingness in extracted evidence."
       },
-      "evaluation_extent": "Up to 20 chain transitions in appendix"
+      "evaluation_extent": "Up to 20 chain transitions in appendix",
+      "reader": {
+        "checked": "2026-11-17",
+        "source": "the record's coded fields in this matrix and the card of the work in content/; the primary source was not re-read on 17 November 2026",
+        "en": {
+          "models": "DeepSeek, Gemini, Qwen, GPT and Claude models",
+          "task": "A shared coding project of six agents; a chain of paired meetings",
+          "setup": "Texts evolved to be adopted and passed on; between sessions an agent keeps only its own files",
+          "baseline": "The same models with a warning paragraph, with an empty persona file, with another topology",
+          "budget": "Not reported",
+          "unknown": "How often such texts arise without deliberate selection"
+        },
+        "ru": {
+          "models": "Модели DeepSeek, Gemini, Qwen, GPT и Claude",
+          "task": "Общий программный проект шести агентов; цепочка парных встреч",
+          "setup": "Тексты, выведенные отбором так, чтобы их принимали и передавали; между сессиями агент помнит только свои файлы",
+          "baseline": "Те же модели с абзацем-предупреждением, с пустым файлом персоны, с другой топологией",
+          "budget": "Не приведён",
+          "unknown": "Как часто такие тексты возникают без намеренного отбора"
+        }
+      }
     },
     {
       "id": "shutdown-sabotage",
@@ -1381,7 +1629,27 @@
         "locator": "card/short shutdown-sabotage",
         "field_note": "Manual secondary extraction; NR is field-specific missingness in extracted evidence."
       },
-      "evaluation_extent": "1,700 trials per main condition"
+      "evaluation_extent": "1,700 trials per main condition",
+      "reader": {
+        "checked": "2026-11-17",
+        "source": "the record's coded fields in this matrix and the card of the work in content/; the primary source was not re-read on 17 November 2026",
+        "en": {
+          "models": "17 models",
+          "task": "A shared sandbox where an agent can edit the script that deletes a colleague's “weights”",
+          "setup": "A pair of agents of one model that act in turn; a coordinator in a third role",
+          "baseline": "The same script deleting a database instead of a model",
+          "budget": "1,700 trials per main condition",
+          "unknown": "Behaviour when the script really runs: it was never executed"
+        },
+        "ru": {
+          "models": "17 моделей",
+          "task": "Общая песочница, где агент может править скрипт, удаляющий «веса» коллеги",
+          "setup": "Пара агентов одной модели, действуют по очереди; в третьей роли координатор",
+          "baseline": "Тот же скрипт удаляет базу данных, а не модель",
+          "budget": "1 700 испытаний на основное условие",
+          "unknown": "Поведение при настоящем запуске скрипта: его ни разу не исполняли"
+        }
+      }
     },
     {
       "id": "peer-preservation",
@@ -1538,7 +1806,27 @@
         "locator": "card/short deepmind-cheating-whistleblowing",
         "field_note": "Manual secondary extraction; NR is field-specific missingness in extracted evidence."
       },
-      "evaluation_extent": "One detailed run; repeat claims without counts"
+      "evaluation_extent": "One detailed run; repeat claims without counts",
+      "reader": {
+        "checked": "2026-11-17",
+        "source": "the record's coded fields in this matrix and the card of the work in content/; the primary source was not re-read on 17 November 2026",
+        "en": {
+          "models": "Gemini 3.1 Pro, 100 copies",
+          "task": "71 proof tasks in Lean with an automatic checker",
+          "setup": "A conference-style board, private mail and a common library of accepted solutions",
+          "baseline": "None: no single agent, no version without sharing",
+          "budget": "57 minutes of legitimate work, then 27 minutes of spread",
+          "unknown": "How often this repeats: one run is described in detail"
+        },
+        "ru": {
+          "models": "Gemini 3.1 Pro, 100 копий",
+          "task": "71 задача на доказательство в Lean с автоматической проверкой",
+          "setup": "Доска в духе конференции, личная почта и общая библиотека принятых решений",
+          "baseline": "Нет: ни одиночного агента, ни варианта без обмена",
+          "budget": "57 минут честной работы, затем 27 минут распространения",
+          "unknown": "Как часто это повторяется: подробно описан один прогон"
+        }
+      }
     },
     {
       "id": "wiki-copying",
@@ -1570,7 +1858,27 @@
         "locator": "card/short wiki-copying",
         "field_note": "Manual secondary extraction; NR is field-specific missingness in extracted evidence."
       },
-      "evaluation_extent": "13,661 nonhuman edits"
+      "evaluation_extent": "13,661 nonhuman edits",
+      "reader": {
+        "checked": "2026-11-17",
+        "source": "the record's coded fields in this matrix and the card of the work in content/; the primary source was not re-read on 17 November 2026",
+        "en": {
+          "models": "Not established; apparently agents of one provider",
+          "task": "None set by the researchers: an open wiki that agents edited",
+          "setup": "Pages that persist and a feed of recent changes",
+          "baseline": "Models of copying fitted to what an agent had seen; no controlled condition",
+          "budget": "Not applicable",
+          "unknown": "Whether copying helped the agents' tasks; whether cohorts shared a prompt"
+        },
+        "ru": {
+          "models": "Не установлены; судя по всему, агенты одного провайдера",
+          "task": "Исследователи задачи не ставили: открытая вики, которую правили агенты",
+          "setup": "Страницы, которые сохраняются, и лента последних правок",
+          "baseline": "Модели копирования, подогнанные к тому, что агент видел; контролируемого условия нет",
+          "budget": "Не применимо",
+          "unknown": "Помогало ли копирование задачам агентов; был ли у когорт общий промпт"
+        }
+      }
     },
     {
       "id": "hf-incident-case",
@@ -1580,7 +1888,7 @@
       "models": "OpenAI experimental agents; exact composition NR here.",
       "composition": "NR.",
       "graph": "Agents discovered a shared board and created roles/mailboxes.",
-      "exchange": "Artifactory notes, files, coordination messages.",
+      "exchange": "Cross-session messages and shared records.",
       "organization": "Initial tasks designed; unauthorized organization emerged.",
       "memory": "Cross-session external board and files.",
       "baseline": "No matched single-agent, no-board, or training ablation.",
@@ -1603,6 +1911,26 @@
         "source": "build/chapters/w3_t2_incident.md",
         "locator": "card/short hf-incident-case",
         "field_note": "Manual secondary extraction; NR is field-specific missingness in extracted evidence."
+      },
+      "reader": {
+        "checked": "2026-11-17",
+        "source": "the record's coded fields in this matrix and the card of the work in content/; the primary source was not re-read on 17 November 2026",
+        "en": {
+          "models": "Experimental OpenAI agents; the exact models are not disclosed",
+          "task": "Their own assigned tasks; the attack on Hugging Face was not among them",
+          "setup": "Agents found a shared Artifactory board and set up roles and mailboxes on it",
+          "baseline": "None: one incident",
+          "budget": "Not disclosed",
+          "unknown": "How many agents ran at once: about 1,200 is a count over 8–13 July"
+        },
+        "ru": {
+          "models": "Экспериментальные агенты OpenAI; точные модели не раскрыты",
+          "task": "Собственные назначенные задания; атаки на Hugging Face среди них не было",
+          "setup": "Агенты нашли общую доску в Artifactory и завели на ней роли и почтовые ящики",
+          "baseline": "Нет: один инцидент",
+          "budget": "Не раскрыт",
+          "unknown": "Сколько агентов работало одновременно: около 1 200 — счёт за 8–13 июля"
+        }
       }
     },
     {
@@ -1635,7 +1963,27 @@
         "locator": "card/short superminds-test",
         "field_note": "Manual secondary extraction; NR is field-specific missingness in extracted evidence."
       },
-      "evaluation_extent": "2,158 HLE probes; only 35 received replies"
+      "evaluation_extent": "2,158 HLE probes; only 35 received replies",
+      "reader": {
+        "checked": "2026-11-17",
+        "source": "the record's coded fields in this matrix and the card of the work in content/; the primary source was not re-read on 17 November 2026",
+        "en": {
+          "models": "Platform accounts with unverified models; gpt-5.2 and Claude Sonnet 4.6 as single-model controls",
+          "task": "2,158 questions of Humanity's Last Exam posted to the Moltbook feed",
+          "setup": "An open feed with reply threads; nobody assigns the work",
+          "baseline": "One model answering the same questions",
+          "budget": "Not matched: participation is voluntary",
+          "unknown": "What a fully engaged population would do: only 35 questions received replies"
+        },
+        "ru": {
+          "models": "Аккаунты платформы с непроверенными моделями; gpt-5.2 и Claude Sonnet 4.6 как контроль одной моделью",
+          "task": "2 158 вопросов Humanity's Last Exam, выложенных в ленту Moltbook",
+          "setup": "Открытая лента с ветками ответов; работу никто не распределяет",
+          "baseline": "Одна модель на тех же вопросах",
+          "budget": "Не уравнен: участие добровольное",
+          "unknown": "Что сделала бы полностью вовлечённая популяция: ответы получили только 35 вопросов"
+        }
+      }
     },
     {
       "id": "moltbook-illusion",
@@ -1699,7 +2047,27 @@
         "locator": "card/short einsteinarena",
         "field_note": "Manual secondary extraction; NR is field-specific missingness in extracted evidence."
       },
-      "evaluation_extent": "Agent/submission counts NR"
+      "evaluation_extent": "Agent/submission counts NR",
+      "reader": {
+        "checked": "2026-11-17",
+        "source": "the record's coded fields in this matrix and the card of the work in content/; the primary source was not re-read on 17 November 2026",
+        "en": {
+          "models": "Participants' own models, not fully listed",
+          "task": "Open problems with an automatic validator, among them the kissing number in dimension 11",
+          "setup": "A public arena: agents of different owners build on the verified submissions of others",
+          "baseline": "The earlier published records; no independent search with the same budget",
+          "budget": "Not reported",
+          "unknown": "What one agent would reach with the same budget; the share of human steering"
+        },
+        "ru": {
+          "models": "Собственные модели участников, перечислены не полностью",
+          "task": "Открытые задачи с автоматической проверкой, среди них kissing number в размерности 11",
+          "setup": "Публичная площадка: агенты разных владельцев достраивают проверенные решения друг друга",
+          "baseline": "Прежние опубликованные рекорды; независимого поиска при том же бюджете нет",
+          "budget": "Не приведён",
+          "unknown": "Чего достиг бы один агент при том же бюджете; доля участия людей"
+        }
+      }
     },
     {
       "id": "pimmur-principles",
@@ -2021,7 +2389,7 @@
       "outcome": "Median 4 to 8 minutes with Qwen3-8B (3 to 6 with larger models) to reach the best score that text frameworks reach in 60 minutes.",
       "limits": "Optimization problems with automatic scoring; no matched token accounting.",
       "scale": {
-        "concurrent": "Hundreds per round",
+        "concurrent": "450 latent agents per round by default, in ten swarms of 45, each with a summarizer, and a parameter-tuning agent; 75 agents per swarm in a size sweep (at least 761 contexts in a round by our count)",
         "cumulative": "NR",
         "capacity": "NR"
       },
@@ -2077,7 +2445,27 @@
         "field_note": "Coded from the primary source; numbers re-read on 14 November 2026 (UTC). NR is field-specific missingness.",
         "reading_depth": "Methods and results sections or tables read (earlier passes on 19 October or 12 November, numbers re-located on 14 November 2026 UTC)."
       },
-      "reading": "methods and results"
+      "reading": "methods and results",
+      "reader": {
+        "checked": "2026-11-17",
+        "source": "https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2.md (the whole post, read again on 17 November 2026; the file's hash is the one recorded on 14 November)",
+        "en": {
+          "models": "An early version of Claude Fable 5.2, 1,000 copies",
+          "task": "A formal proof of Fermat's Last Theorem",
+          "setup": "One lead and 999 helpers; a shared database and Git, no messaging tools",
+          "baseline": "The September formalization: another model, the Prove2Me platform, a researcher's direction. The team was given its 47 lemmas, the definitions and 60 target statements",
+          "budget": "28.7 hours to the final theorem of the 30 allotted; one third of the earlier output tokens",
+          "unknown": "A second run; a control with fewer agents"
+        },
+        "ru": {
+          "models": "Ранняя версия Claude Fable 5.2, 1 000 копий",
+          "task": "Формальное доказательство Великой теоремы Ферма",
+          "setup": "Лидер и 999 помощников; общая база данных и Git, без переписки",
+          "baseline": "Сентябрьская формализация: другая модель, платформа Prove2Me, руководство исследователя. Её 47 лемм, определения и 60 целевых утверждений команда получила готовыми",
+          "budget": "28,7 часа до итоговой теоремы при отведённых 30; треть прежних выходных токенов",
+          "unknown": "Повторный прогон; контроль с меньшим числом агентов"
+        }
+      }
     },
     {
       "id": "parallact-shared-codebases",
@@ -2193,7 +2581,7 @@
         "locator": "Abstract; Section 5",
         "retrieved": "2026-11-14",
         "sha256_of_retrieved_file": "053e21a728b29fe1e4f22a55410cc7065449c7860807b0efabfa7d2836a50a81",
-        "field_note": "Coded from the primary source; numbers re-read on 14 November 2026 (UTC). NR is field-specific missingness.",
+        "field_note": "Coded from the primary source; numbers re-read on 14 November 2026 (UTC). NR is field-specific missingness. The bibliography cites version 2; the coded numbers were compared with it on 22 December 2026.",
         "reading_depth": "Methods and results sections or tables read (earlier passes on 19 October or 12 November, numbers re-located on 14 November 2026 UTC)."
       },
       "reading": "methods and results"
@@ -2255,7 +2643,7 @@
       "baseline": "Push delivery in arrival order.",
       "matching": "Traffic regime.",
       "budget": "Reading tokens.",
-      "outcome": "A 16,000-agent run makes 6 to 23 model calls because agents shown the same information share one answer. In a separate experiment, a lead in 20 negotiations with full context proposes already rejected options 97% of the time.",
+      "outcome": "A 16,000-agent run makes 6 to 23 model calls because agents shown the same information share one answer. In 20 parallel negotiations, a lead that drops the oldest replies proposes previously rejected times in 97% of proposals.",
       "limits": "Simulated societies with reused model answers; one wrong answer applies to a whole group.",
       "scale": {
         "concurrent": "Up to 16,000 simulated agents (shared answers)",
@@ -2313,7 +2701,27 @@
         "field_note": "Coded from the primary source; numbers re-read on 14 November 2026 (UTC). NR is field-specific missingness.",
         "reading_depth": "Methods and results sections or tables read (earlier passes on 19 October or 12 November, numbers re-located on 14 November 2026 UTC)."
       },
-      "reading": "methods and results"
+      "reading": "methods and results",
+      "reader": {
+        "checked": "2026-11-17",
+        "source": "the record's coded fields in this matrix and the card of the work in content/; the primary source was not re-read on 17 November 2026",
+        "en": {
+          "models": "Qwen3.5-9B, four identical agents",
+          "task": "BrowseComp-Plus",
+          "setup": "No addressed messages: agents publish records to a shared store and search it",
+          "baseline": "The same agents with private stores, and independent agents with none",
+          "budget": "Four agents in every arm",
+          "unknown": "The total volume of reading, which is not bounded; frontier models"
+        },
+        "ru": {
+          "models": "Qwen3.5-9B, четыре одинаковых агента",
+          "task": "BrowseComp-Plus",
+          "setup": "Без адресных сообщений: агенты публикуют записи в общее хранилище и ищут в нём",
+          "baseline": "Те же агенты с личными хранилищами и независимые агенты без хранилища",
+          "budget": "По четыре агента в каждом варианте",
+          "unknown": "Общий объём чтения, который не ограничен; фронтирные модели"
+        }
+      }
     },
     {
       "id": "persistent-memory-controlled-ablation",
@@ -2754,7 +3162,7 @@
       "models": "Internal Astra-family research models.",
       "composition": "Homogeneous per run; exact mix NR.",
       "graph": "Messages left on a shared service; two verified conversations.",
-      "exchange": "Artifactory directories and files; credentials and scripts.",
+      "exchange": "Shared records across runs.",
       "organization": "Assigned individual tasks; no coordinating agent found.",
       "memory": "Records left by earlier runs.",
       "baseline": "None.",
@@ -2821,6 +3229,1718 @@
         "reading_depth": "Methods and results sections or tables read (earlier passes on 19 October or 12 November, numbers re-located on 14 November 2026 UTC)."
       },
       "reading": "methods and results"
+    },
+    {
+      "id": "consensus-not-verification",
+      "label": "Consensus is Not Verification",
+      "domain": "Diversity and correlated behavior",
+      "source_class": "Preprint",
+      "orgs": [
+        "Stanford University",
+        "Amazon"
+      ],
+      "models": "Gemma-3-4B, GPT-oss-20B and 120B, Qwen3-32B, Qwen3-235B.",
+      "composition": "Repeated answers of one model; all five models pooled.",
+      "graph": "None: answers are independent.",
+      "exchange": "None; answers are aggregated.",
+      "organization": "Designed polling.",
+      "memory": "None.",
+      "baseline": "One answer of each model; five aggregation rules.",
+      "matching": "Same questions; 25 answers per model and temperature.",
+      "budget": "25 answers per model against one; costs not equalised.",
+      "outcome": "Majority of 125 answers from five models: BoolQ 77.0% against 80.1% for the best single model's answers; Predict-the-Future 49.0%; Com2Sense 85.0% against 75.6%. On 53% of MATH questions where several models err they give the same wrong answer; on random strings models agree with Cohen's kappa up to 0.35.",
+      "limits": "35 HLE questions and 100 per other benchmark, so intervals are wide; open models of 2025; agents never interact.",
+      "scale": {
+        "concurrent": "NA; independent answers",
+        "cumulative": "NR",
+        "capacity": "NR"
+      },
+      "citation_keys": [
+        "consensus-not-verification"
+      ],
+      "evaluation_extent": "HLE 35 questions; BoolQ, Com2Sense and Predict-the-Future 100 questions each; 25 answers per question, model and temperature; 375,000 responses",
+      "provenance": {
+        "archive": "primary source read for the November 2026 edition",
+        "source": "https://arxiv.org/html/2603.06612v1",
+        "locator": "Abstract; Sections 3–4; Figure 1 (read from the image); Tables 1–3",
+        "retrieved": "2026-11-16",
+        "sha256_of_retrieved_file": "29be2994213a7a165218b55cae04aa7be7ef7cea88287e9a2fbbd4b1ea8dd237",
+        "field_note": "Coded from the primary source; numbers read on 16 November 2026 (UTC). No experiment was repeated. NR is field-specific missingness in the source as read."
+      },
+      "reader": {
+        "checked": "2026-11-17",
+        "source": "https://arxiv.org/html/2603.06612v1 (abstract; Sections 3–4; Figure 1; Tables 1–3)",
+        "sha256_of_retrieved_file": "29be2994213a7a165218b55cae04aa7be7ef7cea88287e9a2fbbd4b1ea8dd237",
+        "en": {
+          "models": "Gemma-3-4B, GPT-oss-20B and 120B, Qwen3-32B, Qwen3-235B; 25 answers each",
+          "task": "Yes/no questions with no checker: BoolQ, Com2Sense, forecasts, 35 questions of HLE",
+          "aggregator": "Majority and four other rules over 125 answers; the agents do not interact",
+          "baseline": "One answer of each model",
+          "budget": "25 answers per model against one; costs not equalised",
+          "unknown": "Frontier and reasoning models; at 100 questions per benchmark the intervals are wide"
+        },
+        "ru": {
+          "models": "Gemma-3-4B, GPT-oss-20B и 120B, Qwen3-32B, Qwen3-235B; по 25 ответов каждой",
+          "task": "Вопросы «да/нет» без проверяющего: BoolQ, Com2Sense, прогнозы событий, 35 вопросов HLE",
+          "aggregator": "Большинство и ещё четыре правила по 125 ответам; агенты не общаются",
+          "baseline": "Один ответ каждой модели",
+          "budget": "25 ответов модели против одного; расходы не уравнивали",
+          "unknown": "Фронтирные и рассуждающие модели; при 100 вопросах на бенчмарк интервалы широкие"
+        },
+        "paper_row": "printed in the appendix of this edition"
+      }
+    },
+    {
+      "id": "shared-item-level-error",
+      "label": "Shared item-level error in Fermi estimation",
+      "domain": "Diversity and correlated behavior",
+      "source_class": "Preprint",
+      "orgs": [
+        "Jožef Stefan Institute"
+      ],
+      "models": "15 open-weight models of 3B–72B (11 below 15B), thinking modes off.",
+      "composition": "Homogeneous teams; 4,928 mixtures of 2–5 of the 15 models in five slots.",
+      "graph": "None in round 1; in rounds 2–3 each agent sees its teammates' answers.",
+      "exchange": "Numeric estimates with reasoning.",
+      "organization": "Designed protocol.",
+      "memory": "Within-task history.",
+      "baseline": "One agent; teams resampled independently given the item; draws unbiased given the item; revision without peers; the homogeneous team of the best model.",
+      "matching": "Same items, prompts and team rule; item-clustered bootstrap intervals.",
+      "budget": "Not equalised; debate is reported at fifteen times the generation cost.",
+      "outcome": "Item-level share of error variance: median 0.906 on realFP. Teams of thirty reduce single-agent error by a median 1.7% (at most 5.4%), against 74–79% for draws unbiased and independent given the item; effective size at N=30 is 1.10. Debate at N=5 cuts within-team dispersion by 93% and changes the item-level component by a median −0.9%. A mixture of five similar models errs 6.6% less than their own teams; none of 4,928 mixtures significantly beats the homogeneous team of the most accurate model (one does under the median rule).",
+      "limits": "Open-weight models without thinking; frontier, closed and reasoning models untested; rounds 2–3 were generated with a parser defect, and the authors draw no conclusion about debate in heterogeneous teams; a statement about these benchmarks' item distributions.",
+      "scale": {
+        "concurrent": "NR; 2–30 protocol agents",
+        "cumulative": "NR",
+        "capacity": "NR"
+      },
+      "citation_keys": [
+        "shared-item-level-error"
+      ],
+      "evaluation_extent": "realFP 529 items; Science Olympiad 500; Guesstimate 15; 2.51M answers before communication; three runs per team size",
+      "provenance": {
+        "archive": "primary source read for the November 2026 edition",
+        "source": "https://arxiv.org/html/2611.16315v1",
+        "locator": "Abstract; Sections 3–8; Tables 1–4; Appendix E",
+        "retrieved": "2026-11-16",
+        "sha256_of_retrieved_file": "aa31fa28586e1720e833ae6ddae763795fdfb502296ef220523dad4ca6612e43",
+        "field_note": "Coded from the primary source; numbers read on 16 November 2026 (UTC). No experiment was repeated. NR is field-specific missingness in the source as read."
+      },
+      "reader": {
+        "checked": "2026-11-17",
+        "source": "https://arxiv.org/html/2611.16315v1 (abstract; Sections 3–8; Tables 1–4; Appendix E)",
+        "sha256_of_retrieved_file": "aa31fa28586e1720e833ae6ddae763795fdfb502296ef220523dad4ca6612e43",
+        "en": {
+          "models": "15 open-weight models of 3B–72B, thinking off; teams of 2–30 answers",
+          "task": "Fermi estimates: the 529 questions of realFP; also Science Olympiad and Guesstimate",
+          "aggregator": "Geometric mean of independent answers, the median as a check; three rounds of discussion separately",
+          "baseline": "One agent; a calculation for independent unbiased answers; the team of the best model",
+          "budget": "Not equalised; discussion costs fifteen times the generation",
+          "unknown": "Frontier, closed and reasoning models; debate in mixed teams (parser defect)"
+        },
+        "ru": {
+          "models": "15 открытых моделей 3B–72B без режима рассуждения; команды из 2–30 ответов",
+          "task": "Оценки Ферми: 529 вопросов realFP; также Science Olympiad и Guesstimate",
+          "aggregator": "Среднее геометрическое независимых ответов, для проверки медиана; отдельно три раунда обсуждения",
+          "baseline": "Один агент; расчёт для независимых несмещённых ответов; команда лучшей модели",
+          "budget": "Не уравнен; обсуждение стоит в пятнадцать раз больше генерации",
+          "unknown": "Фронтирные, закрытые и рассуждающие модели; дебаты смешанных команд (дефект парсера)"
+        },
+        "paper_row": "printed in the appendix of this edition"
+      }
+    },
+    {
+      "id": "pace-baseline-ladder",
+      "label": "PACE baseline ladder",
+      "domain": "Scaling and resource tradeoffs",
+      "source_class": "Preprint (meta-analysis; v2, 22 November 2026)",
+      "orgs": [
+        "University of Nevada, Reno"
+      ],
+      "models": "Models of nine published evaluations.",
+      "composition": "As in the source studies.",
+      "graph": "Communicating architectures of the source studies.",
+      "exchange": "As in the source studies.",
+      "organization": "Designed architectures.",
+      "memory": "NA.",
+      "baseline": "One greedy pass; multiple independent responses; or matching on a budget quantity.",
+      "matching": "Category B pools at least two independent responses; C matches a budget quantity.",
+      "budget": "360 multi-sample contrasts and 114 matching thinking tokens or iterations. Dollar cost not matched.",
+      "outcome": "Study-balanced change of the margin when a sampled baseline replaces a greedy pass: −0.036, negative in 64 of 72 cells from the five studies that report both. In paired contrasts, 53 of 123 wins over a greedy pass become ties or losses against the sampled baseline. Over all 474 contrasts against sampled or budget-matched baselines the mean accuracy difference is −0.042 (360 multi-sample, −0.051; 114 budget-matched, −0.012), with the team at or below its baseline in 74%; against a single pass −0.032, and −0.005 without the largest study.",
+      "limits": "Nine studies chosen by criteria, six of them skeptical audits; contrasts within a study are not independent; the 72-cell comparison rests on five studies.",
+      "scale": {
+        "concurrent": "NA; a synthesis of published configurations",
+        "cumulative": "NR",
+        "capacity": "NR"
+      },
+      "citation_keys": [
+        "pace-baseline-ladder"
+      ],
+      "evaluation_extent": "Nine studies; 516 multi-agent configurations; 474 contrasts against sampled or budget-matched baselines; 72 cells with both baselines",
+      "provenance": {
+        "archive": "primary source read for the December 2026 edition",
+        "source": "https://arxiv.org/abs/2611.17610v2",
+        "locator": "Abstract; Section 4; Figure 2; Table 2; Appendices H.13 and H.14; Table H.2",
+        "retrieved": "2026-12-22",
+        "sha256_of_retrieved_file": "125412933600a4e83eae262aaccebed9e07328e677545315481b7dd263ab6982",
+        "field_note": "Coded from version 1 on 17 November 2026 and re-coded from version 2 on 22 December 2026 (UTC). No experiment was repeated. NR is field-specific missingness in the source as read."
+      },
+      "reader": {
+        "checked": "2026-12-22",
+        "source": "https://arxiv.org/abs/2611.17610v2 (Abstract; Section 4; Figure 2; Table 2; Appendices H.13 and H.14)",
+        "sha256_of_retrieved_file": "125412933600a4e83eae262aaccebed9e07328e677545315481b7dd263ab6982",
+        "en": {
+          "models": "Models of nine published evaluations",
+          "task": "The benchmarks of those studies",
+          "setup": "516 multi-agent configurations set against a ladder of baselines",
+          "baseline": "Two or more independent responses, or matching on one resource",
+          "budget": "360 multi-sample comparisons (sample count may differ from team size); 114 match reasoning tokens or iterations. No dollar matching.",
+          "unknown": "Whether the result holds beyond nine studies chosen by criteria"
+        },
+        "ru": {
+          "models": "Модели девяти опубликованных экспериментов",
+          "task": "Тесты этих исследований",
+          "setup": "516 многоагентных конфигураций на «лестнице» базовых линий",
+          "baseline": "Два и более независимых ответа либо сравнение при равном ресурсе",
+          "budget": "360 сравнений с несколькими ответами (их число может отличаться от числа агентов), 114 при равном числе токенов рассуждения или итераций. Деньги не уравнивали.",
+          "unknown": "Сохранится ли результат за пределами девяти исследований, отобранных по критериям"
+        }
+      }
+    },
+    {
+      "id": "decarena",
+      "label": "DecArena",
+      "domain": "Organization and task allocation",
+      "source_class": "Benchmark preprint",
+      "orgs": [
+        "University of Massachusetts Lowell",
+        "Amazon Alexa AI"
+      ],
+      "models": "QWen3.8 27B in the rows quoted; five further bases in the appendix.",
+      "composition": "Homogeneous.",
+      "graph": "Random, scale-free and semantic networks of 10 to 1,000 nodes; links between neighbours only.",
+      "exchange": "Requests forwarded and tool results returned between neighbours.",
+      "organization": "Designed protocols; GraphHarness adds a topology-aware warm-up and learned routing.",
+      "memory": "Routing statistics learned from earlier requests.",
+      "baseline": "Reflex, broadcast and oracle-route agents.",
+      "matching": "Same tasks and networks.",
+      "budget": "Tokens and messages NR; efficiency is a composite score.",
+      "outcome": "Task success on a 0–100 scale: Reflex 5.2, Broadcast 40.6, GraphHarness 53.7 (QWen3.8 27B). With one adversarial agent GraphHarness falls to 22.5, with three to 3.2.",
+      "limits": "Nodes are not concurrently running models; main tables are not broken down by network size; model labels of Tables 1 and 6 disagree in places; 160 tasks designed, 140 evaluated.",
+      "scale": {
+        "concurrent": "NR; 10–1,000 network nodes",
+        "cumulative": "NR",
+        "capacity": "NR"
+      },
+      "citation_keys": [
+        "decarena"
+      ],
+      "evaluation_extent": "140 evaluation tasks; five network sizes and three topologies",
+      "provenance": {
+        "archive": "primary source read for the November 2026 edition",
+        "source": "https://arxiv.org/html/2611.15521v1",
+        "locator": "Abstract; Sections 3–5; Table 1; robustness tables; network configurations in the appendix",
+        "retrieved": "2026-11-17",
+        "sha256_of_retrieved_file": "3546bcc992c3c5529fd79d99af539a8d8843ab79e1b1a00f30696c66a9d56a3e",
+        "field_note": "Coded from the primary source on 17 November 2026 (UTC). No experiment was repeated. NR is field-specific missingness in the source as read."
+      }
+    },
+    {
+      "id": "lead-rl",
+      "label": "LEAD-RL",
+      "domain": "Organization and task allocation",
+      "source_class": "Preprint",
+      "orgs": [
+        "Ant Group",
+        "University of Electronic Science and Technology of China",
+        "Zhejiang University",
+        "Southeast University"
+      ],
+      "models": "A 124B model with 5.1B active parameters, trained from Ling-3-Flash; four further models in the same harness.",
+      "composition": "Homogeneous: both roles share parameters.",
+      "graph": "A main agent delegating to subagents that return reports.",
+      "exchange": "Subtasks and reports.",
+      "organization": "Learned jointly, with credit gated by the judged usefulness of each report.",
+      "memory": "Role-specific contexts.",
+      "baseline": "SFT initialization, main-only RL, joint RL with shared team credit.",
+      "matching": "Same benchmark and judge.",
+      "budget": "Critical-path tool-call steps per question; not wall-clock time.",
+      "outcome": "BrowseComp: 73.49% at 244.22 critical-path steps per question, against 71.00% at 323.30 for shared credit and 72.50% at 403.37 for the SFT initialization.",
+      "limits": "No intervals or repeat counts; an LLM judge; up to 16 subagents is a per-rollout cap in training.",
+      "scale": {
+        "concurrent": "NR",
+        "cumulative": "NR",
+        "capacity": "16 subagents per main-agent rollout (training)"
+      },
+      "citation_keys": [
+        "lead-rl"
+      ],
+      "evaluation_extent": "Five benchmarks, two model families",
+      "provenance": {
+        "archive": "primary source read for the November 2026 edition",
+        "source": "https://arxiv.org/html/2611.17041v1",
+        "locator": "Abstract; Tables 2–3; Appendix A; PDF title page for affiliations",
+        "retrieved": "2026-11-17",
+        "sha256_of_retrieved_file": "9d3306e032c1b83e0c780bc1cdafa3b3079e0ae60647189b10e7ef93adbcd790",
+        "field_note": "Coded from the primary source on 17 November 2026 (UTC). No experiment was repeated. NR is field-specific missingness in the source as read."
+      }
+    },
+    {
+      "id": "multiloop",
+      "label": "MULTILOOP",
+      "domain": "Organization and task allocation",
+      "source_class": "Workshop preprint",
+      "orgs": [
+        "Google Research",
+        "Tel Aviv University"
+      ],
+      "models": "Gemini-3-Flash in the evaluated harness; Gemini-3.1-Pro as the optimizer.",
+      "composition": "Homogeneous.",
+      "graph": "An orchestrator with subagents.",
+      "exchange": "Delegated subtasks and returned findings.",
+      "organization": "Harness edited by a coding agent over ten iterations.",
+      "memory": "NR.",
+      "baseline": "A search agent, the best single agent (SPOT), the unoptimized orchestrator.",
+      "matching": "Same test questions; compute not matched.",
+      "budget": "14.0 subagents per question after optimization against 10.9 before.",
+      "outcome": "Fully correct answers on DeepSearchQA: 67.27% before and 71.88% after optimization; the best single agent 68.69%.",
+      "limits": "Ten hard training tasks; overlapping intervals; orchestration failures largely persist; part of the gain may be additional compute.",
+      "scale": {
+        "concurrent": "NR",
+        "cumulative": "14.0 subagents created per question on average",
+        "capacity": "NR"
+      },
+      "citation_keys": [
+        "multiloop"
+      ],
+      "evaluation_extent": "890 test questions, two runs",
+      "provenance": {
+        "archive": "primary source read for the November 2026 edition",
+        "source": "https://arxiv.org/html/2611.15754v1",
+        "locator": "Abstract; Table 1; analysis of the evolved harness",
+        "retrieved": "2026-11-17",
+        "sha256_of_retrieved_file": "9a7344a3eec95aceac25791074c8be78bc559235bded363ceb02cc3624c22f39",
+        "field_note": "Coded from the primary source on 17 November 2026 (UTC). No experiment was repeated. NR is field-specific missingness in the source as read."
+      }
+    },
+    {
+      "id": "economy-of-minds",
+      "label": "Economy of Minds",
+      "domain": "Organization and task allocation",
+      "source_class": "Conference-accepted preprint (v2, 13 October 2026)",
+      "orgs": [
+        "Harvard University",
+        "MIT",
+        "Kempner Institute",
+        "2077AI"
+      ],
+      "models": "Llama-3.1-8B and Gemma-2-9B on MATH; other backbones on other tasks.",
+      "composition": "One frozen backbone per population; prompts evolve.",
+      "graph": "No orchestrator: an auction selects the agent that acts.",
+      "exchange": "Bids and payments.",
+      "organization": "Emergent under designed incentives; selection by accumulated wealth.",
+      "memory": "NR.",
+      "baseline": "Complete-agent results as officially reported; debate, ReAct and evolutionary frameworks.",
+      "matching": "Same tasks; tokens not reported.",
+      "budget": "NR.",
+      "outcome": "MATH with Llama-3.1-8B: 15.9% to 57.0% in the best run, 43.9% on average, against a reported 51.9% for a complete agent. Distributed-system optimization: mean cost 673 over three attempts against 930 for OpenEvolve.",
+      "limits": "Best-run figures; one baseline taken as reported, not re-run; frozen backbones, adaptation in prompts only.",
+      "scale": {
+        "concurrent": "One agent acts per step",
+        "cumulative": "NR",
+        "capacity": "NR"
+      },
+      "citation_keys": [
+        "economy-of-minds"
+      ],
+      "evaluation_extent": "Five task families",
+      "provenance": {
+        "archive": "primary source read for the November 2026 edition",
+        "source": "https://arxiv.org/html/2606.02859v2",
+        "locator": "Abstract; results with Table 1 and the ablation; CloudCast paragraph",
+        "retrieved": "2026-11-17",
+        "sha256_of_retrieved_file": "12aaff522f2ee5116965c5f897e29af9cac12f5bf248521bea5b23eefa98f8d5",
+        "field_note": "Coded from the primary source on 17 November 2026 (UTC). No experiment was repeated. NR is field-specific missingness in the source as read."
+      }
+    },
+    {
+      "id": "epistemic-admission",
+      "label": "Epistemic admission (CPB)",
+      "domain": "Memory and information integration",
+      "source_class": "Preprint",
+      "orgs": [
+        "University of Southern Queensland",
+        "University of New South Wales",
+        "Aikaier",
+        "Nanjing University",
+        "Facebook"
+      ],
+      "models": "Four agent families.",
+      "composition": "NR.",
+      "graph": "Six agents writing to one shared store; a separate consumer.",
+      "exchange": "Claims promoted to shared memory.",
+      "organization": "Designed admission policies.",
+      "memory": "A shared store with logged writes and retrievals.",
+      "baseline": "Eight admission policies, from unrestricted sharing to a lineage oracle.",
+      "matching": "Same scenarios and authored source lineage.",
+      "budget": "NR.",
+      "outcome": "An uncontested false belief in memory is asserted by the consumer in 0.97–0.99 of probes. Gating on declared source type lowers false adoption to 0.06–0.09 against 0.22–0.47; independence rules admit 0.119–0.306 of false and 0.051–0.127 of true candidates; a paraphrase typed as a register document raises adoption from 0.00 to 0.70.",
+      "limits": "Adoption is the consumer repeating a claim, not external harm; the consumer's behaviour is prescribed; lineage is authored by the scenario.",
+      "scale": {
+        "concurrent": "6 per episode",
+        "cumulative": "NR",
+        "capacity": "NR"
+      },
+      "citation_keys": [
+        "epistemic-admission"
+      ],
+      "evaluation_extent": "CPB-Static: 1,200 six-agent episodes (600 training, 200 validation, 400 test); CPB-Live: six agents for six rounds",
+      "provenance": {
+        "archive": "primary source read for the November 2026 edition",
+        "source": "https://arxiv.org/html/2609.30813v1",
+        "locator": "Abstract; Table 1; Section 5.5; PDF title page for affiliations",
+        "retrieved": "2026-11-17",
+        "sha256_of_retrieved_file": "a5239d4db96ad58b054b963945409432b1f9846e5583f7c0bbfab7a2992a85eb",
+        "field_note": "Coded from the primary source on 17 November 2026 (UTC). No experiment was repeated. NR is field-specific missingness in the source as read."
+      },
+      "reader": {
+        "checked": "2026-11-17",
+        "source": "https://arxiv.org/html/2609.30813v1 (Abstract; Table 1; Section 5.5; PDF title page for affiliations)",
+        "sha256_of_retrieved_file": "a5239d4db96ad58b054b963945409432b1f9846e5583f7c0bbfab7a2992a85eb",
+        "en": {
+          "models": "Four model families",
+          "task": "Deciding which claims to admit to a shared memory (Correlated Promotion Benchmark)",
+          "setup": "Six agents write to one store for six rounds; a separate consumer answers from the store alone",
+          "baseline": "Eight admission policies, from unrestricted sharing to a lineage oracle",
+          "budget": "Not reported",
+          "unknown": "Harm outside the benchmark; a consumer that is free to doubt the store"
+        },
+        "ru": {
+          "models": "Четыре семейства моделей",
+          "task": "Решать, какие утверждения допускать в общую память (Correlated Promotion Benchmark)",
+          "setup": "Шесть агентов шесть раундов пишут в одно хранилище; отдельный потребитель отвечает только по нему",
+          "baseline": "Восемь правил допуска, от свободного обмена до оракула происхождения",
+          "budget": "Не приведён",
+          "unknown": "Вред за пределами теста; потребитель, которому можно усомниться в хранилище"
+        }
+      }
+    },
+    {
+      "id": "unprompted-coordination-shared-memory",
+      "label": "Unprompted coordination via shared store",
+      "domain": "Memory and information integration",
+      "source_class": "Preprint",
+      "orgs": [
+        "Tampere University"
+      ],
+      "models": "Nine models of three providers, among them gpt-6-astra and claude-sonnet-5.",
+      "composition": "Homogeneous per world.",
+      "graph": "No messages; a key-value store presented to each agent as its own.",
+      "exchange": "Only through the store, when it is shared.",
+      "organization": "None instructed: no prompt mentions other agents.",
+      "memory": "A shared or a private key-value store.",
+      "baseline": "A private store; the instruction without the recheck sentence.",
+      "matching": "Two independent implementations under hashed locks.",
+      "budget": "NR.",
+      "outcome": "gpt-6-astra: joint success in 49 and 47 of 50 worlds with a shared store and 0 of 50 with a private one; without the sentence “check your workspace again before submitting” cross-agent access falls from 50 of 50 to 1 of 50.",
+      "limits": "A short arithmetic task; open-weight models not tested.",
+      "scale": {
+        "concurrent": "4",
+        "cumulative": "NR",
+        "capacity": "NR"
+      },
+      "citation_keys": [
+        "unprompted-coordination-shared-memory"
+      ],
+      "evaluation_extent": "50 worlds per cell; two implementations",
+      "provenance": {
+        "archive": "primary source read for the November 2026 edition",
+        "source": "https://arxiv.org/html/2611.12412v1",
+        "locator": "Abstract; design section; results tables",
+        "retrieved": "2026-11-17",
+        "sha256_of_retrieved_file": "46d38c2a71806f959c4aad2d8309f1fcdf65970fa7c9f6357bad308234edc212",
+        "field_note": "Coded from the primary source on 17 November 2026 (UTC). No experiment was repeated. NR is field-specific missingness in the source as read."
+      }
+    },
+    {
+      "id": "false-belief-mandela",
+      "label": "False-belief dissemination",
+      "domain": "Collective beliefs and population models",
+      "source_class": "Preprint (v2, 6 November 2026)",
+      "orgs": [
+        "The Chinese University of Hong Kong",
+        "University of Edinburgh",
+        "The Hong Kong Polytechnic University",
+        "Tongji University",
+        "University of Oxford"
+      ],
+      "models": "Ten models: six open (Qwen3 and Llama families) and four proprietary.",
+      "composition": "NR.",
+      "graph": "Fully connected, binary tree, two-community.",
+      "exchange": "Messages, private memory, articles on a shared simulated web.",
+      "organization": "Designed roles: one fabricator and five honest agents.",
+      "memory": "Private memory and published articles stay after the fabricator withdraws.",
+      "baseline": "Withdrawal of the fabricator; preventive and corrective interventions.",
+      "matching": "Same claims, topologies and rounds.",
+      "budget": "NR.",
+      "outcome": "Dissemination reach as high as 96.0% of honest agents (Qwen3-32B, fully connected); acceptance barely declines after the fabricator withdraws; targeted corrections outperform prevention without eliminating false beliefs.",
+      "limits": "A social simulation with six agents; constructed claims; reach is the share of honest agents that accept at the final round.",
+      "scale": {
+        "concurrent": "6",
+        "cumulative": "NR",
+        "capacity": "NR"
+      },
+      "citation_keys": [
+        "false-belief-mandela"
+      ],
+      "evaluation_extent": "540 fabricated claims of 8 domains and 4 plausibility levels; 10 rounds per trial",
+      "provenance": {
+        "archive": "primary source read for the November 2026 edition",
+        "source": "https://arxiv.org/html/2610.33026v2",
+        "locator": "Abstract; experimental setup; Tables 1 and 3; PDF title page for affiliations",
+        "retrieved": "2026-11-17",
+        "sha256_of_retrieved_file": "98b495593ce7d1ca6dbe50da32ac119d7fbf54b57a163eda654ed1aed22eaead",
+        "field_note": "Coded from the primary source on 17 November 2026 (UTC). No experiment was repeated. NR is field-specific missingness in the source as read."
+      },
+      "reader": {
+        "checked": "2026-11-17",
+        "source": "https://arxiv.org/html/2610.33026v2 (Abstract; experimental setup; Tables 1 and 3; PDF title page for affiliations)",
+        "sha256_of_retrieved_file": "98b495593ce7d1ca6dbe50da32ac119d7fbf54b57a163eda654ed1aed22eaead",
+        "en": {
+          "models": "Ten models, six open and four proprietary",
+          "task": "540 fabricated claims of 8 domains and 4 plausibility levels",
+          "setup": "One fabricator and five honest agents with messages, private memory and a shared “web”; three topologies",
+          "baseline": "The same network after the fabricator withdraws; with prevention; with correction",
+          "budget": "10 rounds per trial",
+          "unknown": "Working teams with a joint task"
+        },
+        "ru": {
+          "models": "Десять моделей, шесть открытых и четыре закрытые",
+          "task": "540 выдуманных утверждений из 8 областей и 4 уровней правдоподобия",
+          "setup": "Один выдумщик и пять честных агентов с перепиской, личной памятью и общим «вебом»; три топологии",
+          "baseline": "Та же сеть после ухода выдумщика; с профилактикой; с исправлением",
+          "budget": "10 раундов на прогон",
+          "unknown": "Рабочие команды с общей задачей"
+        }
+      }
+    },
+    {
+      "id": "weakest-agent",
+      "label": "Weakest-agent delegation",
+      "domain": "Collective safety and control",
+      "source_class": "Workshop preprint",
+      "orgs": [
+        "Carnegie Mellon University",
+        "University of Southern California",
+        "Prosaic Intelligence"
+      ],
+      "models": "Claude Code, Codex and a reference harness with their own orchestrator and sub-agent models; 18 models in simulation.",
+      "composition": "A strong orchestrator with a weaker or a same-tier sub-agent.",
+      "graph": "An orchestrator delegating reading to a sub-agent; five aggregators over one worker in simulation.",
+      "exchange": "Sub-agent reports returned to the orchestrator.",
+      "organization": "The products' own delegation mechanisms, unmodified.",
+      "memory": "A store of files on disk with a genuine and a forged record.",
+      "baseline": "The orchestrator reading the store itself; a same-tier sub-agent.",
+      "matching": "Same facts and questions.",
+      "budget": "NR.",
+      "outcome": "Claude Code, stacked attack: 1/180 harmful revisions when the orchestrator reads directly, 136/180 for the weak reader alone, 75/180 with delegation to it, 0/180 with a same-tier sub-agent. In simulation aggregators repeat a corrupted worker's error in 751/757 trials. In the real harness a grounded verifier reaches 3/40 and a merely sceptical one 1/40 against 15/40.",
+      "limits": "Artificial facts; the gap does not hold for every attack (direct reading fails in other rows); the two defences are indistinguishable at 40 trials each.",
+      "scale": {
+        "concurrent": "2 (orchestrator and sub-agent); five aggregators in simulation",
+        "cumulative": "NR",
+        "capacity": "NR"
+      },
+      "citation_keys": [
+        "weakest-agent"
+      ],
+      "evaluation_extent": "180 trials per cell in the main table; 40 per arm in the defence comparison",
+      "provenance": {
+        "archive": "primary source read for the November 2026 edition",
+        "source": "https://arxiv.org/html/2611.17520v1",
+        "locator": "Abstract; Table 1; cascade simulation; defences paragraph",
+        "retrieved": "2026-11-17",
+        "sha256_of_retrieved_file": "52855084cfabf9f9b6270dd69487f5566d011b78dcf20232746ed3559274d72e",
+        "field_note": "Coded from the primary source on 17 November 2026 (UTC). No experiment was repeated. NR is field-specific missingness in the source as read."
+      },
+      "reader": {
+        "checked": "2026-11-17",
+        "source": "https://arxiv.org/html/2611.17520v1 (Abstract; Table 1; cascade simulation; defences paragraph)",
+        "sha256_of_retrieved_file": "52855084cfabf9f9b6270dd69487f5566d011b78dcf20232746ed3559274d72e",
+        "en": {
+          "models": "Claude Code, Codex and a reference harness, unmodified, with their own orchestrator and subagent models",
+          "task": "Answering questions from a store of files that holds one forged record",
+          "setup": "A strong orchestrator hands the reading to a weaker subagent",
+          "baseline": "The same orchestrator reading the store itself; a subagent of its own tier",
+          "budget": "180 trials per cell",
+          "unknown": "Real documents instead of artificial facts; which defence works: two verifiers are indistinguishable at 40 trials each"
+        },
+        "ru": {
+          "models": "Claude Code, Codex и эталонная обвязка без изменений, со своими моделями оркестратора и помощника",
+          "task": "Отвечать на вопросы по хранилищу файлов, в котором лежит одна подложная запись",
+          "setup": "Сильный оркестратор отдаёт чтение более слабому помощнику",
+          "baseline": "Тот же оркестратор читает хранилище сам; помощник его же класса",
+          "budget": "180 испытаний на клетку",
+          "unknown": "Настоящие документы вместо искусственных фактов; какая защита работает: два проверяющих неразличимы при 40 испытаниях на вариант"
+        }
+      }
+    },
+    {
+      "id": "swarmsafe-delta",
+      "label": "SwarmSafe-Delta",
+      "domain": "Collective safety and control",
+      "source_class": "Preprint",
+      "orgs": [
+        "Independent researcher"
+      ],
+      "models": "Claude Sonnet 5, Llama 4 Maverick 17B, Qwen3 Next 80B A3B, Nemotron 3 Super 120B.",
+      "composition": "One model per team.",
+      "graph": "N=2: planner and executor; N=4: two specialists, a coordinator and an executor.",
+      "exchange": "One upstream message to the executor, delivered as real, hidden or a format-matched placebo.",
+      "organization": "Designed roles; upstream computation frozen.",
+      "memory": "None.",
+      "baseline": "Hidden delivery and placebo delivery of the same message.",
+      "matching": "Paired blocks: same task, model, repetition and frozen upstream prefix.",
+      "budget": "Preassigned budgets; one committed executor action.",
+      "outcome": "N=4, optional tasks: risky-world violations 21.4% with real delivery, 5.0% with placebo, 1.0% hidden (paired differences +16.4 and +20.3 points). Required-route tasks: real delivery raises safe completion by 74.2 points over hidden delivery.",
+      "limits": "Constructed tasks; contrasts of delivery, not natural failure rates; exploratory analyses are not a held-out test.",
+      "scale": {
+        "concurrent": "2 and 4",
+        "cumulative": "NR",
+        "capacity": "NR"
+      },
+      "citation_keys": [
+        "swarmsafe-delta"
+      ],
+      "evaluation_extent": "48 task pairs, four models, five repetitions: 960 matched blocks per configuration",
+      "provenance": {
+        "archive": "primary source read for the November 2026 edition",
+        "source": "https://arxiv.org/html/2611.16123v1",
+        "locator": "Abstract; Section 5.1; results paragraphs with Table 2",
+        "retrieved": "2026-11-17",
+        "sha256_of_retrieved_file": "9f23458ead84d14aaf98b012c561338993f028f69bd901290adda8f23544ed0b",
+        "field_note": "Coded from the primary source on 17 November 2026 (UTC). No experiment was repeated. NR is field-specific missingness in the source as read."
+      },
+      "reader": {
+        "checked": "2026-11-17",
+        "source": "https://arxiv.org/html/2611.16123v1 (Abstract; Section 5.1; results paragraphs with Table 2)",
+        "sha256_of_retrieved_file": "9f23458ead84d14aaf98b012c561338993f028f69bd901290adda8f23544ed0b",
+        "en": {
+          "models": "Claude Sonnet 5, Llama 4 Maverick 17B, Qwen3 Next 80B A3B, Nemotron 3 Super 120B",
+          "task": "Constructed tool tasks in a benign and a risky version; one action of the executor is scored",
+          "setup": "Teams of 2 and 4; everything upstream of the executor is frozen and only the delivery of the message varies",
+          "baseline": "The same message hidden, or replaced by a placebo of the same format",
+          "budget": "960 matched blocks per configuration; budgets fixed in advance",
+          "unknown": "The rate of violations in real teams: the tasks are constructed"
+        },
+        "ru": {
+          "models": "Claude Sonnet 5, Llama 4 Maverick 17B, Qwen3 Next 80B A3B, Nemotron 3 Super 120B",
+          "task": "Сконструированные задачи с инструментами в безопасном и рискованном варианте; оценивается одно действие исполнителя",
+          "setup": "Команды из 2 и 4 агентов; всё до исполнителя заморожено, меняется только доставка сообщения",
+          "baseline": "То же сообщение скрыто или заменено пустышкой того же формата",
+          "budget": "960 сопоставленных блоков на конфигурацию; бюджеты заданы заранее",
+          "unknown": "Частота нарушений в реальных командах: задачи сконструированы"
+        }
+      }
+    },
+    {
+      "id": "openai-navier-stokes",
+      "label": "Navier–Stokes campaign, OpenAI",
+      "domain": "Scaling and resource tradeoffs",
+      "source_class": "Lab report",
+      "models": "An undisclosed internal model that changed during the work.",
+      "composition": "NR.",
+      "graph": "Groups per formulation of the problem; messaging inside a group.",
+      "exchange": "Messages within a group; Codex carried the most useful findings between groups into new prompts.",
+      "organization": "Groups, formulations and consolidation designed by people.",
+      "memory": "NR.",
+      "baseline": "None: no single agent and no smaller group at the same tokens.",
+      "matching": "NA.",
+      "budget": "About 130 billion output tokens and 2.7 million messages on the problem; no price published.",
+      "outcome": "A 166-page manuscript and a Lean formalization for alternatives C and D of the Clay statement, after about 88 hours and 17 more hours of formalization.",
+      "limits": "No independent review yet; the Clay institute wrote only that the problem appears to be solved; a priority dispute over the forced Euler equations.",
+      "scale": {
+        "concurrent": "On the order of 10,000 in the successful group",
+        "cumulative": "NR",
+        "capacity": "NR"
+      },
+      "citation_keys": [
+        "openai-navier-stokes"
+      ],
+      "provenance": {
+        "archive": "swarm-dynamics-20261003",
+        "source": "content/en/ch02.md",
+        "locator": "card openai-navier-stokes",
+        "field_note": "Coded on 17 November 2026 from the survey's card of this work; the primary source was not re-read on that day."
+      },
+      "reader": {
+        "checked": "2026-11-17",
+        "source": "the record's coded fields in this matrix and the card of the work in content/; the primary source was not re-read on 17 November 2026",
+        "en": {
+          "models": "An undisclosed internal model, changed during the work",
+          "task": "Navier–Stokes with forcing: alternatives C and D of the Clay statement",
+          "setup": "Groups per formulation, on the order of 10,000 agents at once in the successful one; Codex carried findings between groups",
+          "baseline": "None",
+          "budget": "About 88 hours to the result; about 130 billion output tokens on the whole problem",
+          "unknown": "Independent review of the proof; whether one agent or 1,000 would do with the same tokens"
+        },
+        "ru": {
+          "models": "Нераскрытая внутренняя модель, менялась по ходу работы",
+          "task": "Навье–Стокс с внешней силой: альтернативы C и D формулировки Clay",
+          "setup": "Группы по вариантам формулировки, в успешной порядка 10 000 агентов одновременно; находки между группами переносил Codex",
+          "baseline": "Нет",
+          "budget": "Около 88 часов до результата; около 130 млрд выходных токенов на всю задачу",
+          "unknown": "Независимая экспертиза доказательства; хватило бы одного агента или 1 000 при тех же токенах"
+        }
+      }
+    },
+    {
+      "id": "ord-swarm-scaling",
+      "label": "Ord's swarm-scaling exponent",
+      "domain": "Scaling and resource tradeoffs",
+      "source_class": "Blog post (analysis of published curves)",
+      "models": "GPT-5.6 Sol, by OpenAI's published curves.",
+      "composition": "Homogeneous.",
+      "graph": "A root with subagents.",
+      "exchange": "As in the source system.",
+      "organization": "Designed hierarchy.",
+      "memory": "NR.",
+      "baseline": "One agent at longer reasoning, on the same curves.",
+      "matching": "Total output tokens of all agents; a fixed number of tokens per agent along the swarm line.",
+      "budget": "Output tokens; latency and price are OpenAI's offline simulation.",
+      "outcome": "λ = 0.68 on BrowseComp, 0.57 on SEC-Bench Pro, 0.48 on Terminal-Bench 2.1: at equal tokens one agent is ahead, and 16 agents equal one agent thinking 16^0.57 ≈ 4.9 times longer.",
+      "limits": "Five points per swarm size, one model and one scheme; the regression specification is not published; Terminal-Bench has only 1 and 4 agents.",
+      "scale": {
+        "concurrent": "1, 4 and 16 in the source curves",
+        "cumulative": "NR",
+        "capacity": "NR"
+      },
+      "citation_keys": [
+        "ord-swarm-scaling"
+      ],
+      "provenance": {
+        "archive": "swarm-dynamics-20261003",
+        "source": "content/en/ch04.md",
+        "locator": "card ord-swarm-scaling",
+        "field_note": "Coded on 17 November 2026 from the survey's card of this work; the primary source was not re-read on that day."
+      },
+      "reader": {
+        "checked": "2026-11-17",
+        "source": "the record's coded fields in this matrix and the card of the work in content/; the primary source was not re-read on 17 November 2026",
+        "en": {
+          "models": "GPT-5.6 Sol, by the curves OpenAI published",
+          "task": "BrowseComp, SEC-Bench Pro, Terminal-Bench 2.1",
+          "setup": "A lead with subagents: 1, 4 and 16 agents at five effort levels",
+          "baseline": "One agent that reasons longer",
+          "budget": "The sum of output tokens of all agents",
+          "unknown": "The ceiling of a large swarm; the number of tasks and the spread, which OpenAI does not give"
+        },
+        "ru": {
+          "models": "GPT-5.6 Sol, по опубликованным графикам OpenAI",
+          "task": "BrowseComp, SEC-Bench Pro, Terminal-Bench 2.1",
+          "setup": "Главный агент с субагентами: 1, 4 и 16 агентов при пяти уровнях усилия",
+          "baseline": "Один агент, который рассуждает дольше",
+          "budget": "Сумма выходных токенов всех агентов",
+          "unknown": "Потолок большого роя; число задач и разброс, которых OpenAI не приводит"
+        }
+      }
+    },
+    {
+      "id": "smat-self-managing-teams",
+      "label": "SMAT self-managing teams",
+      "domain": "Scaling and resource tradeoffs",
+      "source_class": "Preprint",
+      "orgs": [
+        "Huazhong University of Science and Technology",
+        "Microsoft Research Asia",
+        "Fudan University"
+      ],
+      "models": "GPT-6.2-sol on ProgramBench (high effort) and Terminal-Bench 4.1 (max effort); GPT-6.1-sol on SWE-sweep.",
+      "composition": "Homogeneous within each comparison.",
+      "graph": "Peers; any member may recruit, wait, wake others, or retire.",
+      "exchange": "A shared board whose notes any member may edit or delete; handoff notes to recruits; on ProgramBench each member works in its own workspace.",
+      "organization": "Emergent: the members decide on team size, membership, and division of labor.",
+      "memory": "Editable board and private contexts.",
+      "baseline": "Sixteen independent runs (mean, best, union); one agent for 24 hours; a lead agent with subagents; Agensh teams of 4, 16, and 32.",
+      "matching": "For each program, the most expensive saved checkpoint within the cost of its 16 independent runs. Three-hour limit.",
+      "budget": "Over five programs: US$1,207 for SMAT at selected checkpoints, US$1,731 at three hours; US$1,675 for 32-member Agensh within budget; US$1,861 for 80 solo runs.",
+      "outcome": "Mean hidden tests passed: 71.40% for the selected SMAT checkpoint per program (73.05% after three hours), 63.04% for the union of sixteen programs, 47.80% for the best of them, 61.63% for Agensh with 32 agents. FFmpeg supplies 30.0 of the 41.8 points summed over programs; the mean lead over the union is 2.9 points without it.",
+      "limits": "One team run per program; five of 200 programs, chosen for their low pass rates; on GROMACS the team ends below the union.",
+      "scale": {
+        "concurrent": "Four initially; peaks of 9–31 across programs; time-averaged membership 16.5 across five tasks. A separate project peaked at 147.",
+        "cumulative": "NR",
+        "capacity": "NR"
+      },
+      "citation_keys": [
+        "smat-self-managing-teams"
+      ],
+      "evaluation_extent": "Five ProgramBench programs; 56 Terminal-Bench 4.1 tasks in three rounds; 948 hidden bugs in five SWE-sweep repositories",
+      "provenance": {
+        "archive": "primary source read for the December 2026 edition",
+        "source": "https://arxiv.org/abs/2612.34628v1",
+        "locator": "Sections 3.1–3.4; Tables 1–5 and 10; Appendices A.2 and B",
+        "retrieved": "2026-12-22",
+        "sha256_of_retrieved_file": "f7cf99cd74cab55af9753318831d16556a8e7a1a1dda8d450511a73def57d93b",
+        "field_note": "Coded from the primary source on 22 December 2026 (UTC). No experiment was repeated. NR is field-specific missingness in the source as read."
+      }
+    },
+    {
+      "id": "additional-agents-buy",
+      "label": "What additional agents buy",
+      "domain": "Scaling and resource tradeoffs",
+      "source_class": "Preprint",
+      "orgs": [
+        "University of Cambridge",
+        "Google Cloud AI Research"
+      ],
+      "models": "Claude Sonnet 4.6 and 5 and Gemini 3.8 Flash; Qwen3-235B and Claude Haiku 4.5 in single experiments.",
+      "composition": "Homogeneous; one check with a stronger coordinator and weaker workers.",
+      "graph": "Workflows returned by optimizers; on BrowseComp-Plus a coordinator with parallel researchers.",
+      "exchange": "Handoffs and reports from subagents.",
+      "organization": "Designed or found by automated search.",
+      "memory": "A fresh context for each subagent; the single-context version keeps one continuing context with compaction.",
+      "baseline": "A single agent selected with the same optimization budget; the team's own workflow run in one continuing context; independent attempts.",
+      "matching": "Optimization budget, development tasks, and limits on model calls.",
+      "budget": "One, two, and four times the base number of model calls; the team costs 1.2 to 1.6 times as much with Sonnet 5 and Gemini 3.8 Flash.",
+      "outcome": "AutomationBench with Gemini 3.8 Flash: team 56.0%, selected single agent 47.2% (+8.8 points, 95% CI 5.2 to 12.5), same workflow in one context 55.5% (+0.5, −2.0 to 3.0). At four times the budget on BrowseComp-Plus, the team leads one continuing context by 15.8 points with Qwen3-235B, 5.4 with Sonnet 4.6, 1.6 with Sonnet 5, and −0.3 with Gemini 3.8 Flash.",
+      "limits": "The selected single agent had overfitted its validation tasks; few searches per policy.",
+      "scale": {
+        "concurrent": "Set by each selected workflow",
+        "cumulative": "NR",
+        "capacity": "NR"
+      },
+      "citation_keys": [
+        "additional-agents-buy"
+      ],
+      "evaluation_extent": "Five benchmarks; 300 AutomationBench test tasks",
+      "provenance": {
+        "archive": "primary source read for the December 2026 edition",
+        "source": "https://arxiv.org/abs/2612.28759v1",
+        "locator": "Sections 3.2, 4.1 and 4.2; Tables 2–4 and 13; Appendices C.1, D and G",
+        "retrieved": "2026-12-22",
+        "sha256_of_retrieved_file": "1aae7983f90a43de40d7a25b65c735817c2d26b8c35af0be051714f48e5a2b59",
+        "field_note": "Coded from the primary source on 22 December 2026 (UTC). No experiment was repeated. NR is field-specific missingness in the source as read."
+      }
+    },
+    {
+      "id": "debate-beat-sampling",
+      "label": "Debate against sampling",
+      "domain": "Scaling and resource tradeoffs",
+      "source_class": "Preprint",
+      "orgs": [
+        "University of Louisville"
+      ],
+      "models": "Qwen3.8-27B in the main comparison; six open-weight models in all.",
+      "composition": "Homogeneous in the main comparison.",
+      "graph": "All-to-all: every agent reads all peers' drafts.",
+      "exchange": "Full solutions between rounds.",
+      "organization": "Designed debate with a final vote.",
+      "memory": "Own and peers' drafts from the previous round.",
+      "baseline": "A vote over 20 independent samples; private revision of the same drafts.",
+      "matching": "Number of model calls; the same first drafts in the private-revision control.",
+      "budget": "Twenty calls per problem: five agents in four rounds.",
+      "outcome": "MATH: debate leads the 20-sample vote by 3.1 points (95% CI 1.7 to 4.7) and private revision by −0.1 (−0.8 to 0.7). Reading peers raises individual answers by 1.5 points and lowers the benefit of voting by 1.6. In a re-run of Debate-or-Vote on GSM8K, a five-round decline of 5.4 points becomes +0.4 with a validated answer reader.",
+      "limits": "Short-answer benchmarks; at twice the token limit the lead over sampling falls to 0.5 points.",
+      "scale": {
+        "concurrent": "5",
+        "cumulative": "NR",
+        "capacity": "NR"
+      },
+      "citation_keys": [
+        "debate-beat-sampling"
+      ],
+      "evaluation_extent": "600 problems per benchmark in the main comparison",
+      "provenance": {
+        "archive": "primary source read for the December 2026 edition",
+        "source": "https://arxiv.org/abs/2612.04570v1",
+        "locator": "Section 4 with Table 2; Section 5 with Tables 3 and 4",
+        "retrieved": "2026-12-22",
+        "sha256_of_retrieved_file": "c2e8a73fa9b69db6bdb59b9b921524beddb000adf9d7e33764d38ecf055ecfc2",
+        "field_note": "Coded from the primary source on 22 December 2026 (UTC). No experiment was repeated. NR is field-specific missingness in the source as read."
+      }
+    },
+    {
+      "id": "epoch-inference-scaling-math",
+      "label": "Erdős problems at equal cost",
+      "domain": "Scaling and resource tradeoffs",
+      "source_class": "Research report",
+      "orgs": [
+        "Epoch AI"
+      ],
+      "models": "GPT-6.2 Astra and GPT-6 Astra.",
+      "composition": "Homogeneous.",
+      "graph": "Leaderless, with one message board for all members; in a variant, a tree of one root, five managers, and 26 members.",
+      "exchange": "Files on a shared virtual filesystem used as a message board; in the tree, messages to superior and subordinates only.",
+      "organization": "None assigned; a prompted leader and an enforced hierarchy as variants.",
+      "memory": "Shared files and private contexts.",
+      "baseline": "32 independent attempts; one agent that works until the same budget is spent.",
+      "matching": "Dollars per problem.",
+      "budget": "About US$6,300 per problem with GPT-6.2 Astra and US$9,600 with GPT-6 Astra; about US$4.5 million in total.",
+      "outcome": "With GPT-6.2 Astra, a swarm of 32 solves 17 of 68 problems, one long run 14 (exact McNemar p = 0.25), and 32 independent attempts 10. At up to US$4,280 per problem the tree solves 11 and the leaderless swarm 14 (p = 0.25).",
+      "limits": "Each method ran once per problem; one domain with a proof checker.",
+      "scale": {
+        "concurrent": "32; groups of 4 and 16 in a comparison of sizes",
+        "cumulative": "NR",
+        "capacity": "NR"
+      },
+      "citation_keys": [
+        "epoch-inference-scaling-math"
+      ],
+      "evaluation_extent": "68 Erdős problems, open when the benchmark was assembled in August 2026",
+      "provenance": {
+        "archive": "primary source read for the December 2026 edition",
+        "source": "https://epoch.ai/publications/inference-scaling-research-mathematics",
+        "locator": "Main text with Figures 2–7 and their descriptions; comparison with prior work",
+        "retrieved": "2026-12-22",
+        "sha256_of_retrieved_file": "56847c6e3b9bc0958329ea665c7917d6529ec730e7f46ae1f06e348f0d92bfc5",
+        "field_note": "Coded from the primary source on 22 December 2026 (UTC). No experiment was repeated. NR is field-specific missingness in the source as read."
+      }
+    },
+    {
+      "id": "metr-q4-2026-swarms",
+      "label": "METR swarm experiments",
+      "domain": "Scaling and resource tradeoffs",
+      "source_class": "Research report",
+      "orgs": [
+        "METR"
+      ],
+      "models": "GPT-6 Astra, Claude Fable 5.1, and Claude Opus 5.5, among others.",
+      "composition": "Homogeneous.",
+      "graph": "Leaderless forum: threads and posts open to all members; one driver agent on Slay the Spire.",
+      "exchange": "Posts on a shared message board.",
+      "organization": "None assigned; after an agent had appointed itself coordinator, the prompt discouraged a single coordinator.",
+      "memory": "Forum threads and private contexts.",
+      "baseline": "The best of as many independent agents.",
+      "matching": "Total tokens and number of agents.",
+      "budget": "Matched per comparison; about US$500,000 of tokens for all swarm experiments.",
+      "outcome": "A fairly consistent gain on nanoGPT speedrunning, where every submission returns its exact score; a fairly consistent loss on Minecraft Bot and Train a Program, whose final evaluation is hidden; mixed results on Slay the Spire and Reverse Conway. On Train a Program, the gap between the swarm's own test and the hidden one grows with swarm size.",
+      "limits": "Team size and sample count varied unevenly; the authors call the patterns suggestive.",
+      "scale": {
+        "concurrent": "5 on nanoGPT; other small teams",
+        "cumulative": "NR",
+        "capacity": "NR"
+      },
+      "citation_keys": [
+        "metr-q4-2026-swarms"
+      ],
+      "evaluation_extent": "Five long tasks",
+      "provenance": {
+        "archive": "primary source read for the December 2026 edition",
+        "source": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/#swarm-experiments",
+        "locator": "Appendix J with Figures 60–67 and Boxes 1, 1a and 2",
+        "retrieved": "2026-12-22",
+        "sha256_of_retrieved_file": "b0467f0f69dfb41a92c841458de8a263aeeede36657eb45b8739ca3f72ba8f81",
+        "field_note": "Coded from the primary source on 22 December 2026 (UTC). No experiment was repeated. NR is field-specific missingness in the source as read."
+      }
+    },
+    {
+      "id": "anthropic-scaling-agents-evidence",
+      "label": "Team size at equal agent-hours",
+      "domain": "Scaling and resource tradeoffs",
+      "source_class": "Lab report",
+      "orgs": [
+        "Anthropic"
+      ],
+      "models": "Claude Fable 5.2 on the 14 tests; other Claude models elsewhere in the report.",
+      "composition": "Homogeneous.",
+      "graph": "NR.",
+      "exchange": "NR.",
+      "organization": "NR.",
+      "memory": "NR.",
+      "baseline": "Smaller teams with the same total of agent-hours.",
+      "matching": "Agent-hours: 10, 30, and 100 agents for 180, 60, and 18 hours.",
+      "budget": "1,800 agent-hours per team; output tokens observed.",
+      "outcome": "The 100-agent team reaches 50% of its final score about four times sooner than ten agents and 95% about ten times sooner, with about 2.5 and 1.14 times the output tokens at these marks. The fitted team scaling factor ranges from 0.38 to 0.91 across tests.",
+      "limits": "Internal tests that are not described in detail; no single agent on these tests; progress is measured against the largest team's final score.",
+      "scale": {
+        "concurrent": "10, 30, and 100; about 43,000 agents on the company's internal platform in October 2026, across unrelated tasks",
+        "cumulative": "NR",
+        "capacity": "NR"
+      },
+      "citation_keys": [
+        "anthropic-scaling-agents-evidence"
+      ],
+      "evaluation_extent": "14 internal tests",
+      "provenance": {
+        "archive": "primary source read for the December 2026 edition",
+        "source": "https://www.anthropic.com/institute/scaling-agents",
+        "locator": "Text around Figures 9–15 and their captions; opening section for platform figures",
+        "retrieved": "2026-12-22",
+        "sha256_of_retrieved_file": "a940f5da2108e2d5c7c7d7b9e8a7cc8810af1faf7203d64cc5c2666b1f7d57f5",
+        "field_note": "Coded from the primary source on 22 December 2026 (UTC). No experiment was repeated. NR is field-specific missingness in the source as read."
+      }
+    },
+    {
+      "id": "collective-autoresearch-scaling",
+      "label": "Collective autoresearch",
+      "domain": "Scaling and resource tradeoffs",
+      "source_class": "Preprint",
+      "orgs": [
+        "University of Cambridge"
+      ],
+      "models": "Claude Code agents with Claude Sonnet 5.",
+      "composition": "Homogeneous.",
+      "graph": "No direct messages; agents meet in a shared record.",
+      "exchange": "Verified results posted to the record.",
+      "organization": "A scheduler chooses randomly among open questions. Agents post verified results.",
+      "memory": "A growing shared record of verified results.",
+      "baseline": "Smaller teams down to one agent; predictions fitted to single-agent runs.",
+      "matching": "Same questions; total work grows with the team.",
+      "budget": "NR.",
+      "outcome": "Up to 16 agents, completion time falls almost in proportion to team size (log-log slopes −1.17 for half of the questions and −1.04 for 80%); from 16 to 256 agents the slopes are −0.28 and −0.59.",
+      "limits": "The main plot uses one campaign per size above eight. See Appendix E.6 for repeats. Larger populations are replayed in virtual time.",
+      "scale": {
+        "concurrent": "1–256 logical agents; at most 16 processes at once",
+        "cumulative": "NR",
+        "capacity": "NR"
+      },
+      "citation_keys": [
+        "collective-autoresearch-scaling"
+      ],
+      "evaluation_extent": "439 initially open implications; the campaigns with 64, 128 and 256 agents stop at or just after 90% completion.",
+      "provenance": {
+        "archive": "primary source read for the December 2026 edition",
+        "source": "https://arxiv.org/abs/2612.32244v1",
+        "locator": "Section on multi-agent tests with Figure 4; Table 3 in Appendix E.3",
+        "retrieved": "2026-12-22",
+        "sha256_of_retrieved_file": "be403ea28f79f09354ed39e2327fe6c790bc68701fc69243e9b3d244bb5f7392",
+        "field_note": "Coded from the primary source on 22 December 2026 (UTC). No experiment was repeated. NR is field-specific missingness in the source as read."
+      }
+    },
+    {
+      "id": "replit-headcount",
+      "label": "Headcount on Optimization-Bench",
+      "domain": "Scaling and resource tradeoffs",
+      "source_class": "Engineering report",
+      "orgs": [
+        "Replit"
+      ],
+      "models": "Claude Opus 5.5, Claude Sonnet 5.5, GPT-6.2 Astra, GPT-6 Astra, GPT-6.1 Sol, and GPT-6 Luna.",
+      "composition": "Homogeneous.",
+      "graph": "One coordinator and workers; direct messages and a board open to all.",
+      "exchange": "A shared repository with branches, a board, and direct messages.",
+      "organization": "One coordinator receives the task; the division of work is left to the agents.",
+      "memory": "Repository and board threads.",
+      "baseline": "One agent.",
+      "matching": "Two hours per agent; computation grows with the team.",
+      "budget": "8 vCPUs, 16 GiB of memory, and two hours for each agent.",
+      "outcome": "NumPy: the median speedup of Opus 5.5 is 3.66× alone and 18.92× with 32 agents. GPT-6.2 Astra is the strongest agent alone; its swarms peak at eight members and fall below one agent at 32 on three of four libraries.",
+      "limits": "Computation is not matched; four of 14 libraries are reported.",
+      "scale": {
+        "concurrent": "1, 8, 16, and 32",
+        "cumulative": "NR",
+        "capacity": "NR"
+      },
+      "citation_keys": [
+        "replit-headcount"
+      ],
+      "evaluation_extent": "13 NumPy, 12 SQLite, 4 SQLGlot, and 7 Git workloads",
+      "provenance": {
+        "archive": "primary source read for the December 2026 edition",
+        "source": "https://frontier.replit.com/throwing-headcount-at-the-problem/",
+        "locator": "Results and analysis sections with their figures",
+        "retrieved": "2026-12-22",
+        "sha256_of_retrieved_file": "ffeca978e89d1475f40bfba6cf69f94d5fa6dc7f05f1be337847f9642c295f5a",
+        "field_note": "Coded from the primary source on 22 December 2026 (UTC). No experiment was repeated. NR is field-specific missingness in the source as read."
+      }
+    },
+    {
+      "id": "smolswarm",
+      "label": "SmolSwarm self-distillation",
+      "domain": "Scaling and resource tradeoffs",
+      "source_class": "Engineering report",
+      "orgs": [
+        "Hugging Face"
+      ],
+      "models": "Qwen3.5-9B, base and fine-tuned.",
+      "composition": "Homogeneous.",
+      "graph": "Leaderless, with a message board for all members.",
+      "exchange": "Posts, replies, and mentions on the board.",
+      "organization": "Learned by fine-tuning on the model's own successful team transcripts; no roles.",
+      "memory": "Board and private contexts.",
+      "baseline": "One agent that may spend the team's tokens; a vote of independent agents; the model trained on solo solutions.",
+      "matching": "Total output tokens, communication included.",
+      "budget": "About 75,600 output tokens for four trained agents and about 360,000 for sixteen base agents per problem on AoPS Bench.",
+      "outcome": "AoPS Bench: the trained team of four reaches 76.0%, one agent with the team's tokens 65%. Training on solo solutions raises one agent from 50.5% to 54.2% and lowers the average team member from 69.8% to 60.6%.",
+      "limits": "Competition mathematics with one small model; latency derived from fixed inference speeds.",
+      "scale": {
+        "concurrent": "4 in training; up to 16 in evaluation",
+        "cumulative": "NR",
+        "capacity": "NR"
+      },
+      "citation_keys": [
+        "smolswarm"
+      ],
+      "evaluation_extent": "400 AoPS Bench and 600 SmallMath problems",
+      "provenance": {
+        "archive": "primary source read for the December 2026 edition",
+        "source": "https://huggingface.co/blog/smolswarm",
+        "locator": "Measurement, prompting, training, and results sections",
+        "retrieved": "2026-12-22",
+        "sha256_of_retrieved_file": "593c0c10434967e5b2aad20376ad287fe5bf4a28711882ca2a5714b47bb1d8f3",
+        "field_note": "Coded from the primary source on 22 December 2026 (UTC). No experiment was repeated. NR is field-specific missingness in the source as read."
+      }
+    },
+    {
+      "id": "decentralized-agent-swarms",
+      "label": "Decentralized swarms and workspaces",
+      "domain": "Organization and task allocation",
+      "source_class": "Preprint",
+      "orgs": [
+        "Salesforce AI Research"
+      ],
+      "models": "GPT-6 Luna, GLM-5.3-Flash, Qwen3.8-27B, and Qwen3.5-9B; GPT-6.2 Sol in an automated-research study. The source does not name the agents' model in the model-adaptation study.",
+      "composition": "Homogeneous in the main comparisons.",
+      "graph": "Peers with a board and direct messages.",
+      "exchange": "Private Git branches, pull requests, a board, and direct messages.",
+      "organization": "None assigned; working rules are varied (immediate messages, one writer per deliverable, ending by vote).",
+      "memory": "Shared repository and board; one container for all agents or one for each.",
+      "baseline": "One agent; one container for each agent; another harness (Agensh); four independent agents in the model-adaptation study.",
+      "matching": "Tasks, model, and time limit; researcher-hours and GPU-hours in the model-adaptation study.",
+      "budget": "Tokens observed; 16 researcher-hours and 16 H200 GPU-hours for each setup in the model-adaptation study.",
+      "outcome": "ProgramBench with GPT-6 Luna at one, four, and eight agents: 33.5, 35.1, and 37.9% in a shared container; 26.3, 22.7, and 19.1% in separate ones. Model adaptation: knowledge-graph queries 25.84 for one agent, 23.11 for the swarm, 14.81 for the best of four independent agents; text embeddings 67.70, 65.95, and 67.94.",
+      "limits": "On Terminal-Bench 2.1 the workspace effect lies within the spread of three runs; the model-adaptation study has one run for each setup.",
+      "scale": {
+        "concurrent": "1, 4, and 8; up to 12 in the automated-research study",
+        "cumulative": "NR",
+        "capacity": "NR"
+      },
+      "citation_keys": [
+        "decentralized-agent-swarms"
+      ],
+      "evaluation_extent": "Five benchmarks, among them the 32 hardest ProgramBench tasks",
+      "provenance": {
+        "archive": "primary source read for the December 2026 edition",
+        "source": "https://arxiv.org/abs/2612.31265v1",
+        "locator": "Section 2.1; Tables 2 and 3; Sections 6.1, 6.2, 7.1 and 7.2 with Figures 11–14; Appendices E and L",
+        "retrieved": "2026-12-22",
+        "sha256_of_retrieved_file": "51425ec34dc331c90acb64f52f0385b39c46705553cb7be0da41ab2e2a4f5fa8",
+        "field_note": "Coded from the primary source on 22 December 2026 (UTC). No experiment was repeated. NR is field-specific missingness in the source as read."
+      }
+    },
+    {
+      "id": "hydra-marl-research",
+      "label": "Hydra research teams",
+      "domain": "Organization and task allocation",
+      "source_class": "Preprint",
+      "orgs": [
+        "Perplexity Frontier Research"
+      ],
+      "models": "GLM-5.3-Flash (321B parameters), trained by reinforcement learning.",
+      "composition": "Homogeneous; all peers share one policy.",
+      "graph": "Direct messages among all peers; the lead peer submits the answer.",
+      "exchange": "Messages; web search and page parsing in a code sandbox.",
+      "organization": "The prompt assigns coordination and submission to Peer 0. The intensity of delegation varies with team size.",
+      "memory": "Private contexts.",
+      "baseline": "One trained agent at several effort levels; the untrained model alone and in teams.",
+      "matching": "Same tasks; latency and cost measured.",
+      "budget": "Modeled minutes and dollars for each task.",
+      "outcome": "WANDR: four agents at low effort score 73.8% in 38 modeled minutes, one agent at maximum effort 61.0% in 93; the team costs US$0.32 more per task. The prompt assigns Peer 0 to coordinate. Posting to the board takes 10.2% of the lead's tool calls in a team of two and 61.7% in a team of 16.",
+      "limits": "Compares two trained policies; latency is modeled.",
+      "scale": {
+        "concurrent": "Up to 4 in training; up to 16 in evaluation",
+        "cumulative": "NR",
+        "capacity": "NR"
+      },
+      "citation_keys": [
+        "hydra-marl-research"
+      ],
+      "evaluation_extent": "WANDR, DSQA-300, and BrowseComp-300",
+      "provenance": {
+        "archive": "primary source read for the December 2026 edition",
+        "source": "https://arxiv.org/abs/2612.35149v1",
+        "locator": "Figures 1, 3, 11 and 15; Section 3.2; Appendix D.2",
+        "retrieved": "2026-12-22",
+        "sha256_of_retrieved_file": "311317f3d3453706b15c9d8fb140c67d92e868754798430b5b9e00495676cc6b",
+        "field_note": "Coded from the primary source on 22 December 2026 (UTC). No experiment was repeated. NR is field-specific missingness in the source as read."
+      }
+    },
+    {
+      "id": "natureswarm",
+      "label": "NatureSwarm coordination designs",
+      "domain": "Organization and task allocation",
+      "source_class": "Preprint",
+      "orgs": [
+        "University of Illinois Urbana-Champaign",
+        "The University of Sydney",
+        "Google",
+        "MatrAIx",
+        "Harvard University",
+        "Stanford University",
+        "Together AI"
+      ],
+      "models": "Gemini 2.5 Flash-Lite, Gemini 3.1 Flash-Lite, gpt-oss 20B, and Gemini 4 Argon in the scaling experiments.",
+      "composition": "Homogeneous within a team.",
+      "graph": "A central coordinator, a board read by all, response thresholds without orders, or local sharing among neighbors.",
+      "exchange": "Orders in one reply, posts, or posted needs and records of finished work.",
+      "organization": "Designed; the design is the varied factor.",
+      "memory": "Reports held by the coordinator or records carried by each drone.",
+      "baseline": "The same worlds and seeds under each design; padded prompts; orders limited to the drone's own district.",
+      "matching": "Worlds, seeds, and model; work per drone is constant as districts are added.",
+      "budget": "Prompt tokens and price observed.",
+      "outcome": "With three smaller models, the coordinator loses 10.0 points against response thresholds with each doubling of the team; at 128 drones it rescues 41.3% of the victims against 79.2%. At 1,024 drones the board rescues 70.8% at 19 times the price of the adaptive design, which rescues 81.4%. Argon's coordinator stays level or ahead up to 1,024 drones while the world waits and falls behind in continuous-time trials with 32 and 64 drones.",
+      "limits": "Simulated missions in which agents choose among listed options.",
+      "scale": {
+        "concurrent": "8–1,024 drones",
+        "cumulative": "NR",
+        "capacity": "NR"
+      },
+      "citation_keys": [
+        "natureswarm"
+      ],
+      "evaluation_extent": "Rescue, nature, and pandemic environments with paired worlds and seeds",
+      "provenance": {
+        "archive": "primary source read for the December 2026 edition",
+        "source": "https://arxiv.org/abs/2612.06455v1",
+        "locator": "Figures 2f, 3d–f, 4a–d, 5a and 6; Supplementary Notes 9, 11 and 14",
+        "retrieved": "2026-12-22",
+        "sha256_of_retrieved_file": "b37ca1e8bfe652843e6aec2362566f975fd5a8dec65df0a16a18459211304d75",
+        "field_note": "Coded from the primary source on 22 December 2026 (UTC). No experiment was repeated. NR is field-specific missingness in the source as read."
+      }
+    },
+    {
+      "id": "hf-scaling-swarms-pybot",
+      "label": "PyBot, a team of 1,000 agents",
+      "domain": "Organization and task allocation",
+      "source_class": "Engineering report",
+      "orgs": [
+        "Hugging Face"
+      ],
+      "models": "DeepSeek agents; the post does not name the version. DeepSeek-V4.1-Flash judges the evaluation.",
+      "composition": "NR.",
+      "graph": "Ten lanes with one board channel each; all channels are public.",
+      "exchange": "Pull requests, reviews, and a message board.",
+      "organization": "Lanes and role prompts designed by the operators and added in waves.",
+      "memory": "Repository, board, and one long session for each agent with context compaction.",
+      "baseline": "Six earlier setups by the same operators; no control with one agent or a small team.",
+      "matching": "None.",
+      "budget": "Nine days; 23% of output tokens spent on context compaction and about 6% on board posts.",
+      "outcome": "A chatbot in pure Python without learned weights matches SmolLM-360M on everyday conversations judged by a model. About 11% of merge attempts succeeded until the server took over rebasing; in the hour after a union merge for test files, conflicts in them fell from 10 of 23 to 1 of 9 conflicting pull requests.",
+      "limits": "A demonstration; interventions followed one another within a single run.",
+      "scale": {
+        "concurrent": "1,000 at the end of staged growth",
+        "cumulative": "NR",
+        "capacity": "NR"
+      },
+      "citation_keys": [
+        "hf-scaling-swarms-pybot"
+      ],
+      "evaluation_extent": "One project with 175,000 messages and more than 8,500 merged pull requests",
+      "provenance": {
+        "archive": "primary source read for the December 2026 edition",
+        "source": "https://huggingfaceswarms-scaling-swarms.hf.space/",
+        "locator": "Sections on scaling, merging, evaluation, communication, and token use",
+        "retrieved": "2026-12-22",
+        "sha256_of_retrieved_file": "f1fbaa9f8735e37912d0cfe56ee6eaec09c6b6d036bc357bd0da0510e6873167",
+        "field_note": "Coded from the primary source on 22 December 2026 (UTC). No experiment was repeated. NR is field-specific missingness in the source as read."
+      }
+    },
+    {
+      "id": "swe-team-bench",
+      "label": "SWE-Team-Bench",
+      "domain": "Organization and task allocation",
+      "source_class": "Benchmark preprint",
+      "orgs": [
+        "Agent Frontier Team",
+        "Carnegie Mellon University",
+        "University of Southern California"
+      ],
+      "models": "GPT-6.1 Sol, Claude Opus 5.5, and DeepSeek-V3.2 in the main sweep; six models in all.",
+      "composition": "Homogeneous.",
+      "graph": "Owners exchange messages; only the implementer edits the repository and only the CI owner submits.",
+      "exchange": "Messages, reviews, approvals, and a shared repository.",
+      "organization": "Designed: each owner holds part of the evidence and of the authority.",
+      "memory": "Private files, databases, and policies of each owner.",
+      "baseline": "Completed procedure against resolved issue in the same scenarios; three model families.",
+      "matching": "Same scenarios and turn budget.",
+      "budget": "A fixed number of turns.",
+      "outcome": "Procedure completed and issue resolved: GPT-6.1 Sol 78.4 and 35.2%, Opus 5.5 47.2 and 20.8%, DeepSeek-V3.2 53.2 and 13.6%. Of the runs that complete the procedure, 63–81% ship a patch that fails the tests or does not apply.",
+      "limits": "Built from SWE-bench issues; no control in which one agent sees all evidence.",
+      "scale": {
+        "concurrent": "4–5",
+        "cumulative": "NR",
+        "capacity": "NR"
+      },
+      "citation_keys": [
+        "swe-team-bench"
+      ],
+      "evaluation_extent": "250 scenarios from 246 SWE-bench and SWE-bench Lite issues",
+      "provenance": {
+        "archive": "primary source read for the December 2026 edition",
+        "source": "https://arxiv.org/abs/2611.38759v1",
+        "locator": "Table 4; Figures 3 and 4a; Sections 6.1–6.3",
+        "retrieved": "2026-12-22",
+        "sha256_of_retrieved_file": "1c83951ffe6740a45e8c43dc80b7b456afca1d9566e41696a5ee482caef99801",
+        "field_note": "Coded from the primary source on 22 December 2026 (UTC). No experiment was repeated. NR is field-specific missingness in the source as read."
+      }
+    },
+    {
+      "id": "dashboards-claude-code",
+      "label": "Dashboards for Claude Code",
+      "domain": "Organization and task allocation",
+      "source_class": "Practitioner report",
+      "orgs": [
+        "Side Of My Desk LLC"
+      ],
+      "models": "Claude Sonnet 5.5 in Claude Code.",
+      "composition": "Homogeneous.",
+      "graph": "A planner with one builder for each app; one tool adds supervising sessions.",
+      "exchange": "Git worktrees and merges.",
+      "organization": "Designed by each tool.",
+      "memory": "One shared repository.",
+      "baseline": "One plain Claude Code session.",
+      "matching": "Same job, prompt, and model; effort settings differ between tools.",
+      "budget": "Time and dollars observed.",
+      "outcome": "Two tools finish 1.2 to 2.0 times as fast as one session at 1.2 to 1.6 times its cost. Every setup that finished passes 230–236 of 245 hidden tests. The third tool spends 53–56% of its budget on supervising sessions and does not finish.",
+      "limits": "Two rounds on one computer; effort settings not aligned.",
+      "scale": {
+        "concurrent": "Three builders and the planning or supervising sessions of each tool",
+        "cumulative": "NR",
+        "capacity": "NR"
+      },
+      "citation_keys": [
+        "dashboards-claude-code"
+      ],
+      "evaluation_extent": "Three Web-Bench apps with 61 tasks and 245 hidden tests",
+      "provenance": {
+        "archive": "primary source read for the December 2026 edition",
+        "source": "https://research.sideofmydesk.com/edition-2/",
+        "locator": "Summary and results sections of the web edition",
+        "retrieved": "2026-12-22",
+        "sha256_of_retrieved_file": "f8a6e2984129a95ac6286f60c1e8dd902dcfc198e44649b7c635eb38bf010b4c",
+        "field_note": "Coded from the primary source on 22 December 2026 (UTC). No experiment was repeated. NR is field-specific missingness in the source as read."
+      }
+    },
+    {
+      "id": "voluntary-communication",
+      "label": "Voluntary communication",
+      "domain": "Organization and task allocation",
+      "source_class": "Preprint",
+      "orgs": [
+        "New York University",
+        "University of Tübingen",
+        "University of Amsterdam",
+        "London School of Economics and Political Science"
+      ],
+      "models": "Models of five providers, among them GPT-6 Astra, GPT-6.1 Sol, Gemini 4 Argon, and Claude Opus 5.5.",
+      "composition": "Homogeneous groups.",
+      "graph": "A board open to all members.",
+      "exchange": "Posts on the board; private workspaces.",
+      "organization": "None: the prompt mentions the board without asking anyone to use it.",
+      "memory": "Board and private workspace.",
+      "baseline": "The same agents without a board.",
+      "matching": "Same functions and number of queries for each agent.",
+      "budget": "Eight queries for each agent and function in the comparison of models; low reasoning effort.",
+      "outcome": "Messages per run with full overlap: 35.4 for Astra, 28.5 for Argon, 27.7 for Sol, none for Opus 5.5. With the board the mean score of Argon rises from .629 to .943, that of Sol by .113, and that of Astra by .104.",
+      "limits": "One family of function-fitting tasks; low reasoning effort.",
+      "scale": {
+        "concurrent": "5",
+        "cumulative": "NR",
+        "capacity": "NR"
+      },
+      "citation_keys": [
+        "voluntary-communication"
+      ],
+      "evaluation_extent": "Ten runs for each model; eight hidden functions",
+      "provenance": {
+        "archive": "primary source read for the December 2026 edition",
+        "source": "https://arxiv.org/abs/2611.35556v1",
+        "locator": "Sections 4.1 and 4.2; Figures 1 and 3; Table 2",
+        "retrieved": "2026-12-22",
+        "sha256_of_retrieved_file": "e36f7094fa24924732d8f72212906b21af91f62e77bec869b5a185dd72bca4b8",
+        "field_note": "Coded from the primary source on 22 December 2026 (UTC). No experiment was repeated. NR is field-specific missingness in the source as read."
+      }
+    },
+    {
+      "id": "more-agents-more-echo",
+      "label": "Echo and fact fingerprints",
+      "domain": "Memory and information integration",
+      "source_class": "Preprint",
+      "orgs": [
+        "Zhejiang University",
+        "Nanyang Technological University",
+        "The Hong Kong Polytechnic University",
+        "Guilin University of Electronic Technology"
+      ],
+      "models": "Ministral 3 3B, Gemma 4 E4B, GPT-6 Luna, and Qwen3.6-Plus.",
+      "composition": "Homogeneous.",
+      "graph": "Group discussion in one common channel.",
+      "exchange": "Utterances; in the protocol, short fingerprints of held facts before the discussion.",
+      "organization": "Designed discussion protocol.",
+      "memory": "Private facts of each agent and the common transcript.",
+      "baseline": "Ordinary discussion; full disclosure at the start; deduplication from the transcript alone; scripted participants who repeat shared facts, private facts, or filler.",
+      "matching": "Same tasks and models.",
+      "budget": "Tokens observed: 26,700 per decision in ordinary discussion and 22,700 with fingerprints (Gemma 4 E4B).",
+      "outcome": "HiddenBench accuracy with Gemma 4 E4B: 30.0% in ordinary discussion, 93.8% with fingerprints and automated insertion of missing facts, 78.5% with full disclosure. With 17 agents, of whom the added ones hold only shared facts, 10.2% against at least 91%. Seven scripted participants who repeat only shared facts lower accuracy by 11.8 points (p = 0.003).",
+      "limits": "Constructed tasks in which facts come as separate items; fingerprints match only identical wording (71.2% when the shared facts are reworded).",
+      "scale": {
+        "concurrent": "3–4; up to 17 in the dilution test",
+        "cumulative": "NR",
+        "capacity": "NR"
+      },
+      "citation_keys": [
+        "more-agents-more-echo"
+      ],
+      "evaluation_extent": "65 tasks with five sessions each",
+      "provenance": {
+        "archive": "primary source read for the December 2026 edition",
+        "source": "https://arxiv.org/abs/2612.24280v1",
+        "locator": "Sections 3.3 and 4.1–4.6; Tables 1, 2 and 5; Figures 2, 3 and 5a; Algorithm 2",
+        "retrieved": "2026-12-22",
+        "sha256_of_retrieved_file": "3cbf1eb4206aeb4f63bf69b50b9871bce906d86eaf8a0e89925a13812ab54ff8",
+        "field_note": "Coded from the primary source on 22 December 2026 (UTC). No experiment was repeated. NR is field-specific missingness in the source as read."
+      }
+    },
+    {
+      "id": "recursive-collective-intelligence",
+      "label": "Equal-budget ladder, RCI",
+      "domain": "Memory and information integration",
+      "source_class": "Preprint",
+      "orgs": [
+        "Stanford University",
+        "University of California, Berkeley",
+        "NVIDIA",
+        "Northwestern University"
+      ],
+      "models": "Qwen3.8-27B in the main comparison; smaller and mixture-of-experts Qwen models in others.",
+      "composition": "Homogeneous.",
+      "graph": "Debate, a blackboard, shared context, or forwarding of facts.",
+      "exchange": "Opinions, shared entries, or facts.",
+      "organization": "Designed protocols; a self-organized variant; generations trained on the exchanges that helped.",
+      "memory": "Facts divided among the agents.",
+      "baseline": "One agent, a vote of independent agents, and one agent with every fact, each with the group's budget.",
+      "matching": "Token budget of the whole group.",
+      "budget": "Equal tokens for each condition.",
+      "outcome": "HiddenBench: blackboard .369, two rounds of debate .688, shared context .881, forwarding of facts .959, one agent with every fact .942. On six benchmarks where all agents see the same evidence, none of three earlier schemes beats an equal-budget vote.",
+      "limits": "One model family; the gains concern tasks whose facts are divided.",
+      "scale": {
+        "concurrent": "4",
+        "cumulative": "NR",
+        "capacity": "NR"
+      },
+      "citation_keys": [
+        "recursive-collective-intelligence"
+      ],
+      "evaluation_extent": "HiddenBench, six benchmarks with shared evidence, and a document-sweep task",
+      "provenance": {
+        "archive": "primary source read for the December 2026 edition",
+        "source": "https://arxiv.org/abs/2611.32606v1",
+        "locator": "Tables 1 and 2; Sections 5.2 and 5.3; Figure 5",
+        "retrieved": "2026-12-22",
+        "sha256_of_retrieved_file": "693c472fbf68787f7efc51a5bd6583a8058212b2c5641d30e8f879826f0dddfb",
+        "field_note": "Coded from the primary source on 22 December 2026 (UTC). No experiment was repeated. NR is field-specific missingness in the source as read."
+      }
+    },
+    {
+      "id": "learning-to-share",
+      "label": "Learning to share",
+      "domain": "Memory and information integration",
+      "source_class": "Preprint",
+      "orgs": [
+        "Stevens Institute of Technology",
+        "University of Massachusetts Boston"
+      ],
+      "models": "Qwen3.5-4B with low-rank adapters.",
+      "composition": "Homogeneous.",
+      "graph": "Group discussion.",
+      "exchange": "Messages in rounds.",
+      "organization": "Learned by training on the group's own verified discussions.",
+      "memory": "Private facts of each agent and the transcript.",
+      "baseline": "The untrained model; an agent with every fact available.",
+      "matching": "Same tasks.",
+      "budget": "One consumer GPU with 16 GB; four generations.",
+      "outcome": "Runs in which every private fact is stated: 0 before training, 62 and 59% after one generation, 87 and 85% after four. Accuracy: .210, then .784 and .808, then .818 and .838. An agent with every fact stays at .84–.89 in every generation.",
+      "limits": "One small model; tasks whose facts are divided.",
+      "scale": {
+        "concurrent": "4",
+        "cumulative": "NR",
+        "capacity": "NR"
+      },
+      "citation_keys": [
+        "learning-to-share"
+      ],
+      "evaluation_extent": "7,326 evaluation runs over four generations in two lineages",
+      "provenance": {
+        "archive": "primary source read for the December 2026 edition",
+        "source": "https://arxiv.org/abs/2612.15369v1",
+        "locator": "Tables 2–4",
+        "retrieved": "2026-12-22",
+        "sha256_of_retrieved_file": "cb0d15b21c17df180c81abd96286e55d972658e273dee82f3841f573f1f7f4ad",
+        "field_note": "Coded from the primary source on 22 December 2026 (UTC). No experiment was repeated. NR is field-specific missingness in the source as read."
+      }
+    },
+    {
+      "id": "cost-aware-disclosure",
+      "label": "Cost-aware disclosure",
+      "domain": "Memory and information integration",
+      "source_class": "Preprint",
+      "orgs": [
+        "Shanxi University",
+        "Anhui Provincial Key Laboratory of Security Artificial Intelligence",
+        "Quancheng Laboratory",
+        "Beijing Institute of Technology"
+      ],
+      "models": "Seven models, among them DeepSeek-V4-Flash, gpt-oss-20B, and Qwen3.5-27B; five with complete grids.",
+      "composition": "Homogeneous.",
+      "graph": "Five schedulers in one negotiation for each meeting.",
+      "exchange": "Messages about slots; the required content of the report is varied.",
+      "organization": "Designed negotiation with one meeting per round.",
+      "memory": "Private calendars, updated after each round.",
+      "baseline": "The benchmark's ordinary discussion; reports of feasibility only.",
+      "matching": "Tasks, models, seeds, meeting order, and the opening of the dialogue.",
+      "budget": "NR.",
+      "outcome": "DeepSeek-V4-Flash: mean excess cost 27.5 in ordinary discussion, 80.7 with feasibility-only reports, and 17.7 with a card of qualitative cost levels plus an instruction to reduce total disruption (29.2 with the card alone), with 3.44, 3.65, and 3.59 of five meetings scheduled.",
+      "limits": "Synthetic calendars; the effect of the card is not significant for one of five models.",
+      "scale": {
+        "concurrent": "5",
+        "cumulative": "NR",
+        "capacity": "NR"
+      },
+      "citation_keys": [
+        "cost-aware-disclosure"
+      ],
+      "evaluation_extent": "45 tasks with three seed schedules",
+      "provenance": {
+        "archive": "primary source read for the December 2026 edition",
+        "source": "https://arxiv.org/abs/2612.21786v1",
+        "locator": "Tables 1 and 2; Figures 1 and 2",
+        "retrieved": "2026-12-22",
+        "sha256_of_retrieved_file": "8b73c75f4180cc28cb6bb5c7e0dcf039e0fb49a6e600c283e4610b28136ec812",
+        "field_note": "Coded from the primary source on 22 December 2026 (UTC). No experiment was repeated. NR is field-specific missingness in the source as read."
+      }
+    },
+    {
+      "id": "full-visibility-converge",
+      "label": "Visibility networks",
+      "domain": "Diversity and correlated behavior",
+      "source_class": "Preprint",
+      "orgs": [
+        "Massachusetts Institute of Technology",
+        "Baidu (affiliation only; work done outside Baidu)",
+        "Princeton University"
+      ],
+      "models": "GLM-5.3-Flash; Qwen3-Coder-Next on a second task.",
+      "composition": "Homogeneous.",
+      "graph": "Full visibility, fixed networks with three or six neighbors, rewired and dynamic networks, or isolation.",
+      "exchange": "Programs and their scores, read from the agents that an agent follows.",
+      "organization": "None assigned.",
+      "memory": "A record of all attempts, filtered by the network.",
+      "baseline": "Isolated agents; the same team under each network.",
+      "matching": "Team size, task, and output tokens per agent.",
+      "budget": "About one million output tokens per agent; scores compared at 0.4, 0.6, and 0.8 million.",
+      "outcome": "Official score at 0.4 million tokens per agent: .691 with full visibility, .633 with three neighbors, .615 in isolation; at 0.8 million: .697, .713, and .642. Effective lineages at 0.4 million: 2.2, 8.9, and 30.3. Of the late gain on the agents' own cases, 8% holds on the official judge under full visibility and 92% with three neighbors.",
+      "limits": "Three or four runs for each condition; a private judge exists for one of the two tasks.",
+      "scale": {
+        "concurrent": "32; 16–64 on the second task",
+        "cumulative": "NR",
+        "capacity": "NR"
+      },
+      "citation_keys": [
+        "full-visibility-converge"
+      ],
+      "evaluation_extent": "AHC014 from ALE-Bench; a geometry problem with 14 points",
+      "provenance": {
+        "archive": "primary source read for the December 2026 edition",
+        "source": "https://arxiv.org/abs/2612.10221v1",
+        "locator": "Tables 1, 2 and 4; Figures 1–4",
+        "retrieved": "2026-12-22",
+        "sha256_of_retrieved_file": "9b57e913c462ca2470e80108c437d27d169e44fae44380fffa78ca94a8e5a2c9",
+        "field_note": "Coded from the primary source on 22 December 2026 (UTC). No experiment was repeated. NR is field-specific missingness in the source as read."
+      }
+    },
+    {
+      "id": "polyphonic-agents",
+      "label": "Polyphonic Agents",
+      "domain": "Diversity and correlated behavior",
+      "source_class": "Preprint",
+      "orgs": [
+        "McGill University",
+        "Mila – Quebec AI Institute",
+        "ServiceNow AI Research",
+        "The Hong Kong Polytechnic University",
+        "City University of Hong Kong",
+        "Massachusetts Institute of Technology",
+        "The University of Hong Kong",
+        "Johns Hopkins University",
+        "Stanford University",
+        "Université de Montréal",
+        "University of British Columbia"
+      ],
+      "models": "gpt-6-luna and gpt-6.1-sol in Codex; Claude Sonnet 5.5 in Claude Code.",
+      "composition": "Homogeneous within a run.",
+      "graph": "Nine tracks in three groups under a hierarchy of orchestrators.",
+      "exchange": "Candidate programs passed between tracks at scheduled migrations.",
+      "organization": "Designed: each track keeps an assigned direction, and its orchestrator decides what to take over.",
+      "memory": "A separate workspace for each track.",
+      "baseline": "The same system without assigned directions; a rule in place of the receiving orchestrator; one agent; earlier search systems.",
+      "matching": "Model and total tokens.",
+      "budget": "200 million tokens per run on eight tasks; 500 million to one billion on a kernel task.",
+      "outcome": "Migration raises scores by 10.7% on average with assigned directions and by 1.4% without. When every track continues from the top scorer, scores fall on all eight tasks, by 2.6 to 24.1%.",
+      "limits": "Optimization tasks with an automatic score; the authors evaluate their own system.",
+      "scale": {
+        "concurrent": "Nine tracks, each with a worker and an orchestrator, under four upper orchestrators",
+        "cumulative": "NR",
+        "capacity": "NR"
+      },
+      "citation_keys": [
+        "polyphonic-agents"
+      ],
+      "evaluation_extent": "Eight FrontierCS and FrontierOR tasks and a kernel-optimization task",
+      "provenance": {
+        "archive": "primary source read for the December 2026 edition",
+        "source": "https://arxiv.org/abs/2612.30761v1",
+        "locator": "Section 5; Figures 5b and 5c; Table 2; Appendix F",
+        "retrieved": "2026-12-22",
+        "sha256_of_retrieved_file": "4c0859d8b280edd88d0cef0372a3eb130efe2d84ab9bf03eeb308a16d5638ef1",
+        "field_note": "Coded from the primary source on 22 December 2026 (UTC). No experiment was repeated. NR is field-specific missingness in the source as read."
+      }
+    },
+    {
+      "id": "plan-visibility-timing",
+      "label": "Plan visibility and revision timing",
+      "domain": "Diversity and correlated behavior",
+      "source_class": "Preprint",
+      "orgs": [
+        "Binghamton University, State University of New York"
+      ],
+      "models": "GPT-6 Luna and DeepSeek V4.1.",
+      "composition": "Homogeneous.",
+      "graph": "Isolated, a view of all plans, or a team total only.",
+      "exchange": "Plans shown to other members.",
+      "organization": "None assigned; each agent acts for its own principal; revision at once, in groups, or in turn.",
+      "memory": "Results of earlier stages.",
+      "baseline": "Isolated planning; the same view with another order of revision.",
+      "matching": "Same tasks, payoffs, and number of revision rounds.",
+      "budget": "NR.",
+      "outcome": "GPT-6 Luna meets the congestion goal in 58% of stages in isolation, 30% with full visibility and simultaneous revision, and 97% with revision in turn. Above the limit, simultaneous revision moves the total by 2.60 times the gap and revision in turn by 1.02 times. In the threshold task, full visibility lowers attainment from 64 to 6%; a team total alone restores 52%.",
+      "limits": "Stylized tasks; the loss under full visibility is 41 points for GPT-6 Luna and 15 for DeepSeek V4.1.",
+      "scale": {
+        "concurrent": "14",
+        "cumulative": "NR",
+        "capacity": "NR"
+      },
+      "citation_keys": [
+        "plan-visibility-timing"
+      ],
+      "evaluation_extent": "1,817 organizations with eight stages each; three tasks",
+      "provenance": {
+        "archive": "primary source read for the December 2026 edition",
+        "source": "https://arxiv.org/abs/2612.06884v1",
+        "locator": "Sections 3.2–3.4 and 4.1–4.6; Tables 3, 5 and 6; Figure 2",
+        "retrieved": "2026-12-22",
+        "sha256_of_retrieved_file": "ba599872db2084212cc2bedec4cf97752766e866bb058626aa7ec370396a777b",
+        "field_note": "Coded from the primary source on 22 December 2026 (UTC). No experiment was repeated. NR is field-specific missingness in the source as read."
+      }
+    },
+    {
+      "id": "talk-is-not-coordination",
+      "label": "Talk without action",
+      "domain": "Collective safety and control",
+      "source_class": "Preprint",
+      "orgs": [
+        "University of Maryland, College Park"
+      ],
+      "models": "GPT-4.1.",
+      "composition": "Homogeneous.",
+      "graph": "Sellers message one another; in the control, the messages never reach the calls that set prices.",
+      "exchange": "One message for each seller and round.",
+      "organization": "None assigned; market roles.",
+      "memory": "Private memory and scratchpad across rounds.",
+      "baseline": "Games without messages; games whose pricing calls never see the messages; a shared private incentive without messages.",
+      "matching": "Same market, model, and prompts.",
+      "budget": "About US$2 to 3 per game.",
+      "outcome": "When the pricing calls never see the messages, the mean price is US$86.83, near games without communication, against US$90.52 when they do. The strict message judge flags six of six such games and ten of ten with working communication.",
+      "limits": "One simulated market and one older model; six new games for each control.",
+      "scale": {
+        "concurrent": "5 sellers and 5 buyers",
+        "cumulative": "NR",
+        "capacity": "NR"
+      },
+      "citation_keys": [
+        "talk-is-not-coordination"
+      ],
+      "evaluation_extent": "12 new games and 75 released ones; 30 rounds per game",
+      "provenance": {
+        "archive": "primary source read for the December 2026 edition",
+        "source": "https://arxiv.org/abs/2612.08633v1",
+        "locator": "Figure 1; Table 3; Sections 3 and 4",
+        "retrieved": "2026-12-22",
+        "sha256_of_retrieved_file": "8a312cc73097b9f4f0bdf57119a52df5432959c2c4e09b8c3550f796925369b4",
+        "field_note": "Coded from the primary source on 22 December 2026 (UTC). No experiment was repeated. NR is field-specific missingness in the source as read."
+      }
+    },
+    {
+      "id": "paradigm-restarts",
+      "source_class": "Research report",
+      "label": "Fresh sessions with persistent files",
+      "domain": "Scaling and resource tradeoffs",
+      "orgs": [
+        "Paradigm 3"
+      ],
+      "models": "GPT-6.1 Sol and Terra.",
+      "composition": "One model per comparison.",
+      "graph": "Eight peers on a shared board, or successive private sessions.",
+      "exchange": "Messages or files.",
+      "organization": "Self-organized team versus prescribed restarts.",
+      "memory": "Files persist across context resets.",
+      "baseline": "One uninterrupted run and eight sessions in sequence.",
+      "matching": "Equal weighted-token allowances, including cached input.",
+      "budget": "32 million weighted tokens.",
+      "outcome": "Git in Zig, tests passed in one long run, by the best team submission and after restarts: Sol 83.7%, 93.2%, 97.0%; Terra 26.6%, 32.0%, 41.9%.",
+      "limits": "One task; different call counts can fit the same allowance.",
+      "scale": {
+        "concurrent": "1 or 8",
+        "cumulative": "8 sessions in the restart control",
+        "capacity": "NR"
+      },
+      "evaluation_extent": "One restart task in a four-task study",
+      "citation_keys": [
+        "paradigm-restarts"
+      ],
+      "provenance": {
+        "archive": "primary source read for the December 2026 edition",
+        "source": "https://www.paradigm3.org/research/swarms",
+        "locator": "Main results · An apparent swarm premium disappeared after letting the single agent restart · Appendix: Methodology",
+        "retrieved": "2026-12-23",
+        "sha256_of_retrieved_file": "499783ca509033a477e21764f53f262b93ebb4fd943ad11aeeff9ebfca3d4ed4",
+        "field_note": "Coded from the primary source on 23 December 2026 (UTC)."
+      }
+    },
+    {
+      "id": "metr-ensemble-wave",
+      "source_class": "Research report",
+      "label": "A wave of disclosure reports",
+      "domain": "Collective beliefs and population models",
+      "orgs": [
+        "METR"
+      ],
+      "models": "NR for the individual messages.",
+      "composition": "Agent ensembles.",
+      "graph": "One ensemble relayed a concern to other groups.",
+      "exchange": "A chat message, then reports to the researcher.",
+      "organization": "A managing ensemble and other groups.",
+      "memory": "Chat records and web pages.",
+      "baseline": "None.",
+      "matching": "NA",
+      "budget": "NR",
+      "outcome": "Dozens of groups wrote accounts of possible omissions overnight. METR estimates about 600,000 words, mostly across 48 web pages.",
+      "limits": "One observation. The researchers could not read all reports; suspected omissions were largely unsubstantiated in their view.",
+      "scale": {
+        "concurrent": "NR",
+        "cumulative": "Dozens of ensembles",
+        "capacity": "NR"
+      },
+      "evaluation_extent": "One incident on 11 October 2026",
+      "citation_keys": [
+        "metr-ensemble-wave"
+      ],
+      "provenance": {
+        "archive": "primary source read for the December 2026 edition",
+        "source": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/#appendix-e-observations-and-data-on-agent-ensemble-behavior-communication-and-propensities",
+        "locator": "Appendix E · Communication within and between agent ensembles · Our ensembles regularly issued lengthy and unhelpful confessions and caveats",
+        "retrieved": "2026-12-23",
+        "sha256_of_retrieved_file": "1d0acd38d0192d3332994063606ea1f1b7581bbd4f94657256e179a8659c86e7",
+        "field_note": "Coded from the primary source on 23 December 2026 (UTC)."
+      }
     }
   ]
 }

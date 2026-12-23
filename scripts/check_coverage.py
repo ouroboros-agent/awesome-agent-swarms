@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
-"""Content coverage of the single page: nothing from the sources or from the former pages may go missing.
+"""Content coverage of the dated survey page: nothing from its sources or from the former pages may go missing.
 
-  python scripts/check_coverage.py                      # against content/ and data/
+The page of 19 October 2026 and the Markdown it was rendered from are frozen together in archive/survey-2026-10-19/
+(scripts/archive.py). This check reads that frozen Markdown, not the current content/, which now feeds the new surfaces.
+
+  python scripts/check_coverage.py                      # against the archive's content/ and data/
   python scripts/check_coverage.py --old qa/oldsite     # also against a build of the former multipage site
   python scripts/check_coverage.py --prev <dir>         # also against the previous single-page edition (a copy of its site/)
   python scripts/check_coverage.py --json out.json
 
 Checks per language on site/<lang>/survey-2026-10-19.html (longread.PAGE; index.html is the Field edition since 12 November 2026):
-  cards       every :::card / :::short id from content/<lang>/*.md is on the page exactly once (id="w-<id>")
+  cards       every :::card / :::short id from the archive's content/<lang>/*.md is on the page exactly once (id="w-<id>")
   figures     every file in data/figures.json is on the page (image, or the static PNG behind a native chart)
-  links       every external URL written in content/<lang>/*.md is a link on the page
+  links       every external URL written in that Markdown is a link on the page
   headings    every Markdown heading text is on the page
   blocks      timeline entries, related-work rows, glossary terms, atlas rows (one per record of the current catalogue,
               scripts/catalogue.py), source entries: counts match
@@ -31,6 +34,7 @@ import argparse, html, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import archive
 import catalogue
 import longread
 CATALOGUE = catalogue.works()        # 288 records: the registry of 3 October with the 19 October supplement
@@ -145,7 +149,7 @@ def page_text(h):
 
 
 def md_files(lang):
-    d = os.path.join(ROOT, "content", lang)
+    d = os.path.join(archive.CONTENT, lang)
     return {f[:-3]: read(os.path.join(d, f)) for f in sorted(os.listdir(d)) if f.endswith(".md")}
 
 

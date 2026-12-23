@@ -63,6 +63,7 @@ SIZES = {
     "ipad-820x1180": (820, 1180, 2, False),
     "ipad-1024x768": (1024, 768, 2, False),
     "ipad-1180x820": (1180, 820, 2, False),
+    "desk-1100x750": (1100, 750, 1, False),
     "desk-1280x720": (1280, 720, 1, False),
     "desk-1440x900": (1440, 900, 1, False),
 }
@@ -102,7 +103,9 @@ MEASURE = r"""() => {
   const ink = x1 < 0 ? null : [x0 / s, y0 / s, (x1 + 1) / s, (y1 + 1) / s].map(v => Math.round(v * 10) / 10);
   const under = rects => { let n = 0; for (const b of rects) { const xa = Math.max(0, Math.floor(b.left * s)), xb = Math.min(w, Math.ceil(b.right * s)), ya = Math.max(0, Math.floor((b.top + 2) * s)), yb = Math.min(h, Math.ceil((b.bottom - 2) * s)); for (let y = ya; y < yb; y++) { const o = y * w * 4; for (let x = xa; x < xb; x++) if (d[o + x * 4 + 3] > 30) n++; } } return Math.round(n / (s * s)); };
   const tabText = [...cap.querySelectorAll('.tab')].flatMap(lines);
-  const P = window.__probe.last, big = P.arcs.map(a => a[2]).sort((a, b) => b - a).slice(0, 6), nodeR = big.length ? big[Math.floor(big.length / 2)] : 0;
+  /* evaluate runs after the synchronous draw has finished. In reduced motion there may be no next frame:
+     last can still be the empty canvas over the introduction, while cur is the picture on screen. */
+  const P = window.__probe.cur, big = P.arcs.map(a => a[2]).sort((a, b) => b - a).slice(0, 6), nodeR = big.length ? big[Math.floor(big.length / 2)] : 0;
   /* canvas labels: a clash is two label boxes that intersect, or a label box that reaches into an agent's circle */
   const T = P.texts.filter(t => !/^\d$/.test(t.s)), clashes = [];
   for (let i = 0; i < T.length; i++) for (let j = i + 1; j < T.length; j++) { const a = T[i], b = T[j]; if (a.l < b.r - 0.5 && b.l < a.r - 0.5 && a.t < b.b - 0.5 && b.t < a.b - 0.5) clashes.push(a.s + ' × ' + b.s); }
@@ -110,8 +113,9 @@ MEASURE = r"""() => {
   for (const t of T) for (const c of circ) { const nx = Math.max(t.l, Math.min(c[0], t.r)), ny = Math.max(t.t, Math.min(c[1], t.b)); if (Math.hypot(nx - c[0], ny - c[1]) < c[2] - 0.5) { clashes.push(t.s + ' × circle'); break; } }
   const cs = getComputedStyle(document.documentElement);
   return {
-    W: innerWidth, H: innerHeight, dpr: devicePixelRatio, y: scrollY, pinH: pin.offsetHeight, hx: parseFloat(cs.getPropertyValue('--hx')) || 0,
+    heroTop: document.getElementById('s0').getBoundingClientRect().top + scrollY, W: innerWidth, H: innerHeight, dpr: devicePixelRatio, y: scrollY, pinH: pin.offsetHeight, hx: parseFloat(cs.getPropertyValue('--hx')) || 0,
     intro: [Math.round(introTop * 10) / 10, Math.round(introBottom * 10) / 10], tabsTop: Math.round(tabs.top * 10) / 10, tabsBottom: Math.round(tabs.bottom * 10) / 10,
+    capOpacity: +getComputedStyle(cap).opacity, capVisibility: getComputedStyle(cap).visibility, capPointer: getComputedStyle(cap).pointerEvents,
     capTextBottom: capText.length ? Math.round(Math.max(...capText.map(b => b.bottom)) * 10) / 10 : null,
     gap: Math.round((tabs.top - introBottom) * 10) / 10, ink, node_r: Math.round(nodeR * 10) / 10,
     over_intro: ink ? Math.max(0, Math.round((introBottom - ink[1]) * 10) / 10) : 0, over_tabs: ink ? Math.max(0, Math.round((ink[3] - tabs.top) * 10) / 10) : 0,
@@ -149,16 +153,53 @@ def defect(r):
 STOP = """(() => { const D = document, a = D.activeElement, top = D.querySelector('.top').getBoundingClientRect().bottom, r = a && a !== D.body ? a.getBoundingClientRect() : null;
   let op = 1, vis = true; for (let e = a; e && e !== D.documentElement; e = e.parentElement) { const s = getComputedStyle(e); op *= +s.opacity; if (s.visibility !== 'visible') vis = false; }
   const hit = r ? D.elementFromPoint(Math.min(innerWidth - 2, Math.max(1, r.left + Math.min(r.width / 2, 12))), r.top + r.height / 2) : null;
-  return { where: !r ? 'none' : a.closest('#hCap, #hCopy') ? 'sheet' : a.closest('header') ? 'header' : 'out', what: r ? (a.textContent || '').trim().replace(/\\s+/g, ' ').slice(0, 30) : '',
+  return { where: !r ? 'none' : a.closest('#hCap, #hCopy') ? 'sheet' : a.closest('header,.intro') ? 'header' : 'out', what: r ? (a.textContent || '').trim().replace(/\\s+/g, ' ').slice(0, 30) : '',
     pin: D.getElementById('pin').scrollTop, y: Math.round(scrollY), box: r ? [Math.round(r.top), Math.round(r.bottom)] : null,
     shown: !!r && r.top >= top - 0.5 && r.bottom <= innerHeight + 0.5 && op >= 0.99 && vis && a.matches(':focus-visible') && !!hit && (hit === a || a.contains(hit)) }; })()"""
+
+
+def zero_extent_states(p, engines, pages, shots):
+    """A fitting hero has no sheet fraction: rotate at both one-pixel boundaries."""
+    rows = []
+    geom = """() => ({top: document.getElementById('s0').getBoundingClientRect().top + scrollY,
+        y: scrollY, ex: parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hx')) || 0,
+        cap: +getComputedStyle(document.getElementById('hCap')).opacity})"""
+    for eng in engines:
+        for lang, path in pages.items():
+            for reduced in (False, True):
+                for delta in (-1, 1):
+                    b, ctx, pg, problems = stage.open_page(p, eng, path, 768, 1024, 1,
+                        phone=True, reduced=reduced, clock=False)
+                    try:
+                        pg.wait_for_timeout(400)
+                        initial = pg.evaluate(geom)
+                        # scrollY is quantized by the engine; select the nearest integer on each side.
+                        pg.evaluate("([top, delta]) => scrollTo(0, delta < 0 ? Math.ceil(top) - 1 : Math.floor(top) + 1)", [initial['top'], delta])
+                        pg.wait_for_timeout(200)
+                        before = pg.evaluate(geom)
+                        pg.set_viewport_size({'width': 1024, 'height': 768})
+                        pg.wait_for_timeout(500)
+                        after = pg.evaluate(geom)
+                        # No scrolling, focusing or navigation follows the resize.
+                        good = (before['ex'] == 0 and 0 < delta * (before['y'] - before['top']) <= 1
+                            and after['y'] > 100 and abs(after['y'] - after['top']) <= 2
+                            and after['cap'] > .99 and not problems)
+                        name = f"zero-extent-{eng}-{lang}-{'reduced' if reduced else 'motion'}-{delta:+d}"
+                        pg.screenshot(path=os.path.join(shots, name + '.png'))
+                        row = dict(engine=eng, lang=lang, state=name, ok=good,
+                            detail=dict(before=before, after=after, problems=problems))
+                        rows.append(row)
+                        print(('PASS ' if good else 'FAIL ') + name, flush=True)
+                    finally:
+                        b.close()
+    return rows
 
 
 def states(p, engines, pages, out, shots):
     """The first screen where its sheet is taller than the window, in the states a frame-by-frame matrix does not reach:
     reduced motion, turning the phone and back, a browser bar that hides, the page without JavaScript, and the keyboard.
     Real time, no clock: the page runs exactly as in a browser. -> rows of dict(engine, lang, state, ok, detail)."""
-    rows = []
+    rows = zero_extent_states(p, engines, pages, shots)
 
     def rec(eng, lang, state, ok, detail):
         rows.append(dict(engine=eng, lang=lang, state=state, ok=bool(ok), detail=detail))
@@ -168,27 +209,33 @@ def states(p, engines, pages, out, shots):
         return not (r["ink_on_intro"] or r["ink_on_caption"] or r["text_on_text"] or r["clashes"] or r["hscroll"]) and r["node_r"] >= 14
 
     def brief(r):
-        return {k: r[k] for k in ("W", "H", "y", "hx", "node_r", "ink_on_intro", "ink_on_caption", "text_on_text", "clashes", "frames", "rm")}
+        return {k: r[k] for k in ("W", "H", "y", "hx", "node_r", "ink_on_intro", "ink_on_caption", "text_on_text", "clashes", "frames", "rm", "capOpacity", "capVisibility", "capPointer")}
 
     for eng in engines:
         for lang, path in pages.items():
             # 1. reduced motion on a short phone: one static frame, no loop while idle; scrolling the excess still moves the sheet as one piece
             b, ctx, pg, problems = stage.open_page(p, eng, path, 378, 575, 3, phone=True, reduced=True, clock=False, extra_init=(HOOK,))
+            pg.evaluate("scrollTo(0, document.getElementById('s0').getBoundingClientRect().top + scrollY)")
             pg.wait_for_timeout(900)
             r0 = pg.evaluate(MEASURE)
             pg.wait_for_timeout(1000)
             idle = pg.evaluate("window.__probe.frames") - r0["frames"]
             pg.screenshot(path=os.path.join(shots, f"state-{eng}-{lang}-reduced-motion-top.png"))
-            pg.evaluate(f"scrollTo(0, {r0['hx']})")
+            pg.evaluate(f"scrollTo(0, {r0['heroTop'] + r0['hx']})")
             pg.wait_for_timeout(500)
             r1 = pg.evaluate(MEASURE)
             pg.screenshot(path=os.path.join(shots, f"state-{eng}-{lang}-reduced-motion-scrolled.png"))
             rec(eng, lang, "reduced motion, 378x575: a static first screen of full size (no frames drawn while idle), and after scrolling its excess the figure sits with its caption; nothing over text, no errors",
                 r0["rm"] and r0["hx"] > 50 and idle == 0 and clean(r0) and clean(r1) and r1["frames"] > r0["frames"] and not problems, dict(idle_frames=idle, top=brief(r0), scrolled=brief(r1), problems=problems[:3]))
             b.close()
-            # 2. turning the phone and back, then a browser bar that hides (a taller window): the sheet is measured again each time
+            # 2. Read the full caption, then turn the phone. No scrolling or navigation after resize:
+            # the page must preserve this position itself, including the tabs and the first phase.
             b, ctx, pg, problems = stage.open_page(p, eng, path, 393, 659, 3, phone=True, clock=False, extra_init=(HOOK,))
+            pg.evaluate("scrollTo(0, document.getElementById('s0').getBoundingClientRect().top + scrollY)")
             pg.wait_for_timeout(1200)
+            initial = pg.evaluate(MEASURE)
+            pg.mouse.wheel(0, initial["hx"])
+            pg.wait_for_timeout(500)
             a0 = pg.evaluate(MEASURE)
             seq = []
             for name, (w, h) in (("landscape", (734, 343)), ("portrait again", (393, 659)), ("bar hidden", (393, 743)), ("bar shown", (393, 659))):
@@ -202,7 +249,7 @@ def states(p, engines, pages, out, shots):
                 pg.screenshot(path=os.path.join(shots, f"state-{eng}-{lang}-turn-{name.replace(' ', '-')}.png"))
             back = seq[1][1]
             rec(eng, lang, "turn 393x659 to 734x343 and back, then a bar that hides (393x743) and returns: each time the figure keeps its size, nothing lies over text, the animation runs; back in portrait the numbers are the first ones",
-                all(clean(r) and r["running"] > 10 for _, r in seq) and seq[0][1]["hx"] > 100 and abs(back["hx"] - a0["hx"]) < 1 and abs(back["node_r"] - a0["node_r"]) < 0.2 and seq[2][1]["hx"] < a0["hx"] and not problems,
+                all(clean(r) and r["running"] > 10 and r["capOpacity"] > 0.99 and r["capVisibility"] == "visible" and r["capPointer"] != "none" and abs(r["y"] - r["heroTop"] - r["hx"]) < 2 for _, r in seq) and seq[0][1]["hx"] > 100 and abs(back["hx"] - a0["hx"]) < 1 and abs(back["node_r"] - a0["node_r"]) < 0.2 and seq[2][1]["hx"] < a0["hx"] and not problems,
                 dict(first=brief(a0), **{n: dict(brief(r), running=r["running"]) for n, r in seq}, problems=problems[:3]))
             b.close()
             # 3. the address of the first screen's second state (the language link carries it) on the short phone: the panel is shown
@@ -210,7 +257,7 @@ def states(p, engines, pages, out, shots):
             pg.goto("file://" + os.path.abspath(path) + "#s0-1", wait_until="load")
             pg.reload(wait_until="load")
             pg.wait_for_timeout(1500)
-            g = pg.evaluate("({y: scrollY, H: innerHeight, hx: parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hx')) || 0, op: +getComputedStyle(document.getElementById('hA')).opacity,"
+            g = pg.evaluate("({y: -document.getElementById('s0').getBoundingClientRect().top, H: innerHeight, hx: parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hx')) || 0, op: +getComputedStyle(document.getElementById('hA')).opacity,"
                             " href: document.getElementById('lang') ? document.getElementById('lang').getAttribute('href') : '#s0-1', cap: +getComputedStyle(document.getElementById('hCap')).opacity})")
             pg.screenshot(path=os.path.join(shots, f"state-{eng}-{lang}-arrive-second-state.png"))
             rec(eng, lang, "arriving at #s0-1 on 378x575: the page stands past the first screen's excess with the delivered-vs-read panel shown, and the language link keeps that place",
@@ -237,10 +284,11 @@ def states(p, engines, pages, out, shots):
             #    that would carry the text up over a figure that stays where it was.
             for w, h in ((844, 390), (378, 575)):
                 b, ctx, pg, problems = stage.open_page(p, eng, path, w, h, 2, phone=True, clock=False, extra_init=(HOOK,))
+                pg.evaluate("scrollTo(0, document.getElementById('s0').getBoundingClientRect().top + scrollY)")
                 pg.wait_for_timeout(1000)
                 r0 = pg.evaluate(MEASURE)
                 stops, bad = [], []
-                for _ in range(9):
+                for _ in range(12):
                     pg.keyboard.press("Tab" if eng == "chromium" else "Alt+Tab")      # WebKit, like Safari, reaches links with Option+Tab
                     pg.wait_for_timeout(350)
                     s = pg.evaluate(STOP)
@@ -255,12 +303,12 @@ def states(p, engines, pages, out, shots):
                         bad.append(s)
                 pg.screenshot(path=os.path.join(shots, f"state-{eng}-{lang}-keyboard-{w}x{h}-last-stop.png"))
                 pg.mouse.move(w / 2, h / 2)
-                pg.mouse.wheel(0, -30000)             # and back to the top, as a reader would
+                pg.evaluate("scrollTo(0, document.getElementById('s0').getBoundingClientRect().top + scrollY)")  # revisit the hero
                 pg.wait_for_timeout(900)
                 r1, pin1 = pg.evaluate(MEASURE), pg.evaluate("document.getElementById('pin').scrollTop")
                 rec(eng, lang, f"keyboard, {w}x{h}: Tab to the four tabs and the caption's source link, below the window's edge, moves the page and never the pin alone; every stop is shown with its focus ring, "
                                "nothing is drawn behind text, and back at the top the first screen is as it was",
-                    r0["hx"] > 50 and len(stops) >= 5 and not bad and max(s["y"] for s in stops) > 0 and r1["y"] == 0 and pin1 == 0 and clean(r1) and abs(r1["tabsTop"] - r0["tabsTop"]) < 1 and not problems,
+                    r0["hx"] > 50 and len(stops) >= 5 and not bad and max(s["y"] for s in stops) > 0 and abs(r1["y"] - r1["heroTop"]) < 1 and pin1 == 0 and clean(r1) and abs(r1["tabsTop"] - r0["tabsTop"]) < 1 and not problems,
                     dict(excess=r0["hx"], stops=[[s["what"], s["y"], s["box"]] for s in stops], bad=bad[:3], back=dict(brief(r1), pin=pin1, tabsTop=[r0["tabsTop"], r1["tabsTop"]]), problems=problems[:3]))
                 b.close()
     return rows
@@ -307,14 +355,14 @@ def main():
                     pg.goto("file://" + path, wait_until="load")
                     pg.evaluate("__vc.run(30)")
                     for m in modes:
-                        pg.evaluate(f"(() => {{ scrollTo(0, 0); document.querySelectorAll('.tab')[{m}].click(); return __vc.run({round(SHOW[m] * 60)}); }})()")
+                        pg.evaluate(f"(() => {{ scrollTo(0, document.getElementById('s0').getBoundingClientRect().top + scrollY); document.querySelectorAll('.tab')[{m}].click(); return __vc.run({round(SHOW[m] * 60)}); }})()")
                         base = f"{eng}-{lang}-{name}-m{m + 1}"
                         r = pg.evaluate(MEASURE)
                         r.update(engine=eng, version=b.version, lang=lang, size=name, at="top", shot=base + ".png", errors=errors[:3] + net[:3])
                         pg.screenshot(path=os.path.join(shots, base + ".png"))
                         rows.append(r)
                         if r["hx"] > 0.5:     # the first screen is taller than the window: also where its excess has been scrolled
-                            pg.evaluate(f"(() => {{ for (let i = 1; i <= 12; i++) __vc.frame({{ y: {r['hx']} * i / 12 }}); return __vc.t; }})()")
+                            pg.evaluate(f"(() => {{ for (let i = 1; i <= 12; i++) __vc.frame({{ y: {r['heroTop']} + {r['hx']} * i / 12 }}); return __vc.t; }})()")
                             r2 = pg.evaluate(MEASURE)
                             r2.update(engine=eng, version=b.version, lang=lang, size=name, at="scrolled", shot=base + "-scrolled.png", errors=errors[:3] + net[:3])
                             pg.screenshot(path=os.path.join(shots, base + "-scrolled.png"))

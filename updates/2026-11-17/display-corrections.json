@@ -1,0 +1,44 @@
+{
+ "version": "2026-11-17",
+ "note": "Display corrections of 17 November 2026 for the map, the scale and the 'who and when' line of a card, laid over the display rules of 12 November (updates/2026-11-12/map-catalogue.json, map.display). Those rules and the catalogue files of 19 October, 12 November and 17 November are unchanged. Same shape as those rules: 'ru'/'en' per language, 'date_iso' places the map point; each entry names the primary metadata it was read from (scripts/catalogue.py, display_rules).",
+ "checked_at": "2026-11-17",
+ "display": {
+  "ai-organizations": {
+   "why": "First public on OpenReview as an accepted paper of two ICLR 2026 workshops: the AIWILD note (6q0gkGcgJP) has been public since 1 March 2026 and the MALGAI note (zVa6VP9lhi) since 2 March 2026 (OpenReview API, fields pdate and odate, read 17 November 2026). arXiv 2604.10290 followed: v1 on 11 April 2026, v2 on 8 November 2026 (arXiv listing). The catalogue's date of 1 March 2026 is right and stays; the line now names both appearances.",
+   "ru": {
+    "date": "1 марта 2026 (OpenReview); arXiv 11 апреля 2026"
+   },
+   "en": {
+    "date": "1 March 2026 (OpenReview); arXiv 11 April 2026"
+   }
+  },
+  "ashery-conventions": {
+   "why": "The record cites the journal article (Science Advances 11 (20), eadu9368; issue date 16 May 2025 by Crossref, as in the rules of 12 November, which place the map point there). Its preprint is arXiv 2410.08948: v1 on 11 October 2024, v2 on 29 May 2025 (arXiv listing; the preprint's first page names the journal reference). The card's line had no date; it now names both.",
+   "ru": {
+    "date": "Science Advances, 16 мая 2025; препринт 11 октября 2024"
+   },
+   "en": {
+    "date": "Science Advances, 16 May 2025; preprint 11 October 2024"
+   }
+  },
+  "piao-polarization": {
+   "why": "arXiv 2501.05171: v1 on 9 January 2025, v2 on 21 May 2025, v3 on 7 September 2026 (arXiv listing). Published in Nature Communications on 8 October 2026, DOI 10.1038/s41467-026-78228-y (the catalogue's venue note). The catalogue knows the month only; the point is placed by the day of v1 and the line names both appearances.",
+   "date_iso": "2025-01-09",
+   "ru": {
+    "date": "препринт 9 января 2025; Nature Communications, 8 октября 2026"
+   },
+   "en": {
+    "date": "preprint 9 January 2025; Nature Communications, 8 October 2026"
+   }
+  },
+  "kim-scaling-agent-systems": {
+   "why": "The chronology and citation distinguish the preprint from journal publication. Keep the date of first appearance on the map.",
+   "ru": {
+    "date": "препринт 9 декабря 2025; журнальная версия 24 июля 2026"
+   },
+   "en": {
+    "date": "preprint 9 December 2025; journal version 24 July 2026"
+   }
+  }
+ }
+}

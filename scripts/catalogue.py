@@ -92,6 +92,53 @@ def passport(wid, lang):
     return p.get(lang) or {}
 
 
+# Records added after the 19 October supplement. They are outside works(), which stays the catalogue of that date (the
+# frozen survey's atlas lists it); current() is what today's content/ and the Field page may write cards for.
+LATER = (("2026-11-12", "map-catalogue.json"), ("2026-11-17", "additions.json"))
+
+
+# Display corrections of catalogue fields, as dated layers. A later layer adds to an earlier entry and replaces only the
+# keys it names; no layer edits an earlier file. (day, file, where its entries are)
+DISPLAY_LAYERS = (("2026-11-12", "map-catalogue.json", ("map", "display")), ("2026-11-17", "display-corrections.json", ("display",)))
+
+
+def display_rules():
+    """What a reader sees in place of a catalogue field (title, who, date) where a source audit corrected it: the rules
+    of 12 November with the corrections of 17 November laid over them. Used by the map, the scale and the cards."""
+    out = {}
+    for day, name, path in DISPLAY_LAYERS:
+        d = json.load(open(os.path.join(ROOT, "updates", day, name), encoding="utf-8"))
+        for k in path:
+            d = d[k]
+        for wid, ov in d.items():
+            if not isinstance(ov, dict):          # a layer's own note
+                out.setdefault(wid, ov)
+                continue
+            cur = dict(out.get(wid) or {})
+            for k, v in ov.items():
+                cur[k] = dict(cur.get(k) or {}, **v) if isinstance(v, dict) else v
+            out[wid] = cur
+    return out
+
+
+def later():
+    """The records added after 19 October 2026, oldest file first, each with the date of its file as "edition"."""
+    out = []
+    for day, name in LATER:
+        p = os.path.join(ROOT, "updates", day, name)
+        if os.path.exists(p):
+            out += [dict(r, edition=day) for r in json.load(open(p, encoding="utf-8"))["added"]]
+    return out
+
+
+def current():
+    """The catalogue as it stands today: works() and the records added since. Ids are unique across all of them."""
+    out = works() + later()
+    ids = [w["id"] for w in out]
+    assert len(ids) == len(set(ids)), "duplicate record ids in the current catalogue"
+    return out
+
+
 if __name__ == "__main__":
     ws = works()
     print(f"catalogue: {len(ws)} records; analytic corpus {SUP['analytic']} (3 October 2026); "
@@ -99,3 +146,4 @@ if __name__ == "__main__":
     for wid in SUP["added"] + SUP["updated"] + SUP["corrected"]:
         missing = [l for l in ("ru", "en") if not passport(wid, l)]
         print(f"  {wid}: passports {'ok' if not missing else 'MISSING ' + ','.join(missing)}")
+    print(f"current: {len(current())} records ({len(later())} added after 19 October 2026)")

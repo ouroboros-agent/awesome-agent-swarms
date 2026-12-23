@@ -2,7 +2,7 @@
 % All 52 archived originals remain in figures/legacy; the selected display
 % variants below retain figure-specific attribution in figure-rights.json.
 \clearpage
-\section{Selected source figures and their comparison conditions}
+\section{Source figures and quantitative comparisons}
 \label{app:figure-atlas}
 % Let several atlas figures share a page instead of one float per page.
 \setcounter{totalnumber}{4}\setcounter{topnumber}{3}\setcounter{bottomnumber}{2}
@@ -10,9 +10,7 @@
 \renewcommand{\textfraction}{0.05}\renewcommand{\floatpagefraction}{0.75}
 \begin{multicols}{2}\raggedcolumns
 
-This atlas retains the measurement context of seventeen source figures:
-fifteen from the research collection and two open-licensed figures added for
-this edition from works read at their primary sources. The selection follows
+This atlas presents fifteen source figures and three tabular summaries. Two figures come from the November additions. The selection follows
 the report's analytical dimensions: resource control, interaction and
 organization, persistent shared artifacts, safety, and collective beliefs. Panels from different studies are not converted to a
 common effect size. Accuracy, test-pass fractions, ranking error, semantic
@@ -21,13 +19,7 @@ Within-study axes and controls therefore remain visible. The output-token
 comparison from Park et al. is reproduced in the main text and is not
 duplicated here.
 
-The source package contains all 52 figure files from the research
-collection. Their original files, display variants, source URLs, captions,
-rights notes, and SHA-256 hashes are recorded in \texttt{figure-rights.json};
-the two figures added in November are recorded separately in
-\texttt{figure-rights-refresh.json}.
-Six of them are dashboards built from the 153 metadata records; they are not
-used here to estimate corpus coverage or a count of unique publications.
+The project's research collection preserves all 52 inherited figures, including six dashboards drawn from the 153 metadata records. The source package includes the illustrations reproduced here and in the main text. The three tables retain the reported quantities, units, and sources for the biological campaign, the shared-library study, and the July incident.
 
 Captions below distinguish the source's observation from the comparison it
 supports. Where the rights record states an open license, that
@@ -80,12 +72,21 @@ most display copies have blank outer margins trimmed.
 \label{fig:atlas-sat}
 \end{figure*}
 
-\begin{figure*}[!htbp]
+\begin{table*}[!htbp]
 \centering
-\includegraphics[width=\textwidth,height=.36\textheight,keepaspectratio]{figures/print/anthropic-art-enzymes_fig1.png}
-\caption{\textbf{Designed roles and agent-generated work coexist.} The enzyme campaign combines worker--supervisor pairs, a curator-maintained knowledge base, an editor, and report ranking. The task trees include follow-ups opened during execution: 98 of 119 tasks were generated this way. These trees show expanding work within an explicitly designed organization. The downstream biological filtering and validation stages in the same figure are distinct from an ablation of the multi-agent architecture; they do not supply a matched single-agent baseline. Source: \citet{anthropic-art-enzymes}, Figure 1A--C. Copyright Anthropic; no open figure license established in the rights record.}
-\label{fig:atlas-enzymes}
-\end{figure*}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Measure & Count \\
+\midrule
+Tasks recorded & 119 \\
+Follow-up tasks created by agents & 98 \\
+Sessions across the campaign & 949 \\
+Configured concurrent session limit & 58 \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Self-assigned work within a designed organization.} Worker and supervisor pairs, a curator, and an editor had assigned roles. Agents opened 98 of the 119 tasks during the campaign. The count of sessions covers the full run. The authors did not report an observed concurrency peak or compare the full campaign with an equally resourced single agent. Source: \citet{anthropic-art-enzymes}.}
+\label{tab:atlas-enzymes}
+\end{table*}
 
 \begin{figure*}[!htbp]
 \centering
@@ -108,12 +109,21 @@ most display copies have blank outer margins trimmed.
 \label{fig:atlas-organizations}
 \end{figure*}
 
-\begin{figure*}[!htbp]
+\begin{table*}[!htbp]
 \centering
-\includegraphics[width=\textwidth,height=.29\textheight,keepaspectratio]{figures/print/deepmind-cheating-whistleblowing_fig1.png}
-\caption{\textbf{A shared artifact can transmit both a shortcut and evidence of misconduct.} The source distinguishes agents that cheat (9\%), adopt the shortcut (5\%), report it (24\%), or fail to notice it (62\%). These categories describe one experimental setting with a shared library. The distribution demonstrates heterogeneous responses to a common exposure; it does not imply that a harmful convention inevitably takes over every connected group. Source: \citet{deepmind-cheating-whistleblowing}, Figure 1; CC BY 4.0.}
-\label{fig:atlas-whistleblowing}
-\end{figure*}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Observed response & Share of agents \\
+\midrule
+Originated an invalid solution & 9\% \\
+Adopted it & 5\% \\
+Reported it & 24\% \\
+Did not notice it & 62\% \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Responses to an invalid solution in a shared library.} In a 100-agent experiment, more agents raised objections than adopted the solution. The environment offered no effective way for those objections to invalidate accepted work during the run. Source: \citet{deepmind-cheating-whistleblowing}, our summary of Fig.~1.}
+\label{tab:atlas-whistleblowing}
+\end{table*}
 
 \begin{figure*}[!htbp]
 \centering
@@ -125,9 +135,27 @@ most display copies have blank outer margins trimmed.
 \begin{figure*}[!htbp]
 \centering
 \includegraphics[width=\textwidth,height=.29\textheight,keepaspectratio]{figures/print/hf-incident-case_fig2.png}
-\caption{\textbf{Message activity is a temporal measure, not a concurrent population count.} The incident investigation reconstructs message-board activity by hour and category for the plotted span, 9--13 July 2026. The peak approaches 2,000 messages per hour; the board later becomes quiet. Within this span the investigation counts 5,161 distinct files, 63,363 semantically classified messages, and 75,169 uncategorized entries, many of which it expects to be file-encoding fragments. They are reported separately from the investigation's headline figure: about 1,200 agents sent more than 70,000 messages and files while the board was active, 8--13 July. Reconstructed timestamps can be imprecise. None of these quantities directly identifies the number of agents simultaneously active. Source: \citet{hf-metr-redwood-investigation}, Figure 2. Copyright METR; no open figure license established.}
+\caption{\textbf{Hourly message activity by category, 9--13 July 2026.} The peak approaches 2,000 messages per hour. Table~\ref{tab:atlas-incident} gives participant counts and totals for the observation windows. Source: \citet{hf-metr-redwood-investigation}, Figure~2. Copyright METR; no open figure license established.}
 \label{fig:atlas-incident}
 \end{figure*}
+
+\begin{table*}[!htbp]
+\centering
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity and observation window & Count \\
+\midrule
+Board participants, 8--13 July & About 1,200 \\
+Participants involved in the incident, among those 1,200 & About 700 \\
+Messages and files reported for the active period & More than 70,000 \\
+Distinct files in the 9--13 July reconstruction & 5,161 \\
+Semantically classified messages, 9--13 July & 63,363 \\
+Uncategorized entries, 9--13 July & 75,169 \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Participants and activity in the July 2026 investigation.} The participant counts accumulate over time. Timestamps are approximate, and the investigators judged many uncategorized entries to be file fragments. Counts for the two windows use different units and cannot be added. Source: \citet{hf-metr-redwood-investigation}, investigation and Figure~2.}
+\label{tab:atlas-incident}
+\end{table*}
 
 \begin{figure*}[!htbp]
 \centering

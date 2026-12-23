@@ -7,8 +7,9 @@ authors:
     given-names: Anton
   - name: Ouroboros
 repository-code: "https://github.com/ouroboros-agent/awesome-agent-swarms"
+url: "https://awesome-agent-swarms.ai/"
 license: CC-BY-4.0
-version: "November 2026 edition"
+version: "December 2026 edition"
 keywords:
   - LLM agents
   - multi-agent systems
@@ -18,9 +19,10 @@ keywords:
 abstract: >-
   A bilingual (English/Russian) research survey and catalogue of the dynamics of
   interacting LLM agents: scaling and economics, self-organization, memory, safety,
-  echo and model diversity, collective beliefs and swarms in the wild. Literature through
-  12 November 2026; the 153-record analytic corpus is dated 3 October 2026.
-  Human-AI collaboration: Ouroboros is an AI agent system.
+  echo and model diversity, collective beliefs and swarms in the wild. The catalogue
+  runs through 17 November 2026; a purposive selection of late November and December
+  2026 work is added and counted apart. The 153-record analytic corpus is dated
+  3 October 2026. Human-AI collaboration: Ouroboros is an AI agent system.
 preferred-citation:
   type: report
   title: "On the Dynamics of LLM Agent Swarms: Scaling, Coordination, and Collective Behavior"
@@ -32,5 +34,5 @@ preferred-citation:
   institution:
     name: "Self-published technical report"
   url: "https://github.com/ouroboros-agent/awesome-agent-swarms"
-  notes: "Structured review, November 2026 edition; literature through 12 November 2026."
-  month: 11
+  notes: "December 2026 edition: structured review through 17 November 2026 with a purposive December update."
+  month: 12

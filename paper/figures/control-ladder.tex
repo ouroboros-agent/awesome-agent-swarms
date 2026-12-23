@@ -1,0 +1,101 @@
+\documentclass[tikz,border=3pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\definecolor{ink}{RGB}{24,39,53}
+\definecolor{blue}{RGB}{36,82,126}
+\definecolor{pale}{RGB}{239,245,250}
+\definecolor{teal}{RGB}{34,108,104}
+\definecolor{warm}{RGB}{153,88,42}
+\begin{document}
+
+\definecolor{muted}{RGB}{92,104,116}
+\definecolor{hair}{RGB}{214,221,228}
+\definecolor{mark}{RGB}{42,111,176}
+\begin{tikzpicture}[font=\sffamily\footnotesize,text=ink,
+ usual/.style={circle,draw=mark,fill=white,line width=.9pt,minimum size=6.4pt,inner sep=0pt},
+ added/.style={circle,draw=mark,fill=mark,line width=.9pt,minimum size=6.4pt,inner sep=0pt}]
+\draw[muted,line width=.4pt] (7.200,0.660)--(7.200,-9.440);
+\node[anchor=north,text=muted] at (7.200,-9.460) {0};
+\draw[hair,line width=.4pt] (8.560,0.660)--(8.560,-9.440);
+\node[anchor=north,text=muted] at (8.560,-9.460) {+10};
+\draw[hair,line width=.4pt] (9.920,0.660)--(9.920,-9.440);
+\node[anchor=north,text=muted] at (9.920,-9.460) {+20};
+\draw[hair,line width=.4pt] (11.280,0.660)--(11.280,-9.440);
+\node[anchor=north,text=muted] at (11.280,-9.460) {+30};
+\node[anchor=north,text=muted] at (9.240,-9.860) {Team\textquoteright s lead, points};
+\node[anchor=west,font=\sffamily\footnotesize\bfseries] at (-0.120,0.980) {Team and task};
+\node[usual] at (12.850,1.160) {};\node[anchor=west] at (12.950,1.160) {first comparator};
+\node[added] at (12.850,0.800) {};\node[anchor=west] at (12.950,0.800) {comparator with an added control};
+\draw[hair,line width=.6pt] (0.000,0.540)--(17.900,0.540);
+\node[anchor=west,align=left,text width=6.0cm] at (-0.120,0.000) {\textbf{SmolSwarm}\\[-1pt]{\scriptsize\color{muted}Trained team of four, message board; AoPS Bench}};
+\draw[mark!55,line width=1.4pt] (8.696,0.000)--(9.648,0.000);
+\node[usual] at (9.648,0.000) {};\node[anchor=west,inner sep=2pt] at (9.778,0.000) {+18.0};
+\node[added] at (8.696,0.000) {};\node[anchor=east,inner sep=2pt,fill=white,font=\sffamily\footnotesize\bfseries] at (8.556,0.000) {+11};
+\node[usual,minimum size=4.6pt] at (12.850,0.190) {};\node[anchor=west] at (12.950,0.190) {one agent of the same model};
+\node[added,minimum size=4.6pt] at (12.850,-0.190) {};\node[anchor=west] at (12.950,-0.190) {one agent with the team's tokens};
+\draw[hair,line width=.4pt] (0.000,-0.490)--(17.900,-0.490);
+\node[anchor=west,align=left,text width=6.0cm] at (-0.120,-0.980) {\textbf{SMAT}\\[-1pt]{\scriptsize\color{muted}Self-managing peers; five ProgramBench programs}};
+\draw[mark!55,line width=1.4pt] (8.342,-0.980)--(10.410,-0.980);
+\node[usual] at (10.410,-0.980) {};\node[anchor=west,inner sep=2pt] at (10.540,-0.980) {+23.6};
+\node[added] at (8.342,-0.980) {};\node[anchor=east,inner sep=2pt,fill=white,font=\sffamily\footnotesize\bfseries] at (8.202,-0.980) {+8.4};
+\node[usual,minimum size=4.6pt] at (12.850,-0.790) {};\node[anchor=west] at (12.950,-0.790) {best of 16 independent programs};
+\node[added,minimum size=4.6pt] at (12.850,-1.170) {};\node[anchor=west] at (12.950,-1.170) {tests passed by any of the 16};
+\draw[hair,line width=.4pt] (0.000,-1.470)--(17.900,-1.470);
+\node[anchor=west,align=left,text width=6.0cm] at (-0.120,-1.960) {\textbf{ScaleMAS}\\[-1pt]{\scriptsize\color{muted}Four agents, shared record store; BrowseComp-Plus}};
+\draw[mark!55,line width=1.4pt] (8.329,-1.960)--(9.526,-1.960);
+\node[usual] at (9.526,-1.960) {};\node[anchor=west,inner sep=2pt] at (9.656,-1.960) {+17.1};
+\node[added] at (8.329,-1.960) {};\node[anchor=east,inner sep=2pt,fill=white,font=\sffamily\footnotesize\bfseries] at (8.189,-1.960) {+8.3};
+\node[usual,minimum size=4.6pt] at (12.850,-1.770) {};\node[anchor=west] at (12.950,-1.770) {independent agents};
+\node[added,minimum size=4.6pt] at (12.850,-2.150) {};\node[anchor=west] at (12.950,-2.150) {same agents, private stores};
+\draw[hair,line width=.4pt] (0.000,-2.450)--(17.900,-2.450);
+\node[anchor=west,align=left,text width=6.0cm] at (-0.120,-2.940) {\textbf{SAT}\\[-1pt]{\scriptsize\color{muted}Three models, learned strategies; math and physics}};
+\draw[mark!55,line width=1.4pt] (8.288,-2.940)--(9.634,-2.940);
+\node[usual] at (9.634,-2.940) {};\node[anchor=west,inner sep=2pt] at (9.764,-2.940) {+17.9};
+\node[added] at (8.288,-2.940) {};\node[anchor=east,inner sep=2pt,fill=white,font=\sffamily\footnotesize\bfseries] at (8.148,-2.940) {+8.0};
+\node[usual,minimum size=4.6pt] at (12.850,-2.750) {};\node[anchor=west] at (12.950,-2.750) {strongest member alone};
+\node[added,minimum size=4.6pt] at (12.850,-3.130) {};\node[anchor=west] at (12.950,-3.130) {same roles run in sequence};
+\draw[hair,line width=.4pt] (0.000,-3.430)--(17.900,-3.430);
+\node[anchor=west,align=left,text width=6.0cm] at (-0.120,-3.920) {\textbf{Epoch AI}\\[-1pt]{\scriptsize\color{muted}Leaderless swarm of 32, board; Erd\H{o}s problems}};
+\draw[mark!55,line width=1.4pt] (7.798,-3.920)--(8.601,-3.920);
+\node[usual] at (8.601,-3.920) {};\node[anchor=west,inner sep=2pt] at (8.731,-3.920) {+10.3};
+\node[added] at (7.798,-3.920) {};\node[anchor=east,inner sep=2pt,fill=white,font=\sffamily\footnotesize\bfseries] at (7.658,-3.920) {+4.4};
+\node[usual,minimum size=4.6pt] at (12.850,-3.730) {};\node[anchor=west] at (12.950,-3.730) {32 attempts, equal dollars};
+\node[added,minimum size=4.6pt] at (12.850,-4.110) {};\node[anchor=west] at (12.950,-4.110) {one agent with all the dollars};
+\draw[hair,line width=.4pt] (0.000,-4.410)--(17.900,-4.410);
+\node[anchor=west,align=left,text width=6.0cm] at (-0.120,-4.900) {\textbf{Kimi K2.5}\\[-1pt]{\scriptsize\color{muted}Trained controller with helpers; BrowseComp}};
+\draw[mark!55,line width=1.4pt] (7.676,-4.900)--(9.621,-4.900);
+\node[usual] at (9.621,-4.900) {};\node[anchor=west,inner sep=2pt] at (9.751,-4.900) {+17.8};
+\node[added] at (7.676,-4.900) {};\node[anchor=east,inner sep=2pt,fill=white,font=\sffamily\footnotesize\bfseries] at (7.536,-4.900) {+3.5};
+\node[usual,minimum size=4.6pt] at (12.850,-4.710) {};\node[anchor=west] at (12.950,-4.710) {one agent, full context};
+\node[added,minimum size=4.6pt] at (12.850,-5.090) {};\node[anchor=west] at (12.950,-5.090) {one agent that cleans its context};
+\draw[hair,line width=.4pt] (0.000,-5.390)--(17.900,-5.390);
+\node[anchor=west,align=left,text width=6.0cm] at (-0.120,-5.880) {\textbf{RCI}\\[-1pt]{\scriptsize\color{muted}Four agents forwarding facts; HiddenBench}};
+\draw[mark!55,line width=1.4pt] (7.431,-5.880)--(11.416,-5.880);
+\node[usual] at (11.416,-5.880) {};\node[anchor=west,inner sep=2pt] at (11.546,-5.880) {+31.0};
+\node[added] at (7.431,-5.880) {};\node[anchor=east,inner sep=2pt,fill=white,font=\sffamily\footnotesize\bfseries] at (7.291,-5.880) {+1.7};
+\node[usual,minimum size=4.6pt] at (12.850,-5.690) {};\node[anchor=west] at (12.950,-5.690) {any of the independent attempts};
+\node[added,minimum size=4.6pt] at (12.850,-6.070) {};\node[anchor=west] at (12.950,-6.070) {one agent given every fact};
+\draw[hair,line width=.4pt] (0.000,-6.370)--(17.900,-6.370);
+\node[anchor=west,align=left,text width=6.0cm] at (-0.120,-6.860) {\textbf{Additional Agents}\\[-1pt]{\scriptsize\color{muted}Selected agent team; AutomationBench}};
+\draw[mark!55,line width=1.4pt] (7.268,-6.860)--(8.397,-6.860);
+\node[usual] at (8.397,-6.860) {};\node[anchor=west,inner sep=2pt] at (8.527,-6.860) {+8.8};
+\node[added] at (7.268,-6.860) {};\node[anchor=east,inner sep=2pt,fill=white,font=\sffamily\footnotesize\bfseries] at (7.128,-6.860) {+0.5};
+\node[usual,minimum size=4.6pt] at (12.850,-6.670) {};\node[anchor=west] at (12.950,-6.670) {selected single agent};
+\node[added,minimum size=4.6pt] at (12.850,-7.050) {};\node[anchor=west] at (12.950,-7.050) {the team's workflow in one context};
+\draw[hair,line width=.4pt] (0.000,-7.350)--(17.900,-7.350);
+\node[anchor=west,align=left,text width=6.0cm] at (-0.120,-7.840) {\textbf{Debate vs. sampling}\\[-1pt]{\scriptsize\color{muted}Five agents reading each other's drafts; MATH}};
+\draw[mark!55,line width=1.4pt] (7.186,-7.840)--(7.622,-7.840);
+\node[usual] at (7.622,-7.840) {};\node[anchor=west,inner sep=2pt] at (7.752,-7.840) {+3.1};
+\node[added] at (7.186,-7.840) {};\node[anchor=east,inner sep=2pt,fill=white,font=\sffamily\footnotesize\bfseries] at (7.046,-7.840) {$-$0.1};
+\node[usual,minimum size=4.6pt] at (12.850,-7.650) {};\node[anchor=west] at (12.950,-7.650) {vote over 20 samples};
+\node[added,minimum size=4.6pt] at (12.850,-8.030) {};\node[anchor=west] at (12.950,-8.030) {private revision of the same drafts};
+\draw[hair,line width=.4pt] (0.000,-8.330)--(17.900,-8.330);
+\node[anchor=west,align=left,text width=6.0cm] at (-0.120,-8.820) {\textbf{Decentralized Agent Swarms}\\[-1pt]{\scriptsize\color{muted}Four agents, board, Git; knowledge-graph task}};
+\draw[mark!55,line width=1.4pt] (6.833,-8.820)--(8.329,-8.820);
+\node[usual] at (8.329,-8.820) {};\node[anchor=west,inner sep=2pt] at (8.459,-8.820) {+8.3};
+\node[added] at (6.833,-8.820) {};\node[anchor=east,inner sep=2pt,fill=white,font=\sffamily\footnotesize\bfseries] at (6.693,-8.820) {$-$2.7};
+\node[usual,minimum size=4.6pt] at (12.850,-8.630) {};\node[anchor=west] at (12.950,-8.630) {four independent agents};
+\node[added,minimum size=4.6pt] at (12.850,-9.010) {};\node[anchor=west] at (12.950,-9.010) {one agent, equal GPU-hours};
+\end{tikzpicture}
+\end{document}

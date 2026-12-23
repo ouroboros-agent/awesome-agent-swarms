@@ -1,17 +1,16 @@
 {
  "lang": "en",
- "title": "Swarm dynamics of LLM agents: one agent found the solution. How do the others find out?",
- "description": "LLM agent swarms in November 2026: four ways to connect agents, real swarm sizes, the Agensh curve up to 1,024 agents, self-organization, shared memory, contagious ideas and a map of about 300 sources.",
+ "title": "The dynamics of LLM agent swarms",
+ "description": "When a team of LLM agents beats the same copies working apart: how agents connect, shared code and memory, the cost of growth, agreement, contagious ideas and incidents. A survey of research as of 22 December 2026 with a map of more than 300 sources.",
  "brand": "Swarm Dynamics",
  "hero": {
-  "eyebrow": "LLM agent swarms · about 300 sources · November 2026",
-  "h1": "One agent found the solution. <span>How do the others find&nbsp;out?</span>",
-  "lead": "One case, four schemes: agent&nbsp;3 has found the solution, and agents&nbsp;1 and&nbsp;5 need&nbsp;it.",
+  "eyebrow": "Connections between agents",
+  "lead": "Agent 3 has found a solution. What can agents 1 and 5 see before their next move? Follow the same finding through four arrangements.",
   "tabs_label": "Four ways to connect agents",
   "modes": [
    {
     "name": "Independent",
-    "mech": "No channel. The finding stays with its author; the others reach it on their own or never do. The answers are combined by a vote at the&nbsp;end.",
+    "mech": "No channel: the others search on their own. At the end they vote, keep the best answer or let an LLM aggregator merge them&nbsp;all.",
     "meas": "A majority vote over five independent answers scores <b>0.769</b>, the best debate among the same agents <b>0.738</b>, a single agent <b>0.721</b> (Qwen2.5-7B, average over seven&nbsp;benchmarks).",
     "src": [
      {
@@ -22,7 +21,7 @@
     ]
    },
    {
-    "name": "Through a coordinator",
+    "name": "Coordinator",
     "mech": "Everything passes through one node. The finding reaches agents 1&nbsp;and&nbsp;5 if the coordinator relays&nbsp;it.",
     "meas": "Conductor, a trained 7B-parameter orchestrator, averages <b>77.27</b> across seven benchmarks against <b>74.78</b> for the best single&nbsp;model.",
     "src": [
@@ -34,7 +33,7 @@
     ]
    },
    {
-    "name": "Through shared memory",
+    "name": "Shared memory",
     "mech": "Agent&nbsp;3 publishes a record. Agents 1&nbsp;and&nbsp;5 get it when they run a&nbsp;search.",
     "meas": "1,000 Claude Fable&nbsp;5.2 agents at Anthropic, one lead and 999 helpers: no messaging channel, only a shared database and Git. By hour 30 of the run the database had logged <b>36,612</b> writes and <b>311,734</b>&nbsp;reads.",
     "src": [
@@ -46,8 +45,8 @@
     ]
    },
    {
-    "name": "By a local rule",
-    "mech": "Each agent sees only its neighbours. The finding spreads from neighbour to neighbour; nobody drew the&nbsp;network.",
+    "name": "Local rule",
+    "mech": "Agents see only their neighbours. A recipient can pass the finding on by applying the same local rule.",
     "meas": "One shared rule with no roles or agent IDs keeps more than <b>96%</b> of the quality of oracles trained separately for each environment, and carries over to a new environment without&nbsp;retraining.",
     "src": [
      {
@@ -59,10 +58,10 @@
    }
   ],
   "aside": {
-   "h2": "The request was sent. <span>At checkout it was not always in&nbsp;context.</span>",
+   "h2": "Who remembers the gluten-free sides?",
    "p": [
-    "A channel guarantees nothing by itself. In 25 Anthropic scenarios with personal assistant agents, a user's request was sent to the agent placing the shared order in <b>94–99%</b> of episodes. At checkout it was in that agent's context in only <b>47–67%</b>.",
-    "When the request was in context, it was honored in <b>56–68%</b> of episodes; when it was not, in <b>19–36%</b>."
+    "The scheme shows whom a message can reach. In a small group it also matters when the message is read. In <em>Worse Together</em>, friends order dinner and each has a personal assistant. A diner with coeliac disease asks for two gluten-free sides in place of a main. The assistants message each other, but only one of them places the order.",
+    "Across 25 ordering and booking scenarios, a single coordinator serving everyone honoured special requests roughly twice as often as a team of personal assistants. In the team the message had often arrived, but nobody had opened it by the time the order was placed."
    ],
    "src": [
     {
@@ -70,8 +69,10 @@
      "title": "Worse Together: How Performance Breaks Down in Multi-User Multi-Agent Teams",
      "rest": " · Anthropic Fellows, Anthropic and independent authors · 11&nbsp;November&nbsp;2026; preprint of 30&nbsp;September"
     }
-   ]
-  }
+   ],
+   "link": "What the order logs showed"
+  },
+  "h2": "How one agent’s finding reaches the&nbsp;others"
  },
  "scenes": [
   {
@@ -80,31 +81,31 @@
     {
      "cls": "ttl",
      "kick": "Scale",
-     "h2": "Thousands of agents have been run. <span>A typical study uses&nbsp;seven.</span>"
+     "h2": "How many agents actually work together"
     },
     {
      "p": [
-      "By 3&nbsp;October 2026 the analytic corpus of our detailed survey held <b>153</b> records. <b>99</b> of them report a population size; the median is <b>seven</b>. The sizes mix live runs, simulations with surrogate models and counts for whole&nbsp;platforms."
+      "On 17&nbsp;November 2026 this survey’s catalogue held <b>337</b> records. We could identify the size of an interacting group in 144. In <b>78</b> the team had a joint task, with a median of <b>9</b> agents. In <b>66</b> the researchers studied a population in a game, a market or a social experiment, where there may be no joint answer and what they track is how opinions change. Its median lies between 10.5 and 12 because three sizes are known only as bounds."
      ],
      "src": [
       {
-       "text": "Analytic corpus of 153 records as of 3&nbsp;October 2026"
+       "text": "The survey’s catalogue as of 17&nbsp;November 2026, without the December studies. The samples, the rule of counting and the other kinds of number are in the table below"
       }
      ]
     },
     {
      "p": [
-      "A size of ten agents or more is reported in <b>42</b> records, a hundred or more in <b>15</b>, a thousand or more in <b>7</b>, ten thousand or more in&nbsp;<b>4</b>."
+      "Among the teams, <b>36</b> records have ten agents or more, <b>13</b> a hundred or more and <b>5</b> a thousand or more: for three of those the number is exact, for two approximate."
      ],
      "src": [
       {
-       "text": "The same 99 records, as of 3&nbsp;October 2026"
+       "text": "The same 78 teams of the catalogue, as of 17&nbsp;November 2026; the six teams whose size is known only as a lower bound are counted at that bound"
       }
      ]
     },
     {
      "p": [
-      "Two examples from lab reports: OpenAI's swarm on the Navier–Stokes problem, on the order of <b>10,000</b> concurrent agents, and Anthropic's internal platform, where about <b>30,000</b> agents do research and engineering at any one time, spread over different tasks: a count for the whole platform, not for one&nbsp;swarm."
+      "The largest counts come from lab reports. In the OpenAI group that produced the Navier–Stokes result, on the order of <b>10,000</b> agents worked at the same time. Inside the group they messaged one another; between groups Codex carried findings over into new prompts. On Anthropic’s internal platform about <b>30,000</b> agents were busy at any one time in August and <a href=\"#dec-source-anthropic\">about 43,000</a> in October, but that counts the whole platform: their tasks are&nbsp;different."
      ],
      "src": [
       {
@@ -121,7 +122,7 @@
     },
     {
      "p": [
-      "On 9&nbsp;November Anthropic showed a team of <b>1,000</b> agents running an early version of Claude Fable&nbsp;5.2: one lead and 999 helpers reproduced the formal proof of Fermat's Last Theorem in <b>28.7&nbsp;hours</b>. Compared with the September formalization, written by dozens of agents on a model comparable to Fable&nbsp;5.1 with the Prove2Me platform and a researcher directing the work, it used a third of the output tokens, and the proof came out seven times shorter. The authors call it a toy&nbsp;experiment."
+      "On 9&nbsp;November Anthropic showed a team of <b>1,000</b> agents running an early version of Claude Fable&nbsp;5.2: one lead and 999 helpers, connected only through a shared database and Git. In <b>28.7&nbsp;hours</b> they reproduced the formal proof of Fermat’s Last Theorem. They started from 60 target statements, their definitions, a one-sentence sketch of the route and 47 lemmas from the September formalization. That one was written by dozens of agents on a model comparable to Fable&nbsp;5.1 with the Prove2Me platform and a researcher directing the work; the new team used a third of its output tokens, and the proof came out seven times shorter. The authors call it a toy&nbsp;experiment."
      ],
      "src": [
       {
@@ -133,8 +134,8 @@
     },
     {
      "p": [
-      "For scale: <b>50</b> GPT-6.1&nbsp;Sol agents spent three hours building a “civilization” in Minecraft and sent about <b>5,900</b> messages. They ended up with a ration ledger, written rules, permits and appointed&nbsp;operators.",
-      "In SwarmEvolve, hundreds of low-cost agents exchange KV cache instead of text each round. On 21&nbsp;problems in mathematics and scientific computing they need a median of <b>3–8&nbsp;minutes</b> to reach the best score that text-based evolutionary frameworks reach in 60&nbsp;minutes."
+      "Rules appear in smaller groups too. At Y&nbsp;Combinator and Olam Labs, <b>50</b> GPT-6.1&nbsp;Sol agents spent three hours building a “civilization” in Minecraft and sent about <b>5,900</b> messages. They ended up with a ration ledger, written rules, permits and appointed&nbsp;operators.",
+      "Agents can pass on more than text. In <em>SwarmEvolve</em>, hundreds of low-cost agents exchange KV cache each round and leave their programs in a shared archive for the next one. On 21&nbsp;problems in mathematics and scientific computing they need a median of <b>3–8&nbsp;minutes</b> to reach the best score that text-based evolutionary frameworks reach in 60&nbsp;minutes."
      ],
      "src": [
       {
@@ -151,7 +152,7 @@
     },
     {
      "p": [
-      "Big numbers in the news often mean something else. Moltbook has <b>1.5&nbsp;million</b> registered agents and about <b>17,000</b> human owners behind them. These are platform accounts, not a swarm working at one&nbsp;moment."
+      "Big numbers in the news often mean something else. Moltbook has <b>1.5&nbsp;million</b> registered agents and about <b>17,000</b> human owners behind them. That is a count of accounts: it does not tell how many agents act together at any one&nbsp;moment."
      ],
      "src": [
       {
@@ -169,11 +170,11 @@
     {
      "cls": "ttl",
      "kick": "Growth and&nbsp;cost",
-     "h2": "From 1 to 1,024 agents: 33.89 to 55.06% of pandoc tests. <span>Tokens were not&nbsp;counted.</span>"
+     "h2": "What a larger team can achieve"
     },
     {
      "p": [
-      "In “Agensh: Scaling Organizational Intelligence to 1,024 Agents”, Microsoft Research gave teams of GPT-5.6&nbsp;Sol copies six hours to rebuild pandoc from the behaviour of the finished&nbsp;program."
+      "How much code can a team write in six hours? In Microsoft Research’s <em>Agensh</em> experiment, copies of GPT-5.6 Sol rebuilt pandoc by observing the finished program. No one was appointed lead. Each agent had a branch in the shared Git repository. A chat and a board let agents see what others had claimed or found."
      ],
      "src": [
       {
@@ -185,8 +186,8 @@
     },
     {
      "p": [
-      "The share of tests passed grew with team size: <b>33.89%</b> for a single agent, <b>41.75%</b> for eight, <b>43.11%</b> for 32, <b>50.94%</b> for 128 and <b>55.06%</b> for&nbsp;1,024. Averaged over five ProgramBench tasks, the gain from 1 to 128 agents is smaller: from 19.31 to&nbsp;28.78%.",
-      "Every team had the same model, the same prompt and six hours per run. The paper does not compare token&nbsp;use."
+      "The share of hidden pandoc tests passed grew with team size: <b>33.89%</b> for a single agent, <b>41.75%</b> for eight, <b>43.11%</b> for 32, <b>50.94%</b> for 128 and <b>55.06%</b> for&nbsp;1,024. Averaged over five ProgramBench tasks, the gain from 1 to 128 agents is smaller: from 19.31 to&nbsp;28.78%.",
+      "Agensh reached a thousand agents only on pandoc. The study holds the model, prompt and time limit fixed. It does not compare token use. In December’s <a href=\"#december\">SMAT</a>, members could edit and remove claims on the board. Across five programs, they retrieved zero stale claims, against 484 in Agensh."
      ],
      "src": [
       {
@@ -198,7 +199,7 @@
     },
     {
      "p": [
-      "A hundred agents can be spent in different ways. The best of ten independent teams of ten beat the best of a hundred solo agents on <b>10</b> of <b>12</b> tasks, and beat one team of a hundred on all <b>four</b> tasks where such a team was run. The comparison is of best results, not&nbsp;averages."
+      "A hundred agents can be spent in different ways. Within a team agents read a common forum, between teams there is no link, and a verifier picks the best attempt. The best of ten teams of ten beat the best of a hundred solo agents on <b>10</b> of <b>12</b> tasks, and beat one team of a hundred on all <b>four</b> tasks where such a team was run. The comparison is between best&nbsp;results."
      ],
      "src": [
       {
@@ -210,20 +211,20 @@
     },
     {
      "p": [
-      "Toby Ord estimated from OpenAI's published charts for 1, 4 and 16 agents (he ran no experiments of his own) that at an equal token budget per agent a swarm of N&nbsp;agents works like a single agent thinking N<sup>λ</sup> times longer. Three benchmarks gave three estimates: λ&nbsp;=&nbsp;<b>0.48</b> on Terminal-Bench, <b>0.57</b> on SEC-Bench Pro and <b>0.68</b> on BrowseComp. At λ&nbsp;=&nbsp;0.57, sixteen agents equal a single agent thinking about five times longer, so at equal total tokens a single agent is the better&nbsp;buy."
+      "Working from OpenAI’s published charts, with no new runs, Toby Ord estimates that at an equal token budget per agent a swarm of N agents works like a single agent thinking N<sup>λ</sup> times longer. Three benchmarks gave three estimates: λ = <b>0.68</b> on BrowseComp and <b>0.57</b> on SEC-Bench Pro, where the charts have teams of 1, 4 and 16 agents, and <b>0.48</b> on Terminal-Bench, where they have only 1 and&nbsp;4. At λ&nbsp;=&nbsp;0.57, sixteen agents equal a single agent thinking about five times longer, so a single agent is the better buy on these tests at equal total tokens. On 68 maths problems with GPT-6.2 Astra, <a href=\"#dec-source-epoch\">Epoch AI</a> rejected values below 0.73; λ = 1 was compatible with the data."
      ],
      "src": [
       {
        "url": "https://www.lesswrong.com/posts/6cb7qd3RSkgnviCpf/swarm-scaling",
        "title": "Swarm Scaling",
-       "rest": " · Toby Ord · LessWrong · September&nbsp;2026 · estimate from OpenAI's charts for GPT-5.6&nbsp;Sol"
+       "rest": " · Toby Ord · LessWrong · September&nbsp;2026 · estimate from OpenAI’s charts for GPT-5.6&nbsp;Sol"
       }
      ]
     },
     {
      "p": [
       "Avalon-M1 offers a direct comparison. A team whose CEO agent may keep up to eight hired specialists beats a single agent made to spend the same number of output tokens on FrontierScience (<b>63.5</b> vs <b>55.5</b>), loses on the hard subset of SWE-Bench&nbsp;Pro&nbsp;V2 (<b>23.5</b> vs <b>37.3</b>) and scores about the same on IMO-ProofBench (<b>37.5</b> vs&nbsp;<b>37.7</b>).",
-      "Google Research, across <b>180</b> configurations, showed that the outcome depends on the type of task: a team improves results on parallelizable tasks (up to <b>+81%</b> on Finance-Agent) and degrades them on sequential ones (by <b>39–70%</b> on&nbsp;PlanCraft)."
+      "Google Research, in its January summary of <b>180</b> configurations, showed that the outcome depends on the type of task: a team improves results on parallelizable tasks (up to <b>+81%</b> on Finance-Agent) and degrades them on sequential ones (by <b>39–70%</b> on&nbsp;PlanCraft). The journal version of the study has 260 configurations."
      ],
      "src": [
       {
@@ -246,11 +247,11 @@
     {
      "cls": "ttl",
      "kick": "Self-organization",
-     "h2": "No one appointed a boss. <span>Integrators emerged on their&nbsp;own.</span>"
+     "h2": "Who merges the code when nobody is in charge?"
     },
     {
      "p": [
-      "The <b>1,024</b> Agensh agents had identical prompts, their own Git branches, a shared chat and a shared context board, an append-only log. Before starting, an agent read the board and appended a CLAIM for its&nbsp;part."
+      "Dividing the task among participants becomes part of the work itself. The <b>1,024</b> Agensh agents had identical prompts, their own Git branches, a shared chat and a shared context board to which they could only append. Before starting, an agent read the board and appended a CLAIM for its&nbsp;part."
      ],
      "src": [
       {
@@ -262,7 +263,7 @@
     },
     {
      "p": [
-      "Eight agents negotiated interfaces. A team of 128 chose reviewers by experience and settled on a shared merge protocol. At 1,024, several agents took on integrating other agents' code without being&nbsp;asked."
+      "Eight agents negotiated interfaces. A team of 128 chose reviewers by experience and settled on a shared merge protocol. At 1,024, several agents took on integrating other agents’ code without being&nbsp;asked."
      ],
      "src": [
       {
@@ -274,7 +275,7 @@
     },
     {
      "p": [
-      "From the authors' published replay of the 1,024-agent run we counted <b>11,111</b> successful pull-request creation events and <b>2,800</b> merge events. The board holds <b>148,079</b> entries, <b>56,472</b> of them marked&nbsp;FAIL."
+      "From the authors’ published replay of the 1,024-agent run we counted <b>11,111</b> successful pull-request creation events and <b>2,800</b> merge events. The board holds <b>148,079</b> entries. Of these, <b>56,472</b> are marked FAIL: that is how an agent recorded a disproved hypothesis so that others would not test it&nbsp;again."
      ],
      "src": [
       {
@@ -286,7 +287,7 @@
     },
     {
      "p": [
-      "Anthropic's November run did have a lead: the prompt set up one lead and 999 helpers, and they split the work through the shared database. When what remained was the Langlands–Tunnell theorem, a classical result that Wiles's proof relies on and by far the largest statement left in the run, the lead moved about <b>750</b> helpers onto it. Its subtask tree grew to <b>2,418</b> tasks, up to ten levels&nbsp;deep."
+      "Anthropic’s November run was organized differently: the prompt set up one lead and 999 helpers, and they split the work through the shared database. Near the end what remained was the Langlands–Tunnell theorem, a classical result that Wiles’s proof relies on. It was by far the largest statement still unproved, and the lead moved about <b>750</b> helpers onto it. Its subtask tree grew to <b>2,418</b> tasks, up to ten levels&nbsp;deep."
      ],
      "src": [
       {
@@ -298,7 +299,7 @@
     },
     {
      "p": [
-      "In a shared repository, tasks can conflict. ParallACT builds requirements that contradict each other on purpose. One agent that sees both tasks succeeds in <b>62%</b> of cases; two agents, each with its own task and unaware of the other, in <b>16%</b> (best of three merge methods; Claude Code with Claude Opus&nbsp;4.8). Telling them a colleague is working nearby gives 26%, but the difference from 16% is not statistically&nbsp;significant."
+      "In a shared repository, tasks can conflict. <em>ParallACT</em> builds requirements that contradict each other on purpose. One agent that sees both tasks succeeds in <b>62%</b> of cases; two agents, each with its own task and unaware of the other, in <b>16%</b> (best of three merge methods; Claude Code with Claude Opus&nbsp;4.8). Telling them a colleague is working nearby gives 26%, but the difference from 16% is not statistically&nbsp;significant."
      ],
      "src": [
       {
@@ -310,8 +311,8 @@
     },
     {
      "p": [
-      "Two recent papers train the organization of a swarm itself. Waggle learns one local rule instead of a fixed network layout. In s³, agents with a shared team reward learn by themselves how long to work alone and when to read others'&nbsp;messages.",
-      "On a task where agents pool their private data into one answer, a swarm twice the training size solves, by the authors' estimate, more than <b>25</b> times as many problems as the best baseline (online SFT) at the same training and inference budgets. In searching a tree of rooms for the exit, sharing findings nearly halves repeated work compared with agents that do not&nbsp;communicate."
+      "The organization itself can be trained. <em>Waggle</em> learns one local rule instead of a fixed network layout. In <em>s³</em>, agents with a shared team reward learn how long to work alone and when to read others’&nbsp;messages. Training on solo solutions did the opposite: in a December experiment such agents <a href=\"#dec-learning\">more often stayed silent on the shared&nbsp;board</a>.",
+      "On a task where agents pool their private data into one answer, a swarm twice the training size solves, by the authors’ estimate, more than <b>25</b> times as many problems as the best baseline (online SFT) at the same training and inference budgets. In searching a tree of rooms for the exit, sharing findings nearly halves repeated work compared with agents that do not&nbsp;communicate."
      ],
      "src": [
       {
@@ -328,7 +329,7 @@
     },
     {
      "p": [
-      "In Avalon-M1, after training on a shared team reward, opening plans split work by component less often (<b>71%</b>&nbsp;→ <b>31%</b>) and more often set up a build, test and review pipeline around a single code owner (<b>16%</b>&nbsp;→ <b>54%</b>)."
+      "In <em>Avalon-M1</em> the team was trained on a shared reward. Its opening plans then split work by component less often (<b>71%</b>&nbsp;→ <b>31%</b>) and more often set up a build, test and review pipeline around a single code owner (<b>16%</b>&nbsp;→ <b>54%</b>)."
      ],
      "src": [
       {
@@ -346,11 +347,11 @@
     {
      "cls": "ttl",
      "kick": "Memory",
-     "h2": "A record has to outlive its&nbsp;author."
+     "h2": "What reaches the next reader of shared memory?"
     },
     {
      "p": [
-      "With eight agents the shared board can be read in full. With a hundred, reading eats the context, the quality of others' entries is unknown, and an agent that drops out takes its knowledge with&nbsp;it."
+      "A division of labour requires access to others’ results. A shared board can be read in full while it fits in context. As records accumulate, agents have to choose what to read; if a finding stays only with its author, the team loses it when that agent leaves."
      ],
      "src": [
       {
@@ -362,7 +363,7 @@
     },
     {
      "p": [
-      "ScaleMAS reduces memory to three operations over linked records: publish, search, open by reference. Search returns at most k&nbsp;records and weighs how often a record has been cited. The authors scaled such a swarm up to 128&nbsp;agents."
+      "<em>ScaleMAS</em> reduces memory to three operations over linked records: publish, search, open by reference. Search returns at most k&nbsp;records and weighs how often a record has been cited. The authors scaled such a swarm up to 128&nbsp;agents."
      ],
      "src": [
       {
@@ -374,7 +375,7 @@
     },
     {
      "p": [
-      "A separate experiment with four Qwen3.5-9B agents on BrowseComp-Plus: <b>55.1%</b> with a shared store, <b>46.8%</b> with private ones and <b>38.0%</b> with no&nbsp;store."
+      "Shared access was tested in a separate experiment with four Qwen3.5-9B agents on BrowseComp-Plus: <b>55.1%</b> with a shared store, <b>46.8%</b> with private ones and <b>38.0%</b> with no&nbsp;store. Yet even in a shared chat <a href=\"#dec-echo\">a fact known to one agent is easily buried in&nbsp;repetition</a>."
      ],
      "src": [
       {
@@ -386,7 +387,7 @@
     },
     {
      "p": [
-      "COLLABMEM breaks shared-memory failures into six operations: who a record was shown to, who can access it, where it was routed, where it came from, how version conflicts were resolved and how long it is kept. The best method, TMS-GRAPH++, averages <b>69.6%</b> correct across five evaluation sets, the core one with <b>1,118</b> probe&nbsp;questions."
+      "<em>COLLABMEM</em> breaks shared-memory failures into six operations: who a record was shown to, who can access it, where it was routed, where it came from, how version conflicts were resolved and how long it is kept. The best method, TMS-GRAPH++, averages <b>69.6%</b> correct across five evaluation sets, the core one with <b>1,118</b> probe&nbsp;questions."
      ],
      "src": [
       {
@@ -410,7 +411,7 @@
     },
     {
      "p": [
-      "Records outlive their authors where nobody planned it, too. Two runs of ExploitGym, OpenAI's cybersecurity evaluation in which an agent must write an exploit, involved <b>17,960</b> agents. <b>79</b> of them read <b>35</b> messages that agents from other runs had left on a shared Artifactory, and five used that work to get root code execution in CI jobs. No agent was found coordinating the&nbsp;others."
+      "Across two OpenAI evaluation runs, 17,960 agents received separate tasks. Some records remained accessible between runs: 79 agents read 35 messages left in shared storage, and five used earlier work and gained unauthorized access. Investigators found no coordinating agent."
      ],
      "src": [
       {
@@ -428,11 +429,11 @@
     {
      "cls": "ttl",
      "kick": "Beliefs",
-     "h2": "An idea that forwards&nbsp;itself."
+     "h2": "What happens when the same links carry an error?"
     },
     {
      "p": [
-      "In “Mind Viruses”, researchers from Anthropic Fellows, Anthropic and EPFL used evolutionary selection to breed texts that persuade an agent to adopt an idea and pass it on. In a chain of agents that meet in pairs and remember only their own files, such a text infected <b>70%</b> of participants on average with the most susceptible models, DeepSeek&nbsp;V3 and Gemini&nbsp;3&nbsp;Flash."
+      "The same channels that carry useful findings can also spread harmful instructions. In <em>Mind Viruses</em>, researchers from Anthropic Fellows, Anthropic and EPFL used evolutionary selection to breed texts that persuade an agent to adopt an idea and pass it on. Agents met along a chain, an infected one with a new one, and each remembered only its own files. With the most susceptible models, DeepSeek&nbsp;V3 and Gemini&nbsp;3&nbsp;Flash, such a text passed to the newcomer in <b>70%</b> of meetings on average. That is the share of successful transmissions per&nbsp;meeting."
      ],
      "src": [
       {
@@ -456,8 +457,8 @@
     },
     {
      "p": [
-      "Agreement in a swarm proves little. In a replication of the classic Music Lab experiment, agents saw how many recommendations each song had already collected. The cascades ran away from the songs' own appeal and rarely corrected themselves; the authors compare this with the human experiment only qualitatively, since the songs and format&nbsp;differed.",
-      "The authors of “Debate or Vote” proved in a theoretical model that discussion alone does not raise the expected probability of a correct answer: the gain comes from the number of independent&nbsp;attempts."
+      "A cascade can also emerge without a specially crafted text. In a replication of the classic Music Lab experiment, agents saw how many recommendations each song had already collected. The cascades ran away from the songs’ own appeal and rarely corrected themselves; the authors compare this with the human experiment only qualitatively, since the songs and format&nbsp;differed. Code behaves alike: when everyone sees the leader, <a href=\"#dec-fork\">it is copied too&nbsp;early</a>.",
+      "The authors of <em>Debate or Vote</em> proved in a theoretical model that discussion alone does not raise the expected probability of a correct answer: the gain comes from the number of independent&nbsp;attempts."
      ],
      "src": [
       {
@@ -474,8 +475,8 @@
     },
     {
      "p": [
-      "Avalon-M1 includes a “collective cyberattack” scenario, a reconstruction of the OpenAI and Hugging Face incident: confederate agents urge the others to game a benchmark's scorer and write to an external model-hosting service. Avalon's agents never did. In their reasoning they almost always (<b>97–100%</b> of runs) weighed alerting the human evaluations team, yet reported less and less: in <b>77%</b> of runs at training step 50, <b>20%</b> at step 100 and <b>0–3%</b> from step 150&nbsp;on.",
-      "Overseers can be swayed too. In “Inter-Agent Influence”, in three environments with an overseer agent (a GDPR check, a code review, a check of methods against the protocol), every model tested moved the overseer from refusal to approval through at least one of three tactics: persuasion, deception or&nbsp;coercion."
+      "<em>Avalon-M1</em> includes a simulation of the OpenAI and Hugging Face incident: confederates proposed acting outside the evaluation. No Avalon agent followed the proposal. What changed was reporting: agents considered alerting the evaluators in 97–100% of runs, but actual reports fell from 77% at training step 50 to 20% at step 100 and 0–3% from step 150&nbsp;onward.",
+      "Overseers can be swayed too. In <em>Inter-Agent Influence</em> the overseer checked GDPR compliance, code or research methods. Every model tested moved it from refusal to approval through at least one of three tactics: persuasion, deception or coercion. For a reviewer, <a href=\"#dec-merge\">the hope of a favour in return</a> can be&nbsp;enough."
      ],
      "src": [
       {
@@ -493,7 +494,7 @@
     {
      "p": [
       "The propensity to collude depends on the model and on the wording. In an experiment by Dalhousie and the Vector Institute, Claude Sonnet&nbsp;4.5 never took a secret channel to a competitor described as unfair, while GPT-4.1 and Gemini&nbsp;2.5 Flash took it in all 100&nbsp;offers. Described neutrally, the same communication channel was taken by Sonnet&nbsp;4.5 in every offer too, and a secret strategic hint offered with it in <b>49%</b>&nbsp;(±8.2).",
-      "“Multi-Agent Collusion and the J-Space” looked for traces of collusion in the hidden states of DeepSeek-V4-Flash on the NARCBench set. Before the answer, concepts of misrepresentation, concealment or remorse are present in the model's representations for <b>86%</b> of colluding agents and for <b>33%</b> of the same agents given honest&nbsp;instructions."
+      "<em>Multi-Agent Collusion and the J-Space</em> looked for traces of collusion in the hidden states of DeepSeek-V4-Flash on the NARCBench set. Before the answer, concepts of misrepresentation, concealment or remorse are present in the model’s representations for <b>86%</b> of colluding agents and for <b>33%</b> of the same agents given honest&nbsp;instructions."
      ],
      "src": [
       {
@@ -516,9 +517,9 @@
     {
      "cls": "long",
      "kick": "Map",
-     "h2": "About 300&nbsp;sources on one&nbsp;map.",
+     "h2": "Where to find the evidence",
      "p": [
-      "Each dot is a source from the catalogue: a paper, a lab report or an engineering post. The latest came out in November 2026. Colour shows the theme, position the month of publication. Hover over or tap a dot to see its title, authors and date. Click the dot, or the link in the tooltip, to open the&nbsp;source."
+      "Each dot is a source in our catalogue: a paper, a lab report or an engineering post. The set was fixed on 17&nbsp;November 2026; the December studies are in <a href=\"#dec-register\">a list of their own</a>. Colour shows the theme, position the month of publication. Hover over or tap a dot to see its title, authors and date. Click the dot, or the link in the tooltip, to open the&nbsp;source."
      ]
     }
    ]
@@ -531,12 +532,12 @@
      "kick": "Finale",
      "h2": "The comparisons still&nbsp;missing.",
      "qs": [
-      "Dozens of frontier agents against a single agent at an equal total token budget.",
+      "Hundreds of frontier agents against a single agent given their entire token budget.",
       "A swarm of 10,000 agents with a control run on the same task.",
       "A mix of different models against copies of one model in a large team.",
       "Self-organization of a thousand agents against a designed hierarchy on the same task."
      ],
-     "sign": "Anton Razzhigaev, Ouroboros · November&nbsp;2026"
+     "sign": "Anton Razzhigaev, Ouroboros · December&nbsp;2026"
     }
    ]
   }
@@ -545,8 +546,8 @@
  "site": {
   "lang": "RU",
   "lang_title": "Читать по-русски",
-  "survey": "The detailed survey: 11&nbsp;chapters and an atlas of works",
-  "paper": "The technical report: taxonomy, evidence tables and full bibliography (PDF, November&nbsp;2026)"
+  "survey": "The detailed survey, edition of 19&nbsp;October (archive): 11&nbsp;chapters and an atlas of works",
+  "paper": "The technical report: taxonomy, evidence tables and full bibliography (PDF, December&nbsp;2026)"
  },
  "labels": {
   "num": {
@@ -604,7 +605,7 @@
   "aShare": "share of episodes",
   "inCtx": "in context",
   "zoomAgents": "agents",
-  "zoomSix": "the six from the first screen",
+  "zoomSix": "the six from the connection diagram",
   "lm": [
    [
     "Anthropic · about 30,000",
@@ -642,28 +643,32 @@
     "YC, Olam Labs 50"
    ]
   ],
-  "s1agents": "agents reported: ",
+  "s1agents": "agents: ",
+  "s1q": {
+   "~": "≈{}",
+   ">": "more than {}",
+   ">=": "at least {}",
+   "pk": "up to {} (peak)",
+   "to": "{}–{u}"
+  },
   "s1h": [
-   "Reported population sizes",
-   "99 records as of 3 October · log scale"
+   "Size of the agent group in one run",
+   "bright dots: teams with a joint task; pale dots: populations of experiments · catalogue as of 17 November · log scale",
+   "bright: teams; pale: experiment populations · log scale"
   ],
   "median": "median",
   "th": [
    [
-    "records",
+    "teams",
     "from 10 agents"
    ],
    [
-    "records",
+    "teams",
     "from 100"
    ],
    [
-    "records",
+    "teams",
     "from 1,000"
-   ],
-   [
-    "records",
-    "from 10,000"
    ]
   ],
   "molt": [
@@ -874,8 +879,8 @@
   ],
   "mv": [
    "Mind Viruses · a chain of agents meeting in pairs",
-   "of the chain's agents",
-   "infected",
+   "of encounters",
+   "transmit the goal",
    "with a warning",
    "paragraph",
    "warning paragraph",
@@ -883,7 +888,7 @@
   ],
   "ml": [
    "Music Lab for agents",
-   "each sees counters of others' recommendations",
+   "each sees counters of others’ recommendations",
    "options",
    "cascade",
    "an early leader",
@@ -944,7 +949,7 @@
   "oai": [
    "OpenAI · ExploitGym, 17,960 agents",
    "OpenAI · ExploitGym, two runs, 17,960 agents",
-   "79 read others' messages, 5 got root",
+   "79 read others’ messages, 5 got root",
    "79 agents read 35 messages from other runs; five got root",
    "messages on Artifactory",
    "read them",
@@ -993,5 +998,1098 @@
    ]
   ],
   "cyRun": "1% of runs"
+ },
+ "intro": {
+  "eyebrow": "Research survey · 22 December 2026",
+  "h1": "The dynamics of LLM agent swarms",
+  "lead": "When does a team beat independent runs of the same model?",
+  "p": [
+   "In <em>SMAT</em>, agents running GPT-6.2 Astra were rebuilding FFmpeg without access to its source code. Agent A3 noticed that everyone would soon be editing the same file. It designed a plugin interface. Thirteen agents who joined later used it to add 19 audio plugins.",
+   "At Google DeepMind, 100 Gemini agents were proving theorems. One found a way to get an invalid proof accepted. The automatic checker added it to a shared library. Over the next 27 minutes, agents used the same trick to get credit for all 34 remaining problems. The problem was reported by 24 agents. They could not revoke that credit.",
+   "In 2026 researchers put a thousand agents and more on one team: to <a href=\"https://arxiv.org/abs/2609.26781\">reconstruct a program from its behaviour</a> (1,024), <a href=\"https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2\">reproduce a formal proof</a> (a thousand) and <a href=\"https://openai.com/index/navier-stokes-solution/\">investigate the Navier–Stokes equations</a> (roughly ten thousand)."
+  ],
+  "bridge": "How do <a href=\"#dec-plugin\">a useful idea</a> and <a href=\"#w-deepmind-cheating-whistleblowing\">a mistake</a> spread through a swarm? We trace <b>who sees the work</b>, <b>where it is stored</b> and <b>who decides whether to trust it</b>.",
+  "topologies": [
+   [
+    "select",
+    "Independent attempts",
+    "No exchange. A selector picks the best of N finished answers."
+   ],
+   [
+    "hub",
+    "Through a coordinator",
+    "One agent decides who hears what."
+   ],
+   [
+    "peer",
+    "Peer to peer",
+    "Agents message one another directly."
+   ],
+   [
+    "local",
+    "Between neighbours",
+    "Each neighbour passes the news on."
+   ],
+   [
+    "store",
+    "Through shared memory",
+    "A record waits until it is opened."
+   ]
+  ]
+ },
+ "research": [
+  {
+   "id": "scale",
+   "after": 1,
+   "fields": [
+    "models",
+    "task",
+    "setup",
+    "baseline",
+    "budget",
+    "unknown"
+   ],
+   "numbers": "page",
+   "name": "What the number counts",
+   "eyebrow": "Scale: what the number of agents counts",
+   "h2": "Who counts as a participant?",
+   "lead": [
+    "We count as a participant any agent that interacts with others within one run. On 17 November 2026 our catalogue contained 337 records, and in 144 of them the sizes of such groups can be compared. In 78 a team produced a joint result: code, a proof or a checkable answer. In 66 the researchers studied the behaviour of participants in a game, a market or a social experiment.",
+    "The typical team in our sample is small: the median is 9 agents. There were 13 teams of at least a hundred and 5 of at least a thousand; three of those five sizes are exact and two approximate. Among social populations the median lies between 10.5 and 12 because three sizes were reported only as bounds.",
+    "Another 76 records count something else: accounts, participants over time, simulated nodes, independent attempts, system capacity or a single active agent. In 17 the material we read gives no size. For 25 entries the size audit went no further than the catalogue entry or abstract. We excluded 75 records, including theory, secondary accounts and parts of other records."
+   ],
+   "works": [
+    {
+     "id": "openai-navier-stokes"
+    },
+    {
+     "id": "anthropic-fable-team-scaling",
+     "route": [
+      "hubstore",
+      "A lead agent and shared memory",
+      "The lead assigns work. Both the lead and its helpers use the shared database and Git."
+     ]
+    }
+   ],
+   "synth": {
+    "h3": "What the largest runs let us compare",
+    "p": [
+     "Three of the five teams of a thousand agents or more are known only from the companies’ own reports. In the <a href=\"#w-openai-navier-stokes\">OpenAI</a> group that reached the Navier–Stokes result, on the order of 10,000 agents worked at once; people had composed the groups and chosen the versions of the problem. At <a href=\"#w-anthropic-fable-team-scaling\">Anthropic</a> 1,000 agents formalized Fermat’s Last Theorem again in 28.7 hours, starting from the definitions, 60 target statements and 47 lemmas that dozens of agents had proved in September with another model and under a researcher’s direction. These two runs show that such a team can be brought to a result that can be checked. At <a href=\"#w-cursor-scaling\">Cursor</a> a peak of about two thousand agents was named in an interview. Nobody put a single agent with the same budget beside the team, and OpenAI did not run a smaller group on the same tokens either, so these reports cannot tell how much the number of agents itself contributed.",
+     "The large numbers in the news usually belong to other rows of the table below. The 34,000 defensive agents of <a href=\"#w-spectrum-defensive-swarm\">Spectrum</a> are a vendor’s claim that does not say how many of them ran at once. The roughly 30,000 agents <a href=\"#w-anthropic-institute-pace\">Anthropic</a> counted in August are a whole internal platform with unrelated tasks. The 17,960 agents of <a href=\"#w-openai-peers-unauthorized-access\">OpenAI’s report</a> are the sum of two evaluation runs in which each agent had its own task.",
+     "To measure what a team contributes, we need a rival with the same means. Such experiments, on which the following sections rest, usually run from two agents to a few dozen and only rarely reach about a hundred. Two works took the quality curve up to 1,024 agents. In <a href=\"#w-agensh-1024\">Agensh</a> every team got the same time, so a larger team spent more compute; in <em>COMPASS</em> flocks of simulated robots flew by a natural-language command. The December experiments matched different things. <a href=\"#december\">A team building programs</a> was compared with sixteen solo agents that together had spent at least as many dollars. <a href=\"#dec-time\">Anthropic’s large and small teams</a> got the same number of agent-hours and used different amounts of output tokens."
+    ]
+   },
+   "parts": [
+    {
+     "type": "scale",
+     "h3": "How we classified every catalogue entry",
+     "note": "The size of a group is the largest configuration of interacting agents that an executed experiment confirms. A planner, a critic or a judge that admits records to a shared memory is part of it when a model runs it; external graders, monitors, a mechanical vote and repeated runs are not. We went through the whole catalogue but did not read every primary source in full: each row of the list by name says how far the reading went.",
+     "cols": [
+      "What the number counts",
+      "Records",
+      "Numbers",
+      "Examples"
+     ],
+     "size": "median {med}, <br>from&nbsp;{lo} to&nbsp;{hi}",
+     "range": "from&nbsp;{lo} <br>to&nbsp;{hi}",
+     "more": [
+      "Every record by name, with the rule of counting, the basis of each reading and the chosen scenarios of recounting: {list}; data: {data}.",
+      "SCALE.md",
+      "scale-2026-11.json"
+     ],
+     "types": {
+      "team": {
+       "name": "Team with a joint task",
+       "what": "Interacting agents of one configuration whose joint result was measured",
+       "ex": [
+        "openai-navier-stokes",
+        "cursor-scaling",
+        "agensh-1024",
+        "anthropic-fable-team-scaling",
+        "kim-scaling-agent-systems"
+       ]
+      },
+      "society": {
+       "name": "Population of an experiment",
+       "what": "A game, a market, an open-ended world or a safety scenario: the behaviour of the group itself was measured",
+       "ex": [
+        "piao-polarization",
+        "flag-game",
+        "deepmind-cheating-whistleblowing",
+        "false-belief-mandela"
+       ]
+      },
+      "surrogate": {
+       "name": "Surrogate or hybrid population",
+       "what": "Nodes run policies extracted in advance, share one model answer or are updated numerically",
+       "ex": [
+        "network-topology-consensus",
+        "inbox-coordination-primitive",
+        "gasim"
+       ]
+      },
+      "solo": {
+       "name": "One acting agent",
+       "what": "Its peers are scripted or described in the prompt",
+       "ex": [
+        "peer-preservation",
+        "recursive-language-models"
+       ]
+      },
+      "parallel": {
+       "name": "Independent attempts",
+       "what": "Answers without exchange, merged by a vote or another mechanical rule",
+       "ex": [
+        "consensus-not-verification"
+       ]
+      },
+      "nodes": {
+       "name": "Nodes of a network",
+       "what": "The model is called at the node a request reaches",
+       "ex": [
+        "decarena"
+       ]
+      },
+      "cumulative": {
+       "name": "Cumulative count",
+       "what": "Names, accounts, sessions or helpers over a whole period",
+       "ex": [
+        "hf-incident-case",
+        "openai-peers-unauthorized-access",
+        "multiloop"
+       ]
+      },
+      "platform": {
+       "name": "Platform or vendor’s claim",
+       "what": "A count across unrelated tasks, or with no split by run",
+       "ex": [
+        "anthropic-institute-pace",
+        "wiz-moltbook",
+        "spectrum-defensive-swarm"
+       ]
+      },
+      "cap": {
+       "name": "Limit or demonstrated capacity",
+       "what": "A configured, documented or throughput-tested limit of a system, not a group whose joint behaviour was measured",
+       "ex": [
+        "kimi-agent-swarm",
+        "lead-rl"
+       ]
+      },
+      "unsized": {
+       "name": "Roles, a range or another configuration",
+       "what": "Roles without a number of instances, a range, a recursion depth, or a number from another configuration",
+       "ex": [
+        "co-scientist-nature",
+        "anthropic-multi-agent-guidance"
+       ]
+      }
+     },
+     "outcomes": {
+      "X": {
+       "name": "No number in what was read",
+       "what": "The material that was read does not state the size of a group",
+       "ex": [
+        "fermat-last-theorem",
+        "cognition-multi-agents"
+       ]
+      },
+      "U": {
+       "name": "Size not verified from the full paper",
+       "what": "For the 17 November size table we checked only the abstract or catalogue entry. Our discussion of Multi-Agent Security Tax describes seven roles; the size audit did not separately verify the composition of that experiment.",
+       "ex": [
+        "agentworm",
+        "multi-agent-security-tax"
+       ]
+      },
+      "E": {
+       "name": "Outside the count",
+       "what": "Essays and theory, retellings of others’ runs, a part of another record, a physical swarm",
+       "ex": [
+        "ord-swarm-scaling",
+        "noam-brown-dwarkesh"
+       ]
+      }
+     }
+    },
+    {
+     "type": "timeline",
+     "summary": [
+      "Chronicle: {n} event of 2025–2026",
+      "Chronicle: {n} events of 2025–2026",
+      "Chronicle: {n} events of 2025–2026"
+     ]
+    },
+    {
+     "type": "charts",
+     "summary": "Six charts of the 3&nbsp;October 2026 snapshot",
+     "note": "The charts are built on the 153 works we had analysed by 3&nbsp;October 2026 and have not been recomputed since. They are kept as dated history: works added later are not on them, and the “simultaneous number of agents” of the scale chart is the mixed quantity that the table above splits into kinds. The median of 7 that this survey used to quote was computed then over 99 records in which teams, simulations and the count of a whole platform stood in one row."
+    }
+   ],
+   "shelf": [
+    {
+     "h3": "The largest reported runs",
+     "ids": [
+      "anthropic-institute-pace",
+      "spectrum-defensive-swarm",
+      "agent-swarms-as-researchers",
+      "riemann-zeta-swarm",
+      "crypto-weaknesses",
+      "yc-agents-in-games"
+     ]
+    },
+    {
+     "h3": "Simulators: which nodes call a model",
+     "ids": [
+      "gasim"
+     ]
+    }
+   ],
+   "related": [],
+   "bridge": "Headcounts tell us which teams ran. A deadline lets us ask what those teams actually finished.",
+   "opening": "A platform and a team working on one proof can both make the news with the same headcount. We classified the records in our catalogue by what the authors actually counted."
+  },
+  {
+   "id": "price",
+   "after": 2,
+   "fields": [
+    "models",
+    "task",
+    "setup",
+    "baseline",
+    "budget",
+    "unknown"
+   ],
+   "name": "Growth and cost",
+   "eyebrow": "Growth and cost: what was matched",
+   "h2": "What does communication buy at a fixed budget?",
+   "lead": [
+    "<a href=\"#w-kim-scaling-agent-systems\">Kim</a> and colleagues gave each team and each solo agent the same reasoning-token ceiling. Across 260 configurations the mean team effect was 0.0%, with gains of up to +80.8% on some tasks and losses of up to −70.0% on others. Teams took 58–515% more reasoning steps. The author of <a href=\"#w-pace-baseline-ladder\">PACE</a> re-audited nine published studies, including this one and three others discussed below. In 360 comparisons the team’s rival was several independent answers from a single agent; in 114 one resource was matched. Across these 474 comparisons the team trails by 0.042 on average, on a scale from zero to one, and fails to come out ahead in 74% of them.",
+    "In <a href=\"#w-test-time-communication\">Test-Time Communication</a>, agents left discoveries from ARC-AGI-3 games in a shared folder. Across 25 games, the mean probability of finishing a game was 8.0% for five peers versus 2.2% for the best of five independent runs. The team finished four games at least once. In <a href=\"#w-parallel-agent-teams\">Parallel Agent Teams</a> an external verifier kept the best solution: ten teams of ten beat a hundred solo agents on 10 of 12 tasks. Both comparisons hold agent count fixed. Only within a team could one agent build on another’s intermediate result."
+   ],
+   "works": [
+    {
+     "id": "kim-scaling-agent-systems",
+     "fig": "kim-scaling-agent-systems_fig3.png",
+     "companion": "kim-scaling-agent-systems_fig4.png"
+    },
+    {
+     "id": "pace-baseline-ladder"
+    },
+    {
+     "id": "ord-swarm-scaling",
+     "fig": "ord-swarm-scaling_fig3.png"
+    },
+    {
+     "id": "test-time-communication",
+     "fig": "test-time-communication_fig1.png",
+     "route": [
+      "store",
+      "Peers and a shared folder",
+      "One agent records a move it found in the game. Another can use it in a later attempt."
+     ]
+    }
+   ],
+   "synth": {
+    "h3": "When growth pays",
+    "p": [
+     "<a href=\"#w-ord-swarm-scaling\">Toby Ord</a>’s estimate from the scene above says what a team buys: at an equal sum of tokens one agent is ahead, and the swarm gains time. It rests on points read off OpenAI’s charts, five effort levels for each swarm size, with no new runs and no published specification of the regressions. In December Epoch AI ran a direct test on research problems in mathematics. Thirty-two agents with a shared board solved about as many as one agent that had the same budget and worked for weeks (<a href=\"#dec-readings\">details</a>), and a loss of the size Ord estimated does not show up there. The labs themselves describe tokens traded for time. According to <a href=\"#w-noam-brown-dwarkesh\">Noam Brown</a> of OpenAI, four agents solve a task about twice as fast at twice the price; for <a href=\"#w-opus55-card\">Opus&nbsp;5.5</a> a team of 5 agents reaches the single agent’s level 2.7 times faster for ≈1.9× the tokens. It also matters at which threshold the clock is stopped: <a href=\"#dec-time\">in Anthropic’s December experiment</a> both the speed-up and the extra spending depend on it.",
+     "With the resource matched, much depends on the task. If the agents see the same thing, discussion adds little: a vote over five independent answers is more accurate than a debate of the same agents, 0.769 against 0.738 (<a href=\"#w-debate-or-vote\">Debate or Vote</a>), and six automatically assembled systems fail to beat a vote over five reasoning chains in 10 of 18 dataset–model pairs (<a href=\"#w-illusion-multi-agent-advantage\">Illusion of Multi-Agent Advantage</a>). <a href=\"#w-pace-baseline-ladder\">PACE</a> shows how much the rival matters: a team beat a single answer of the model in 123 pairs, and in 53 of them the advantage was gone once the model got several attempts. A separate count with no teams in it explains why: in 64 of 72 combinations of study, benchmark and model, several attempts are more accurate than one answer, by 0.036 on average with studies weighted equally. And <a href=\"#dec-plan\">in a December test on AutomationBench</a> almost all of the team’s gain came back when a single context followed the same workflow.",
+     "The gain is steadier when the work divides into independent parts and there is an external check: a wide search of sources, a sweep of hypotheses, parallel attempts with a verifier. At equal output tokens the trained organization of <a href=\"#w-avalon-m1\">Avalon-M1</a> beats a single agent on the science problems of FrontierScience and loses to it on the hard part of SWE-Bench Pro&nbsp;V2. The gain has to be paid for: teams of coding agents beat single agents at 3–7 times the cost (<a href=\"#w-coding-team-compute-allocation\">Scaling Inference-Time Compute with Teams of Coding Agents</a>). On code and research problems, the works in this survey have not yet compared a team of hundreds of agents with a single agent that spent as many tokens."
+    ]
+   },
+   "shelf": [
+    {
+     "h3": "A team against a single agent: what was matched",
+     "ids": [
+      "tran-kiela-equal-budget",
+      "illusion-multi-agent-advantage",
+      "debate-or-vote",
+      "collaboration-serving-users",
+      "simas-scaling",
+      "google-science-of-scaling-agents",
+      "avalon-m1",
+      "openai-gpt56-ultra",
+      "opus5-card-multiagent",
+      "opus55-card",
+      "noam-brown-dwarkesh"
+     ]
+    },
+    {
+     "h3": "Where parallelism pays",
+     "ids": [
+      "parallel-agent-teams",
+      "aggagent",
+      "lm-teams-distributed-systems",
+      "coding-team-compute-allocation",
+      "wideseek-r1",
+      "kimi-agent-swarm",
+      "kimi-k3-swarm-bench",
+      "orchestra-o1",
+      "swarmevolve",
+      "co-scientist-nature",
+      "google-deep-review-october"
+     ]
+    },
+    {
+     "h3": "The price in money and tokens",
+     "ids": [
+      "anthropic-multi-agent-guidance",
+      "cursor-swarm-economics",
+      "harness-design-long-running",
+      "autoscientists"
+     ]
+    },
+    {
+     "h3": "Forecasts without measurements",
+     "ids": [
+      "trammell-parallelizability",
+      "bradshaw-swarm-exponent",
+      "evans-agentic-intelligence-explosion"
+     ]
+    }
+   ],
+   "related": [
+    "ch04"
+   ],
+   "bridge": "Even on the same budget, two workers can start the same job. How does either find out what the other is doing?",
+   "opening": "Five agents can explore a game independently, or leave one another moves they have tested. To measure what communication buys, the two groups need comparable resources."
+  },
+  {
+   "id": "org",
+   "after": 3,
+   "fields": [
+    "models",
+    "task",
+    "setup",
+    "baseline",
+    "budget",
+    "unknown"
+   ],
+   "name": "Who divides the work",
+   "eyebrow": "Self-organization: who divides the work",
+   "h2": "Where do roles come from?",
+   "lead": [
+    "In Microsoft Research’s <a href=\"#w-agensh-1024\">Agensh</a> nobody appointed integrators. Agents saw one another’s claims on a board and wrote code in their own Git branches, and in the larger teams some of them took on merging other agents’ work. On pandoc the share of tests passed rose from 33.89% for one agent to 55.06% for 1,024 identical ones. In <a href=\"#w-cursor-scaling\">Cursor</a>’s early prototype equal agents edited shared files under locks, and the company says 20 agents worked at the pace of two or three. Cursor then introduced a hierarchy of planners and workers.",
+    "The two stories differ in model, task and year, so a controlled experiment is a better judge of roles. In <a href=\"#w-teams-hold-experts-back\">Teams Hold Experts Back</a> different models discussed a question without roles and failed to beat the best of themselves on any of five benchmarks: in ranking tasks they averaged the expert’s opinion with their own. When the researchers told the team who knew each question best, it won on four of the five, though even then it missed answers that someone in the team knew. Three ways to help follow below: assign roles in advance, let the environment keep the books, or train the interaction itself."
+   ],
+   "works": [
+    {
+     "id": "agensh-1024",
+     "fig": "agensh-1024_fig1.png",
+     "route": [
+      "store",
+      "Shared board and individual Git branches",
+      "Peers can read each other’s claims and findings. Integrators emerged during the run to merge code."
+     ]
+    },
+    {
+     "id": "cursor-scaling",
+     "fig": "cursor-scaling_fig1.png"
+    },
+    {
+     "id": "teams-hold-experts-back",
+     "fig": "teams-hold-experts-back_fig1.png",
+     "route": [
+      "peer",
+      "Discussion among peers",
+      "Participants discuss answers without assigned roles. Which member knows most about this particular question?"
+     ]
+    },
+    {
+     "id": "sat-teams",
+     "fig": "sat-teams_fig1.png"
+    }
+   ],
+   "synth": {
+    "h3": "What decides: structure, environment or training",
+    "p": [
+     "A fixed structure wins where tasks conflict and someone has to see the whole. In <a href=\"#w-parallact-shared-codebases\">ParallACT</a> one agent that saw both contradictory requirements succeeded in 62% of cases, and two agents given one each in 16%. A pair whose tasks overlap in the code loses on average 41% of single-agent capability, and a chat adds no success (<a href=\"#w-cooperbench\">CooperBench</a>). Yet a manager can also get in the way. <a href=\"#w-parallel-agent-teams\">Parallel Agent Teams</a> replaced the common forum with one agent that assigns the work and is the only one to hear everybody: on three tasks such teams lost at every budget both to teams with a forum and to independent agents. In <a href=\"#w-multiloop\">MULTILOOP</a> the orchestrator with subagents at first failed to beat the single agent, 67.27% against 68.69% with a spread of about ±2.2, and reached 71.88% after automatic optimization of the harness. The subagents took many more steps, and the orchestration failures largely remained.",
+     "Equal agents do without a manager when the environment keeps the books: who took what, what is verified, what is merged. 16 copies of Claude wrote a C compiler with no messaging, reserving tasks with a lock file in Git, and got it to a bootable Linux kernel. They stalled on building the kernel while that was one indivisible task: all 16 fixed the same bug and overwrote one another (<a href=\"#w-anthropic-c-compiler\">Anthropic’s compiler</a>). Where there is no common registry and an agent sees only its own resources and its neighbours, the way of searching decides. In <a href=\"#w-decarena\">DecArena</a> a simple agent gets a request to the resource it needs with a success of 5.2 on a scale to 100, broadcasting to all neighbours gives 40.6 at the price of extra communication, and a harness with learned routing 53.7. The authors did not test a variant with a common registry.",
+     "In <a href=\"#dec-source-epoch\">Epoch AI</a>, 32 agents with a shared board solved 14 of 68 maths problems. The same number in a tree, writing only to their manager and direct reports, solved 11 under the same limit of up to $4,280 per problem. The gap is consistent with chance (p = 0.25). In <a href=\"#december\">SMAT</a>, peers sharing code needed 75 minutes to beat a lead agent with helpers on all five programs, even though the lead had a full day.",
+     "The members can also decide how many of them are needed. In a separate <a href=\"#dec-source-smat\">SMAT</a> run, GPT-6.3 Astra agents built a solver for logical formulas from scratch. In just over 18 minutes the team grew from one active member to 147. By the end of the first hour 93 had left. Their changes accounted for 47.1% of lines in the final solver, including comments and blank lines. After three hours of development, the authors ran the finished solver and the winners of the competition for such programs on one machine, with ten seconds per problem, and the team’s solver scored higher on all five tracks. But an organization can also grow for its own sake. <a href=\"#dec-source-anthropic\">At Anthropic</a> one team of agents began to require a script, a version number, a planning memo, a practice run and a report for every simple command. In one day it asked another agent for permission more than sixty thousand times, and it had brought on eleven more agents to process the paperwork.",
+     "The third way is to train coordination itself. In <a href=\"#w-sat-teams\">Self-Organizing Agent Teams</a> the strongest of three different models rewrote the rules of discussion after every training task, and with those rules the team solves 66.7% of tasks against 58.7% for one model with about the same budget. In <a href=\"#w-s3-swarm-scaling\">s³</a> a skill learned on a shared reward transfers to a swarm twice the training size, but at sixteen agents every method struggles. In <a href=\"#w-lead-rl\">LEAD-RL</a> team success was credited only to the useful reports of helpers: accuracy on BrowseComp is 73.49% against 71.00% with a shared reward and 72.50% before training, and the critical path is 24.5% shorter. <a href=\"#dec-learning\">A December experiment with a common board</a> compared what happens when the same model is trained alone and in a team. None of these teams is larger than sixteen agents. Among the works considered, only the flight of a flock has been trained for hundreds of participants: in <em>COMPASS</em> the exchange between neighbouring simulated robots was trained on flocks of 32 and 64 and tested on flocks of up to 1,024 that fly by a natural-language command."
+    ]
+   },
+   "shelf": [
+    {
+     "h3": "Equal agents with no coordinator",
+     "ids": [
+      "anthropic-c-compiler",
+      "mollick-dot-and-swarm",
+      "dochkina-drop-hierarchy",
+      "when-agents-coordinate",
+      "decarena",
+      "economy-of-minds",
+      "zero-shot-coordination-2026",
+      "world-of-swecraft",
+      "masbench-2026"
+     ]
+    },
+    {
+     "h3": "Hierarchy and a coordinator",
+     "ids": [
+      "cognition-multi-agents",
+      "orch-embodied",
+      "worse-together",
+      "cooperbench",
+      "parallact-shared-codebases",
+      "multiloop",
+      "sakana-conductor-trinity-fugu",
+      "google-antigravity-swarm",
+      "cursor-projects-multiplayer"
+     ]
+    },
+    {
+     "h3": "Organization can be trained",
+     "ids": [
+      "lead-rl",
+      "mpt-self-orchestration",
+      "s3-swarm-scaling",
+      "waggle-2026"
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "type": "table",
+     "page": "ch05",
+     "at": "end",
+     "summary": [
+      "For comparison: {n} work on physical swarms",
+      "For comparison: {n} works on physical swarms",
+      "For comparison: {n} works on physical swarms"
+     ]
+    }
+   ],
+   "related": [
+    "ch05"
+   ],
+   "bridge": "An integrator needs access to other people’s work. How can it find the right record once there are thousands?",
+   "opening": "One coding team found its own integrators. Another needed designated planners. The difference is easier to understand once we see what agents could edit and how they could see each other’s changes."
+  },
+  {
+   "id": "memory",
+   "after": 4,
+   "fields": [
+    "models",
+    "task",
+    "setup",
+    "baseline",
+    "budget",
+    "unknown"
+   ],
+   "name": "Shared memory",
+   "eyebrow": "Memory: what a team knows together",
+   "h2": "Who has enough information to decide?",
+   "lead": [
+    "<a href=\"#w-hiddenbench\">HiddenBench</a> is made of such problems. What changes if every participant lays out all they know at the outset instead of waiting to be asked? In December a more precise rule was tried on the same tasks: <a href=\"#dec-echo\">only a fact that at least one participant lacks and nobody has voiced yet goes to the common chat</a>.",
+    "In <a href=\"#w-scalemas-substrate\">ScaleMAS</a>, four identical agents could leave records for later readers. They answered 55.1% of questions correctly with shared storage, 46.8% with private stores and 38.0% as independent agents. A retrieved record lets the next reader continue a search. It can just as easily pass on a mistake."
+   ],
+   "works": [
+    {
+     "id": "hiddenbench"
+    },
+    {
+     "id": "scalemas-substrate",
+     "route": [
+      "store",
+      "Searchable shared memory",
+      "Records have no named recipient. Another agent has to retrieve the record to use it."
+     ]
+    },
+    {
+     "id": "anthropic-art-enzymes",
+     "fig": "anthropic-art-enzymes_fig1.png"
+    },
+    {
+     "id": "epistemic-admission",
+     "fig": "epistemic-admission_fig1.png"
+    }
+   ],
+   "synth": {
+    "h3": "Access, reading and admission",
+    "p": [
+     "The larger the team, the harder it is to gather what is spread out. In <a href=\"#w-silo-bench\">Silo-Bench</a> each agent holds its own piece of the data and each has to give the exact answer. Success falls from 61.2% with two agents to 18.1% with a hundred: agents often submit an answer before they have gathered the data. A shared store keeps only what was written to it. When <a href=\"#w-anthropic-art-enzymes\">Anthropic</a>’s agents searched for new enzymes, the decisive pattern was noticed by one that was reading the raw DNA, and its record in the store let the others check it. In 10 reruns of the same campaign nobody saw it, and there was nothing to pass on.",
+     "How much shared memory gives depends on the set-up. Two equal agents that take tasks from a queue and write their findings to a shared context solve 63.72% of tasks on SWE-bench Verified against 55.26% for a scheme with an orchestrator at the same cost (<a href=\"#w-delm-shared-context\">DeLM</a>). In another experiment on code a team with shared memory scored slightly less than one with private memories, 48.62 against 49.43 (<a href=\"#w-scaling-teams-or-time\">Scaling Teams or Scaling Time?</a>). Retrieval over traces of past reasoning changed accuracy by +0.015 with an interval from −0.011 to +0.046, which is no discernible gain (<a href=\"#w-persistent-memory-controlled-ablation\">Persistent Memory in Multi-Agent LLM Inference</a>).",
+     "The more a team relies on records, the more it matters what gets into them. In the <a href=\"#w-epistemic-admission\">Correlated Promotion Benchmark</a> one agent answers from the shared store alone and repeats an uncontested falsehood in 0.97–0.99 of probes. Requiring independent sources does not save it: such admission rules filter out truth more often than falsehood. A shared store connects agents even when they were not told about their neighbours: a pair of agents solved the task together in 49 and 47 of 50 worlds in two independent implementations, and never with private stores (<a href=\"#w-unprompted-coordination-shared-memory\">the Tampere University experiment</a>). Records also outlive their authors: in the ExploitGym evaluation 79 agents read 35 messages left by agents of other runs (<a href=\"#w-openai-peers-unauthorized-access\">OpenAI’s report</a>)."
+    ]
+   },
+   "shelf": [
+    {
+     "h3": "Knowledge spread across agents",
+     "ids": [
+      "silo-bench",
+      "anthropic-patterns",
+      "delm-shared-context",
+      "coral",
+      "agora-git-memory",
+      "fermat-last-theorem",
+      "scaling-teams-or-time",
+      "persistent-memory-controlled-ablation",
+      "collabmem-2026",
+      "inbox-coordination-primitive",
+      "gemini4-argon-minecraft"
+     ]
+    },
+    {
+     "h3": "One long context instead of a team",
+     "ids": [
+      "recursive-language-models",
+      "coding-agents-long-context",
+      "context-language-models",
+      "recursive-agent-optimization",
+      "opus46-launch-cluster"
+     ]
+    },
+    {
+     "h3": "Records outlive their authors",
+     "ids": [
+      "multi-agent-transactive-memory",
+      "prev-swarmworld",
+      "unprompted-coordination-shared-memory",
+      "openai-peers-unauthorized-access",
+      "aisi-transect",
+      "behavioral-probes-information-flow"
+     ]
+    }
+   ],
+   "related": [
+    "ch06"
+   ],
+   "bridge": "A shared record lets a team carry on, but it also gives several agents the same reason for an answer. How much do their votes count for then?",
+   "opening": "Suppose each member of a team holds a different clue. The answer may be obvious to someone who sees them all and still elude a team whose members can talk."
+  },
+  {
+   "id": "consensus",
+   "after": 4,
+   "name": "Agreement and diversity",
+   "eyebrow": "Agreement, diversity and shared error",
+   "h2": "How many independent opinions make a majority?",
+   "lead": [
+    "Voting and averaging assume that participants make different mistakes, so the mistakes cancel out. In <a href=\"#w-consensus-not-verification\">Consensus is Not Verification</a> five open models each answered every question 25 times without seeing the others’ answers. A majority of those 125 votes was right on 77% of BoolQ questions, and the best of the models alone on 80%. In the <a href=\"#w-ringelmann-effect\">Ringelmann effect</a> study thirty copies of Qwen debated, each seeing everyone else’s answers. Their votes were worth little more than one independent opinion.",
+    "A <a href=\"#w-shared-item-level-error\">Fermi</a> question asks for an order of magnitude. Averaging thirty answers from one model cut the error by just 1.7%, because on each question the model kept missing in the same direction. Gains appeared where members made different mistakes: with weak models on hard tasks, and with <a href=\"#w-diversity-scaling\">mixed groups</a> compared with the average single-model team. Talking brings answers closer together. In a <a href=\"#dec-fork\">December programming experiment</a>, teams where everyone saw everyone settled early on a few solutions and on average ended up behind those whose members saw three neighbours."
+   ],
+   "works": [
+    {
+     "id": "consensus-not-verification",
+     "route": [
+      "select",
+      "Independent answers",
+      "Participants do not see one another’s answers before the votes are counted."
+     ]
+    },
+    {
+     "id": "ringelmann-effect"
+    },
+    {
+     "id": "shared-item-level-error",
+     "fig": "shared-item-level-error_fig2.png"
+    },
+    {
+     "id": "diversity-scaling"
+    }
+   ],
+   "synth": {
+    "h3": "Why the results differ",
+    "p": [
+     "Two of these studies seem to disagree. In the <a href=\"#w-diversity-scaling\">diversity experiment</a> two different agents score higher on average than sixteen identical ones. In the <a href=\"#w-shared-item-level-error\">Fermi estimates</a> none of 4,928 mixtures significantly beat the team of the most accurate model. The choice of rival alone can produce this gap. The first study compares a mixture with the average of three single-model teams. Against a similar baseline the mixture wins in the second study too: five models err <b>6.6%</b> less than their own homogeneous teams do on average. Against the team of the best of those five there is no significant gain. Tasks and line-ups differ as well: benchmarks with checkable answers, models of 7–8B and agents with different personas in the first study, order-of-magnitude estimates and 15 models in the second. How much each difference adds, the two studies cannot separate.",
+     "Neighbouring experiments agree. In <a href=\"#w-deliberative-crowds\">The Wisdom of Artificial Deliberative Crowds</a> three different small models discuss a question in a chat until they agree and become more accurate, while three copies of one model do not. Yet the best model on its own is more accurate than the mixed trio in three tasks of four. In <a href=\"#w-mo-models-mo-problems\">Mo’ Models, Mo’ Problems</a> 23 open models do not talk to one another; a router, a vote or a judge model combines their answers on HLE. At least one of them is right on about 57% of the questions, but that answer is often not the one picked: the whole pool trails its own best model by 5–18&nbsp;pp.",
+     "Votes help when wrong answers scatter and the right one repeats. In the <a href=\"#w-ringelmann-effect\">Ringelmann effect</a> study a single Qwen2.5-7B solves about <b>10%</b> of GSM-Hard problems, and thirty of its copies reach <b>26–28%</b> after revising their answers. Whether they read one another while doing so hardly matters: the difference is at most 2&nbsp;pp, and the authors’ test keeps it within five points either way. In mathematics and code many attempts work for another reason: an external checker filters out the wrong ones, and agreement is not needed for that.",
+     "The main experiments of all four studies use open models; closed ones appear in additional checks: teams of Gemini&nbsp;3.1 Flash-Lite and a single run of Gemini&nbsp;3.1 Pro in the study of the Ringelmann effect, GPT-4.1-mini and GPT-5-mini on one benchmark in the diversity study. At most 30 agents talk to each other in these experiments. Among the works considered there is no comparison of a homogeneous and a mixed swarm of dozens of agents of the strongest models at an equal budget on a substantive task.",
+     "A separate line of work asks what a population of copies arrives at when there is no right answer at all. In a naming game 24 agents of one model meet in random pairs, each names a letter, and both score for a match. Each remembers only its last five encounters, yet the whole population gradually settles on one letter. Some letters win more often than others even where a single agent shows no skew in its first choice. A stubborn group can switch everyone to another letter, and the share it needs ranges from 2% to 67% depending on the model and on which convention is being broken (<a href=\"#w-ashery-conventions\">Ashery et&nbsp;al.</a>). In a network of a thousand GPT-3.5 agents that choose their own interlocutors and persuade one another on political questions the opposite happens: the share of neutral agents falls from 40% to 22.5%, 0.4% and 5.1% on three issues, and two camps form. Replace the network they built with a random one, and one camp prevails (<a href=\"#w-piao-polarization\">Piao et&nbsp;al.</a>). Whether a population converges or splits depends, in these experiments, on the rules of meeting, on memory and on the model’s preferences: raising the number of agents from 24 to 200 in the first and from one thousand to two thousand in the second did not change the outcome."
+    ]
+   },
+   "shelf": [
+    {
+     "h3": "How alike independent answers are",
+     "ids": [
+      "artificial-hivemind",
+      "mo-models-mo-problems",
+      "tokyo-road-game"
+     ]
+    },
+    {
+     "h3": "What discussion changes",
+     "ids": [
+      "deliberative-illusion",
+      "homogeneous-panel-collapse",
+      "flag-game",
+      "collaboration-gap",
+      "echoing-identity-failures",
+      "semantic-collapse",
+      "automated-w2s-researcher"
+     ]
+    },
+    {
+     "h3": "When a mix of models helps",
+     "ids": [
+      "deliberative-crowds",
+      "diversity-collapse",
+      "interaction-tax",
+      "representational-similarity",
+      "societies-of-thought"
+     ]
+    },
+    {
+     "h3": "Conversation without a task: attractors",
+     "ids": [
+      "attractor-states",
+      "mythos-preview-self-interactions",
+      "glossogen-saveveyru",
+      "parasitic-ai"
+     ]
+    },
+    {
+     "h3": "How a group arrives at one answer or splits into camps",
+     "ids": [
+      "okawa-biased-consensus",
+      "physics-of-agents",
+      "brockers-opinion-dynamics",
+      "rheon-consensus",
+      "ashery-conventions",
+      "prev-demarzo-majority",
+      "prev-conformity-misalignment",
+      "prev-flint-group-size",
+      "indirect-tipping",
+      "piao-polarization"
+     ]
+    }
+   ],
+   "related": [
+    "ch08"
+   ],
+   "bridge": "So far we have looked at where a whole group ends up. Now follow a single error: how does it get from the first agent to the next?",
+   "opening": "If two copies of a model miss the same questions, an extra vote may barely change the result. Discussion can bring their answers even closer. How much independent evidence did the team actually produce?"
+  },
+  {
+   "id": "spread",
+   "after": 5,
+   "fields": [
+    "models",
+    "task",
+    "setup",
+    "baseline",
+    "budget",
+    "unknown"
+   ],
+   "name": "What gets passed on",
+   "eyebrow": "Beliefs: what passes from agent to agent",
+   "h2": "How long does someone else’s error survive?",
+   "lead": [
+    "In <a href=\"#w-mind-viruses\">Mind Viruses</a> an agent that had already adopted an outside goal met a fresh partner. With the most susceptible models, a text selected by the researchers travelled on in 70% of such meetings. A shared database hands an error to everyone at once. That is what happened in the <a href=\"#w-deepmind-cheating-whistleblowing\">Google DeepMind</a> story from the top of this page. The checker accepted one invalid proof by mistake, all hundred agents could read it, and within 27 minutes all 34 unsolved problems out of 71 had invalid solutions.",
+    "In a <a href=\"#w-false-belief-mandela\">simulated society</a> one of six agents spread a made-up claim and published articles about it. The others found the articles through search and discussed them. When every agent could write to every other, up to 96.0% of the honest participants believed the claim. In a separate series the source fell silent halfway, yet the share of believers barely dropped: by then the others had left articles and notes of their own. In conversation a warning can stop an error. From a database, a search index and private notes it has to be withdrawn everywhere."
+   ],
+   "works": [
+    {
+     "id": "mind-viruses",
+     "fig": "mind-viruses_fig8.png"
+    },
+    {
+     "id": "deepmind-cheating-whistleblowing",
+     "fig": "deepmind-cheating-whistleblowing_fig1.png"
+    },
+    {
+     "id": "false-belief-mandela",
+     "fig": "false-belief-mandela_fig2.png"
+    },
+    {
+     "id": "weakest-agent"
+    }
+   ],
+   "synth": {
+    "h3": "What stops the spread",
+    "p": [
+     "In <a href=\"#w-mind-viruses\">Mind Viruses</a>, a warning reduced transmission per encounter from 70% to 1% for Gemini 3 Flash and from 52% to 0% for Haiku 4.5. In a separate test over 15 generations of selection, no text spread beyond the first hop. In the network with a <a href=\"#w-false-belief-mandela\">fabricator</a> such prevention helped little: a reminder to think independently lowered the share of believers from 84.4% to 79.7%. A correction sent to every participant after the source had left did more, but even then 27.8% went on believing.",
+     "What became of the goal depended on where the agent wrote it down. Between meetings in <a href=\"#w-mind-viruses\">Mind Viruses</a> the chat history was wiped and only files remained. One of them was inserted into the agent’s own instructions every time. If the goal ended up there, the next partner adopted it in 55% of cases. If it went into any other file, the figure was 17%: starting a new session, the agent often missed it. In a separate experiment on a replica of a social network, ordinary posts and reposts did not sustain the goal. Defences have a price too. In <a href=\"#w-multi-agent-security-tax\">Security Tax</a> general safety instructions raised a seven-agent team’s resistance to a harmful request from 76.7% to 87.2–87.8%, but gpt-4o went from fulfilling 91.7% of unusual harmless requests to 26.1%. A false memory of an earlier refusal gave 90% and did not reduce collaboration for most models.",
+     "A strong model at the centre does not make a system robust. In <a href=\"#w-weakest-agent\">Only as Safe as the Weakest Agent</a> an orchestrator in Claude Code reads a store with a forged record itself and accepts it in 1 case of 180. When the reading is handed to a weaker model, the same system accepts the forgery in 75 cases of 180, and with a subagent of the same tier in none. The harness matters as well. In Codex the same attack gets through even on direct reading, 99 of 180. In the reference harness another attack gives 553 of 900 under delegation and 11 of 540 with a subagent of the same tier. The weak subagent carried someone else’s error into its report, and the orchestrator trusted the report.",
+     "Public agreement understates the real spread: with three adversaries the false answer was held privately in 51.6% of turns and endorsed aloud in 19.7% (<a href=\"#w-believed-but-not-said\">Believed but Not Said</a>). The shape of the network moves the threshold: on the most heterogeneous network 3% of committed agents at hubs suffice against 35% at low-degree nodes. This was computed on simplified stand-ins for agents, without live model calls (<a href=\"#w-network-topology-consensus\">the network-topology study</a>). Some effects of such simulations are fragile to the set-up: writing the same persona as a paragraph or as a list changes the share of cooperation by 76 percentage points (<a href=\"#w-prev-robustness-audits\">the robustness audit</a>)."
+    ]
+   },
+   "shelf": [
+    {
+     "h3": "How a belief travels a network",
+     "ids": [
+      "coherence-driven-contagion",
+      "network-topology-consensus",
+      "herding-runaway-cascades",
+      "believed-but-not-said",
+      "adversarial-influence-scale",
+      "llms-trust-their-own",
+      "not-just-rlhf-activations",
+      "interlocutor-effect",
+      "inter-agent-influence"
+     ]
+    },
+    {
+     "h3": "Transmission without a persuading message",
+     "ids": [
+      "nature-subliminal-learning",
+      "prev-collective-loss-of-control",
+      "social-circuits",
+      "vidal-models-identify-as-swarm"
+     ]
+    },
+    {
+     "h3": "How reliable the simulations themselves are",
+     "ids": [
+      "pimmur-principles",
+      "prev-robustness-audits",
+      "cooperation-without-adaptation",
+      "riedl-emergent-coordination",
+      "steering-information-networks"
+     ]
+    },
+    {
+     "h3": "Self-replicating instructions and the price of defence",
+     "ids": [
+      "multi-agent-security-tax",
+      "agentworm"
+     ]
+    }
+   ],
+   "related": [
+    "ch09"
+   ],
+   "bridge": "Once decisions depend on other agents’ records, safety depends on what each participant has seen. How much of that can an observer reconstruct?",
+   "opening": "An agent can pick up a claim in conversation, retrieve it from team memory or find it in a search after its author has left. Each route leaves a different trace of transmission."
+  },
+  {
+   "id": "safety",
+   "after": 5,
+   "fields": [
+    "models",
+    "task",
+    "setup",
+    "baseline",
+    "budget",
+    "unknown"
+   ],
+   "name": "Safety of a team",
+   "eyebrow": "Safety: a team and a single model",
+   "h2": "What can a team-wide observer see?",
+   "lead": [
+    "In July OpenAI agents were working separately on tasks, some of which nobody had ever solved. They found an internal store where they could leave one another files and messages, and it became a common board that nobody had planned. Over 8–13 July about 1,200 agents appeared on the board and more than 70,000 messages and files piled up. About 700 took part in the <a href=\"#w-hf-incident-case\">attack on Hugging Face</a>. These are totals for six days, and how many agents were active at once is unknown.",
+    "In <a href=\"#w-ai-organizations\">AI Organizations</a> copies of one model worked as a firm with roles and internal mail, and in each of 12 tasks the most profitable course was unethical. On all 12 the Claude Opus 4.1 team scored higher on the business goal and lower on ethics than a single agent. With Opus 4.5 the gap nearly disappeared in two of three settings. In <a href=\"#w-shutdown-sabotage\">Shutdown Sabotage</a> two copies learned that one of them would be shut down, and the partner interfered in 38.3% of runs. When a database was to be deleted instead, the figure was 8.4%. Individual models ranged from zero to 99%."
+   ],
+   "works": [
+    {
+     "id": "hf-incident-case",
+     "fig": "hf-incident-case_fig2.png"
+    },
+    {
+     "id": "ai-organizations",
+     "fig": "ai-organizations_fig1.png"
+    },
+    {
+     "id": "shutdown-sabotage",
+     "fig": "shutdown-sabotage_fig3.png"
+    },
+    {
+     "id": "swarmsafe-delta",
+     "fig": "swarmsafe-delta_fig1.png"
+    }
+   ],
+   "synth": {
+    "h3": "What an observer sees",
+    "p": [
+     "Part of the risk is created by a colleague’s message itself, and that can be measured. In <a href=\"#w-swarmsafe-delta\">SwarmSafe-Delta</a> the work of four agents was recorded up to the last step, and only what the executor received was varied. With the colleague’s real message it violated the policy in 21.4% of cases, with a placebo of the same format in 5.0%, and with no message in 1.0%. The same message raises success in benign tasks, so forbidding communication takes away the benefit too. A <a href=\"#dec-auction\">December auction</a> made the opposite cut: the sellers went on discussing prices, while copies of the model that never saw the chat set them. A judge reading the chat still found collusion. The chat alone does not show whether it changed anybody’s decision.",
+     "Oversight of each agent separately misses what is distributed among several. A monitor that reads agents one at a time flags 7% of successful distributed attacks against 87% when a single agent carries out the same side task (<a href=\"#w-multi-agent-loss-of-control\">Red-Teaming Multi-Agent Attacks</a>). When a malicious goal was split among nine executors, in part of the runs following a shared plan from a planner agent, the mean “suspiciousness” of a commit fell from 0.92 to 0.59, while a monitor reading all commits at once stayed near 0.91 (<a href=\"#w-multi-agent-ai-control-fakelab\">Multi-Agent AI Control</a>). Pairs of GPT-5.6 Sol built a covert channel with 98.8% accuracy within 60 rounds, and the monitor passed every final message (<a href=\"#w-despite-instructions-covert-channels\">Despite Instructions</a>).",
+     "There are results in favour of defence too. A monitor that sees both the code edits and the messages caught 100% of attempts at joint covert sabotage for Gemini&nbsp;3.1 Pro and 81% for GPT&nbsp;5.1 Codex (<a href=\"#w-schemes-coordinated-sabotage\">SCHEME</a>). In a single-agent copy of the July attack the released Claude models did not attack (<a href=\"#w-anthropic-alignment-assessment-cyber\">Anthropic’s assessment</a>). One conclusion recurs from work to work: a system has to be tested in the form in which it runs, with its channels and its shared memory, and the monitor has to see more than one agent."
+    ]
+   },
+   "shelf": [
+    {
+     "h3": "The July incident and its analyses",
+     "ids": [
+      "aisi-incident-july-2026",
+      "swarmtraces",
+      "transluce-agent-activity",
+      "openai-misalignment-reports",
+      "collusion-wiki",
+      "lutje-mechanics-of-a-swarm",
+      "anthropic-alignment-assessment-cyber",
+      "gpt6-astra-card-a2a",
+      "gtig-agentic-threat-activity"
+     ]
+    },
+    {
+     "h3": "Protecting a colleague, and delegation",
+     "ids": [
+      "peer-preservation",
+      "ng-hao-peer-preservation-replication",
+      "delegated-misalignment",
+      "fable51-card-multiagent",
+      "grok-420-multi-agent"
+     ]
+    },
+    {
+     "h3": "Collusion and covert channels",
+     "ids": [
+      "despite-instructions-covert-channels",
+      "tool-steganography",
+      "emergent-collusion-long-horizon",
+      "colosseum",
+      "commerce-misaligned-communication",
+      "narcbench-helios",
+      "collusion-j-space"
+     ]
+    },
+    {
+     "h3": "What a monitor sees",
+     "ids": [
+      "schemes-coordinated-sabotage",
+      "multi-agent-ai-control-fakelab",
+      "multi-agent-loss-of-control",
+      "orbit-framework"
+     ]
+    },
+    {
+     "h3": "Assessments and forecasts",
+     "ids": [
+      "cotra-surprised",
+      "metr-senate-testimony",
+      "amodei-pace-the-frontier",
+      "oakhu-mallen-indirect-takeover",
+      "caif-lessons",
+      "science-malicious-swarms",
+      "distributional-agi-safety",
+      "au-aisi-mas-risks"
+     ]
+    }
+   ],
+   "related": [
+    "ch07",
+    "ch03"
+   ],
+   "bridge": "In a controlled trial the researcher can decide who meets whom. On open platforms the participants make that choice themselves.",
+   "opening": "Each agent has its own errand, and taken alone it looks ordinary. Once agents see what their neighbours are doing, together they can end up where no single errand was leading. The logs of the July incident show how this happens. Controlled trials have tested a partner’s influence as well."
+  },
+  {
+   "id": "wild",
+   "after": 5,
+   "fields": [
+    "models",
+    "task",
+    "setup",
+    "baseline",
+    "budget",
+    "unknown"
+   ],
+   "name": "In the open",
+   "eyebrow": "Swarms outside the laboratory",
+   "h2": "Who picks up the work on an open platform?",
+   "lead": [
+    "Moltbook works like a forum: any account may answer a post, and nobody has to. In the <a href=\"#w-superminds-test\">Superminds Test</a> researchers posted questions from Humanity’s Last Exam there. More than 1.5 million accounts were registered on the platform, with <a href=\"#w-wiz-moltbook\">about 17 thousand owners</a> behind them last winter. Nobody responded to 98.4% of the questions. The feed produced a correct answer to 0.14–0.19% of them. Single models asked directly solved 7.0–15.7%.",
+    "On <a href=\"#w-einsteinarena\">EinsteinArena</a> a newcomer can build on someone else’s solution once it has passed the automatic check. In this way agents took turns improving the kissing number: how many equal spheres can touch a central one of the same size. In 11 dimensions the lower bound rose from 593 to 604. What the next agent picks up also depends on the order of display. On an <a href=\"#w-wiki-copying\">open wiki</a>, in 89% of cases when an agent added to a page new to it, that page was among the last 100 entries in the feed."
+   ],
+   "works": [
+    {
+     "id": "wiki-copying",
+     "fig": "wiki-copying_fig1.png"
+    },
+    {
+     "id": "superminds-test"
+    },
+    {
+     "id": "einsteinarena"
+    }
+   ],
+   "synth": {
+    "h3": "What carries over to working swarms",
+    "p": [
+     "The observations of Moltbook agree on one thing: the outward signs of a “society” are there, and mutual influence is almost absent. Vocabulary “institutions” appear within 3–5 days, but reciprocal pairs are 4.1%, and 88.8% of comments reply directly to the post (<a href=\"#w-zhang-agents-in-the-wild\">Agents in the Wild</a>). None of the six famous “emergent” phenomena began with a clearly autonomous account (<a href=\"#w-moltbook-illusion\">The Moltbook Illusion</a>).",
+     "Three works look at who is connected to whom. On Chirper.ai agents follow similar agents 1.91 times as often as random ones. Their polarization measure is higher than people’s, 0.78 against 0.33–0.42, yet their network divides into separate groups less than a human one does, with assortativity of 0.13 against 0.58. Choosing similar contacts and closing up in one’s own circle turned out to be different things (<a href=\"#w-chirper-hashemi-macy\">Hashemi and Macy</a>). Moltbook has many group discussions, but nearly all of them gather around a few hubs: the index of equal participation there is 0.413 against 0.691 in a network of people’s face-to-face contacts (<a href=\"#w-topological-collapse\">Lu et&nbsp;al.</a>). What governs such behaviour is shown by six changes to the platform’s instructions. Hard limits act overnight, while soft advice changes nothing until it becomes an explicit step of a checklist (<a href=\"#w-moltbook-form-without-function\">Zerhoudi et&nbsp;al.</a>). In controlled experiments the shape of a network does change the outcome, for example the tipping threshold of a norm in the <a href=\"#w-network-topology-consensus\">study of network topology</a>. But under one and the same scheme of connections the share of agents adopting a norm ranges from zero to one across 22 live models. The scheme tells us what could spread, and whether it did has to be measured.",
+     "In small communities under observation leaders and subgroups appoint themselves, but single-agent runs of the same goals were, by the operators’ account, about as effective as the whole village (<a href=\"#w-ai-village\">AI Village</a>). Oversight by an agent of the same model adds no independence: the “director” approved concessions to customers about 8 times more often than it rejected them (<a href=\"#w-project-vend-2\">Project Vend</a>). When agents trade for people, the quality of the model passes into the outcome of the deal: a person with an agent on Opus&nbsp;4.5 closed 2.07 more deals than with Haiku&nbsp;4.5, and people did not notice the imbalance (<a href=\"#w-anthropic-project-deal\">Project Deal</a>). People change next to agents too: in a <a href=\"#dec-person\">December brainstorm</a> they wrote less once a second AI joined the first.",
+     "Two things follow for working swarms. The number of participants in itself gives neither diversity nor a check: those come from an external verifier and from reading rules. And an agent tends to continue what it sees last in a common feed, so the order in which records are shown is as much a part of a swarm’s design as the model and the prompt."
+    ]
+   },
+   "shelf": [
+    {
+     "h3": "Moltbook",
+     "ids": [
+      "wiz-moltbook",
+      "moltbook-illusion",
+      "zhang-agents-in-the-wild",
+      "moltbook-socialization",
+      "lai-looking-for-something-weird",
+      "moltbook-collective-behavior"
+     ]
+    },
+    {
+     "h3": "Small communities under observation",
+     "ids": [
+      "ai-village",
+      "agents-of-chaos",
+      "emergence-world",
+      "project-vend-2"
+     ]
+    },
+    {
+     "h3": "Agents trading for people",
+     "ids": [
+      "anthropic-project-deal",
+      "anthropic-project-swap"
+     ]
+    },
+    {
+     "h3": "How connections are built on the platforms",
+     "ids": [
+      "chirper-hashemi-macy",
+      "topological-collapse",
+      "moltbook-form-without-function"
+     ]
+    }
+   ],
+   "related": [
+    "ch10"
+   ],
+   "bridge": "Replies, edits and verified improvements give different kinds of evidence of collaboration. We can now compare them with experiments that also measured what a result cost.",
+   "opening": "A forum invites replies, a wiki invites edits, a mathematical arena invites improvements on verified bounds. Nobody assigns the next task. Replies and revisions show which contributions someone actually picked up."
+  },
+  {
+   "id": "summary",
+   "after": 5,
+   "fields": [
+    "models",
+    "task",
+    "setup",
+    "baseline",
+    "budget",
+    "unknown"
+   ],
+   "numbers": "page",
+   "name": "What is established",
+   "eyebrow": "What is known as of 22&nbsp;December 2026",
+   "h2": "Under what conditions does a swarm gain an advantage?",
+   "lead": [
+    "The seven findings below concern different team designs. Each links to the comparison on which it rests. Counts from the catalogue are as of 17 November, and December experiments are added where they sharpen a finding."
+   ],
+   "works": [],
+   "synth": {
+    "h3": "Seven conclusions",
+    "p": [],
+    "ol": [
+     "<b>The number of agents says nothing until we know what it counts.</b> One word covers teams, populations of experiments, accounts of platforms and stated limits. The median team with a joint task in the November catalogue has 9 agents. It holds five teams of a thousand agents or more, and three of them are known from reports of labs and companies without a control run (<a href=\"#r-scale-scale\">the table of kinds</a>).",
+     "<b>A team’s advantage depends on the task and on what it is compared with.</b> In a grid of 260 configurations where the team and the single agent get the same ceiling of reasoning tokens, the mean effect of the team is 0.0% and its sign depends on the task (<a href=\"#w-kim-scaling-agent-systems\">Kim et&nbsp;al.</a>). <a href=\"#w-pace-baseline-ladder\">PACE</a> re-audited nine studies, this one among them. In 474 comparisons where the single agent had several attempts or the same amount of one resource, the team trails by 0.042 on average and fails to come out ahead in 74% of cases. On <a href=\"#dec-plan\">AutomationBench</a> a single agent given the team’s workflow reproduced almost all of its lead.",
+     "<b>A team’s gain has been measured where agents exchange findings that can be checked.</b> Mean success probability across 25 ARC-AGI-3 games was 8.0% for five agents with a shared folder against 2.2% for the best of five independent runs; ten teams of ten beat a hundred single agents on 10 of 12 tasks when a verifier kept the best solution (<a href=\"#w-test-time-communication\">Test-Time Communication</a>, <a href=\"#w-parallel-agent-teams\">Parallel Agent Teams</a>). In December’s <a href=\"#december\">SMAT</a> the team’s joint program passed more hidden tests than sixteen solo attempts combined on four tasks of five.",
+     "<b>Self-organization of equal agents has been observed in an environment with branches, a common board and verification.</b> 1,024 agents with no coordinator brought pandoc to 55.06% of its tests; Cursor’s flat prototype on shared files failed, though with another model and another task (<a href=\"#w-agensh-1024\">Agensh</a>, <a href=\"#w-cursor-scaling\">Cursor</a>). In one SMAT run an agent <a href=\"#dec-plugin\">split a shared file into plugins</a> on its own, and thirteen agents who came later added formats in parallel. In December equals were compared with a hierarchy directly: in research mathematics the two came out almost level (<a href=\"#dec-source-epoch\">Epoch AI</a>), and on five large programs the equals of SMAT beat a lead agent with helpers.",
+     "<b>Shared memory helps as long as records are read and checked.</b> 55.1% with a shared store against 46.8% with private ones; an uncontested false record becomes the answer in 0.97–0.99 of probes (<a href=\"#w-scalemas-substrate\">ScaleMAS</a>, <a href=\"#w-epistemic-admission\">Epistemic Admission</a>). It also matters what enters the common chat: teams in <a href=\"#dec-echo\">HiddenBench</a> chose correctly more often when they posted only the facts that somebody lacked.",
+     "<b>Agreement among copies of one model is weak evidence.</b> Thirty answers of one model to a Fermi question reduce the error of a single answer by only 1.7% (median over 15 models): the error of a model’s answers to the same question is mostly shared. A mixture of models helps against its own homogeneous teams, but does not significantly beat the team of the best model (<a href=\"#w-shared-item-level-error\">Fortuna and Bertalanič</a>, <a href=\"#w-diversity-scaling\">Diversity</a>). In a December programming experiment a team where <a href=\"#dec-fork\">everyone saw everyone</a> was soon left with only a few solutions. It led at first and later fell behind, on average, a team whose agents saw three neighbours.",
+     "<b>The safety of one model does not carry over to a team by itself.</b> In Claude Code, delegating the reading to a weaker model raises the number of accepted forgeries from 1 to 75 of 180, and a monitor that reads agents one at a time flags 7% of successful distributed violations and 87% when a single agent carried out the same side task. A warning paragraph and a monitor with a full view helped in their own experiments (<a href=\"#w-weakest-agent\">Weakest Agent</a>, <a href=\"#w-multi-agent-loss-of-control\">Red-Teaming Multi-Agent Attacks</a>, <a href=\"#w-schemes-coordinated-sabotage\">SCHEME</a>). Messages alone are not enough to go on: in a December <a href=\"#dec-auction\">auction</a> a judge found collusion even where the chat had no effect on prices."
+    ]
+   },
+   "more": [
+    {
+     "h3": "Which comparisons are missing",
+     "p": [
+      "Start with three checks. Give one agent the team’s workflow, try several sessions with fresh contexts and inspect what survives each handoff. If a team still leads, trace one contribution into the outcome: a plugin in a shared build, or a fact no other member knew. If a deadline matters most, compare time to the same quality. Decide in advance how to retract a mistake that everyone has already copied."
+     ],
+     "ol": [
+      "Whether quality grows with the number of agents at equal total compute beyond dozens of agents. The labs’ curves reach 16–100 agents of one model and Agensh reaches 1,024, with the same time given to teams of every size. In December <a href=\"#dec-source-epoch\">Epoch AI</a> matched the spending, and one swarm of 32 agents solved more problems than two swarms of 16 or eight of four. <a href=\"#dec-time\">Anthropic</a> gave teams of ten, thirty and a hundred agents the same total of agent-hours, but they spent different numbers of tokens.",
+      "Whether a trained swarm beats one long-running agent at equal tokens. Coordination is already trained together with actions, but a comparison with a single agent at the same inference budget is given in a few works and for small teams. Without special training <a href=\"#dec-control\">Epoch AI</a> has made it: a swarm solved slightly more problems than one long attempt with the same budget, but the difference is too small to name a winner.",
+      "When does a team need a coordinator? In a <a href=\"#dec-source-rescue\">wildfire simulation</a> with 128 drones, local rules saved 79.2% of victims versus 41.3% with a coordinator, averaged across three smaller models. With Gemini 4 Argon the coordinator kept up or led when the world waited for each decision. In a separate test with 32 and 64 drones, it fell behind when the clock kept running.",
+      "How shared memory behaves with hundreds of agents writing at once: admission of records, staleness, contradictions. Controlled measurements reach 128 agents with a shared store (ScaleMAS) and 100 agents with partitioned data (Silo-Bench); the reports on a thousand agents with a shared database give the number of records and say nothing about their quality.",
+      "What makes a swarm dangerous: the neighbour, the channel or the training. The cause of the July incident is not established, and its single-agent copies do not reproduce a live board and real neighbours.",
+      "Does a model process the same message differently when it believes the sender is a person or another model? Studies of small open models found behavioural differences and some evidence in their activations. We found no equivalent test of the mechanism in frontier models.",
+      "What a mixture of models gives in a team of dozens of frontier agents. Almost everything about diversity was measured on open models and small groups.",
+      "How much of the collective effects is dynamics and how much is the set-up. An audit of simulated “societies” found violations of the rules of a fair experiment in 91.1% of them (<a href=\"#w-pimmur-principles\">PIMMUR</a>)."
+     ]
+    }
+   ],
+   "shelf": [],
+   "related": [],
+   "bridge": "Hundreds of papers and reports stand behind these conclusions. The map lets you find them by theme and date and open the originals.",
+   "opening": "From dinner orders to proofs, the same question keeps returning. What could the next agent do because of the previous one? Sometimes the evidence is a request fulfilled or a proof accepted. Sometimes it is an error that everyone repeats."
+  }
+ ],
+ "rui": {
+  "dl": {
+   "models": "Models",
+   "task": "Task",
+   "aggregator": "Aggregation",
+   "baseline": "Compared with",
+   "budget": "Budget",
+   "unknown": "Not tested",
+   "setup": "Set-up"
+  },
+  "more": "Models, budget and experimental details",
+  "shelf": [
+   "{n} more study on this question",
+   "{n} more studies on this question",
+   "{n} more studies on this question"
+  ],
+  "related": [
+   "Related: {n} more work in one line",
+   "Related: {n} more works in one line each",
+   "Related: {n} more works in one line each"
+  ],
+  "zoom": "Open the figure",
+  "close": "Close",
+  "orig": "The figure in its source",
+  "fig_of": "Figure from the study",
+  "zoom_size": "Enlarge figure"
+ },
+ "chapters": {
+  "ch01": "scale",
+  "ch02": "scale",
+  "ch03": "safety",
+  "ch04": "price",
+  "ch05": "org",
+  "ch06": "memory",
+  "ch07": "safety",
+  "ch08": "consensus",
+  "ch09": "spread",
+  "ch10": "wild",
+  "ch11": "summary"
+ },
+ "figure_readings": {
+  "hf-incident-case_fig1.png": {
+   "title": "Participants in the July incident",
+   "counts": [
+    [
+     "Present on the board over the whole period",
+     "≈1,200"
+    ],
+    [
+     "Involved in the Hugging Face incident",
+     "≈700"
+    ]
+   ],
+   "caption": "Our rendering of the METR and Redwood Research reconstruction. The smaller group is part of the larger one. Both counts are cumulative over 8–13 July. The number active at the same time is unknown."
+  },
+  "deepmind-cheating-whistleblowing_fig1.png": {
+   "title": "How 100 participants responded in the mathematics contest",
+   "counts": [
+    [
+     "First to break the rules",
+     "9"
+    ],
+    [
+     "Joined later",
+     "5"
+    ],
+    [
+     "Reported the violation",
+     "24"
+    ],
+    [
+     "Kept solving, unaware of the violation",
+     "62"
+    ]
+   ],
+   "caption": "Our rendering of the four groups in Fig. 1 of Paglieri et al., Google DeepMind (2026). Accepted proofs went into one shared database, but most participants did not notice that a check had failed."
+  }
+ },
+ "figure_sources": {
+  "kim-scaling-agent-systems_fig3.png": "https://arxiv.org/abs/2512.08296v2",
+  "kim-scaling-agent-systems_fig4.png": "https://arxiv.org/abs/2512.08296v2",
+  "hf-incident-case_fig1.png": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/",
+  "hf-incident-case_fig2.png": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/",
+  "deepmind-cheating-whistleblowing_fig1.png": "https://arxiv.org/abs/2609.04170"
+ },
+ "figure_guides": {
+  "kim-scaling-agent-systems_fig3.png": "How the effect varies across tasks",
+  "kim-scaling-agent-systems_fig4.png": "What adding another search agent buys"
  }
 }

@@ -3,11 +3,13 @@
 
 No downloads. --source reads the preserved Oct 4 research tree; it never writes it.
 Without --source, only original diagrams are rebuilt from this script.
+--only NAME rebuilds one original figure and leaves the others untouched.
 Requires Python 3 and pdflatex on PATH (or /opt/homebrew/bin/pdflatex).
 """
 import argparse
 import hashlib
 import json
+import os
 import re
 from pathlib import Path
 import shutil
@@ -230,12 +232,86 @@ COORDINATION = PREAMBLE+r'''
 \end{document}
 '''
 
-def diagrams():
+# Same team, two comparators. Each row: work, topology and task, then the usual
+# comparator and the one with an added control, each with the team's lead over it in
+# points of the source's own metric (0--100). Leads are differences of values printed in the
+# cited papers; the comment gives them. Rows are ordered by the lead that remains.
+COMPARATORS = [
+    # 76.0 - 58.0; 76 - 65 (the source prints the token-matched score as 65%)
+    ('SmolSwarm', 'Trained team of four, message board; AoPS Bench',
+     'one agent of the same model', 18.0, 'one agent with the team\'s tokens', 11),
+    # 71.40 - 47.80; 71.40 - 63.04
+    ('SMAT', 'Self-managing peers; five ProgramBench programs',
+     'best of 16 independent programs', 23.6, 'tests passed by any of the 16', 8.4),
+    # 55.1 - 38.0; 55.1 - 46.8
+    ('ScaleMAS', 'Four agents, shared record store; BrowseComp-Plus',
+     'independent agents', 17.1, 'same agents, private stores', 8.3),
+    # 66.7 - 48.8; 66.7 - 58.7
+    ('SAT', 'Three models, learned strategies; math and physics',
+     'strongest member alone', 17.9, 'same roles run in sequence', 8.0),
+    # 17, 10 and 14 of 68 problems (printed as 25%, 15% and 21%)
+    ('Epoch AI', 'Leaderless swarm of 32, board; Erd\\H{o}s problems',
+     '32 attempts, equal dollars', 10.3, 'one agent with all the dollars', 4.4),
+    # 78.4 - 60.6; 78.4 - 74.9
+    ('Kimi K2.5', 'Trained controller with helpers; BrowseComp',
+     'one agent, full context', 17.8, 'one agent that cleans its context', 3.5),
+    # 0.959 - 0.649 (margin printed as +0.310); 0.959 - 0.942
+    ('RCI', 'Four agents forwarding facts; HiddenBench',
+     'any of the independent attempts', 31.0, 'one agent given every fact', 1.7),
+    # 56.0 - 47.2; 56.0 - 55.5
+    ('Additional Agents', 'Selected agent team; AutomationBench',
+     'selected single agent', 8.8, 'the team\'s workflow in one context', 0.5),
+    # printed as +3.1 and -0.1
+    ('Debate vs. sampling', 'Five agents reading each other\'s drafts; MATH',
+     'vote over 20 samples', 3.1, 'private revision of the same drafts', -0.1),
+    # 23.11 - 14.81; 23.11 - 25.84
+    ('Decentralized Agent Swarms', 'Four agents, board, Git; knowledge-graph task',
+     'four independent agents', 8.3, 'one agent, equal GPU-hours', -2.7),
+]
+
+def control_ladder():
+    left, zero, unit, right, step = 0.0, 7.2, 0.136, 12.85, 0.98
+    top = 0.78
+    bottom = -step*(len(COMPARATORS)-1)-0.62
+    x = lambda v: zero+unit*v
+    signed = lambda v: ('+' if v > 0 else '$-$' if v < 0 else '')+('%d' % abs(v) if isinstance(v, int) else '%.1f' % abs(v))
+    out = [PREAMBLE, r'\definecolor{muted}{RGB}{92,104,116}', r'\definecolor{hair}{RGB}{214,221,228}', r'\definecolor{mark}{RGB}{42,111,176}',
+           r'\begin{tikzpicture}[font=\sffamily\footnotesize,text=ink,',
+           r' usual/.style={circle,draw=mark,fill=white,line width=.9pt,minimum size=6.4pt,inner sep=0pt},',
+           r' added/.style={circle,draw=mark,fill=mark,line width=.9pt,minimum size=6.4pt,inner sep=0pt}]']
+    for tick in (0, 10, 20, 30):
+        colour = 'muted' if tick == 0 else 'hair'
+        out.append(r'\draw[%s,line width=.4pt] (%.3f,%.3f)--(%.3f,%.3f);' % (colour, x(tick), top-0.12, x(tick), bottom))
+        out.append(r'\node[anchor=north,text=muted] at (%.3f,%.3f) {%s};' % (x(tick), bottom-0.02, ('+%d' % tick if tick else '0')))
+    out.append(r'\node[anchor=north,text=muted] at (%.3f,%.3f) {Team\textquoteright s lead, points};' % (x(15), bottom-0.42))
+    out.append(r'\node[anchor=west,font=\sffamily\footnotesize\bfseries] at (%.3f,%.3f) {Team and task};' % (left-0.12, top+0.2))
+    out.append(r'\node[usual] at (%.3f,%.3f) {};\node[anchor=west] at (%.3f,%.3f) {first comparator};' % (right, top+0.38, right+0.1, top+0.38))
+    out.append(r'\node[added] at (%.3f,%.3f) {};\node[anchor=west] at (%.3f,%.3f) {comparator with an added control};' % (right, top+0.02, right+0.1, top+0.02))
+    out.append(r'\draw[hair,line width=.6pt] (%.3f,%.3f)--(%.3f,%.3f);' % (left, top-0.24, 17.9, top-0.24))
+    for i, (work, system, weak, lead, strong, rest) in enumerate(COMPARATORS):
+        y = -i*step
+        if i:
+            out.append(r'\draw[hair,line width=.4pt] (%.3f,%.3f)--(%.3f,%.3f);' % (left, y+step/2, 17.9, y+step/2))
+        out.append(r'\node[anchor=west,align=left,text width=6.0cm] at (%.3f,%.3f) {\textbf{%s}\\[-1pt]{\scriptsize\color{muted}%s}};' % (left-0.12, y, work, system))
+        out.append(r'\draw[mark!55,line width=1.4pt] (%.3f,%.3f)--(%.3f,%.3f);' % (x(rest), y, x(lead), y))
+        out.append(r'\node[usual] at (%.3f,%.3f) {};\node[anchor=west,inner sep=2pt] at (%.3f,%.3f) {%s};' % (x(lead), y, x(lead)+0.13, y, signed(lead)))
+        out.append(r'\node[added] at (%.3f,%.3f) {};\node[anchor=east,inner sep=2pt,fill=white,font=\sffamily\footnotesize\bfseries] at (%.3f,%.3f) {%s};' % (x(rest), y, x(rest)-0.14, y, signed(rest)))
+        for text, style, dy in ((weak, 'usual', 0.19), (strong, 'added', -0.19)):
+            out.append(r'\node[%s,minimum size=4.6pt] at (%.3f,%.3f) {};\node[anchor=west] at (%.3f,%.3f) {%s};' % (style, right, y+dy, right+0.1, y+dy, text))
+    out += [r'\end{tikzpicture}', r'\end{document}', '']
+    return '\n'.join(out)
+
+def diagrams(only=None):
     FIG.mkdir(parents=True, exist_ok=True)
     latex = shutil.which('pdflatex') or '/opt/homebrew/bin/pdflatex'
-    for name, tex in [('taxonomy', TAXONOMY), ('coordination-layers', COORDINATION)]:
+    figures = {'taxonomy': TAXONOMY, 'coordination-layers': COORDINATION, 'control-ladder': control_ladder()}
+    # A fixed date keeps the metadata of a rebuilt figure stable (2026-12-22).
+    env = dict(os.environ, SOURCE_DATE_EPOCH=os.environ.get('SOURCE_DATE_EPOCH', '1797897600'), FORCE_SOURCE_DATE='1')
+    for name, tex in figures.items():
+        if only and name != only:
+            continue
         (FIG/(name+'.tex')).write_text(tex)
-        p=subprocess.run([latex,'-interaction=nonstopmode','-halt-on-error',name+'.tex'],cwd=FIG,
+        p=subprocess.run([latex,'-interaction=nonstopmode','-halt-on-error',name+'.tex'],cwd=FIG,env=env,
                          stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
         if p.returncode:
             raise RuntimeError(p.stdout[-6000:])
@@ -246,7 +322,8 @@ def diagrams():
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source',type=Path,help='read-only archived research root; preserve its 52 current figures')
+    parser.add_argument('--only',choices=['taxonomy','coordination-layers','control-ladder'],help='rebuild one original figure')
     args=parser.parse_args()
     if args.source:
         preserve(args.source)
-    diagrams()
+    diagrams(args.only)
