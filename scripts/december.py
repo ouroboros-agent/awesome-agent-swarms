@@ -85,6 +85,8 @@ def register(records, ru, site):
                 ('references.bib', 'BibTeX'), ('search.json', tr('Поисковые запросы (JSON)', 'Search log (JSON)')),
                 ('charts/smat_sensitivity.csv', 'ProgramBench (CSV)'),
                 ('charts/hiddenbench_effects.csv', 'HiddenBench (CSV)'))) + '</p>')
+    repo = 'https://github.com/ouroboros-agent/awesome-agent-swarms'
+    rows.append(f'<p class="d-meta"><a href="{repo}">{tr("Репозиторий обзора на GitHub", "Survey repository on GitHub")}</a></p>')
     for ru_name, en_name, keys in groups:
         rows.append(f'<h3>{tr(ru_name, en_name)}</h3>')
         for key in keys.split():
@@ -101,7 +103,7 @@ def register(records, ru, site):
             cite = escape(r['locator'])
             if 'hn' in r:
                 h = r['hn']
-                text = tr(f"HN: рейтинг {h['points']}, комментариев {h['comments']}", f"HN: {h['points']} pts, {h['comments']} comments")
+                text = tr(f"HN: рейтинг {h['points']}, комментариев {h['comments']}", f"HN: {h['points']} pts, {h['comments']} comment{'' if h['comments'] == 1 else 's'}")
                 cite += f' · <a href="{escape(h["url"])}">{text}</a>'
             if 'x' in r:
                 cite += f' · <a href="{escape(r["x"])}">{tr("Пост в X", "Post on X")}</a>'
@@ -133,8 +135,8 @@ def insets(lang, site=False):
            f'How would you rebuild FFmpeg if you could run it but couldn’t read its code? In the {ref("smat", "SMAT study")}, sixteen copies of GPT-6.2 Sol worked independently for three hours each. The researchers credited the group with every hidden test that <em>any</em> of its versions passed. Together they covered <strong>18.68%</strong>.'),
         tr('Во втором опыте агенты работали в общем репозитории. Каждый мог позвать помощника, передать ему копию своего контекста или ограничиться короткой запиской. На общей доске они разбирали задачи и договаривались об интерфейсах. Собранная командой программа прошла <strong>48,67%</strong> тестов. К этому моменту команда потратила $193, а шестнадцать одиночек в сумме $194.',
            'In the other run, the agents shared a repository. Anyone could recruit a peer and either pass on a copy of their context or start the newcomer off with a note. They claimed jobs and agreed on interfaces on a shared board. A single integrated program passed <strong>48.67%</strong> of the tests at a cost of $193, against $194 for the sixteen solo runs combined.'),
-        tr('Авторы выбрали пять программ с самыми низкими средними баллами из 200 в ProgramBench. Для каждой взяли ту сохранённую сборку команды, которая по стоимости ближе всего подошла к расходам на шестнадцать попыток, не превысив их.',
-           'The researchers chose the five programs with the lowest mean scores among the 200 in ProgramBench. For each one, they used the most expensive team checkpoint within the cost of the sixteen solo runs.'),
+        tr('Авторы выбрали пять программ с самыми низкими средними баллами из 200 в ProgramBench. Для каждой взяли ту сохранённую сборку команды, которая по стоимости ближе всего подошла к расходам на шестнадцать попыток, не превысив их. Полный запуск мог стоить больше.',
+           'The researchers chose the five programs with the lowest mean scores among the 200 in ProgramBench. For each one, they used the most expensive team checkpoint within the cost of the sixteen solo runs. A full run could cost more.'),
         tr('На четырёх программах команда победила, на GROMACS уступила. Почти три четверти суммарного отрыва дал FFmpeg. Без него средний выигрыш падает с 8,36 до 2,95 процентного пункта.',
            'The team won on four and lost on GROMACS. FFmpeg accounts for almost three quarters of the net lead. Without it the mean gain falls from 8.36 to 2.95 percentage points.'),
         over=tr('ProgramBench · 21 декабря 2026', 'ProgramBench · 21 December 2026'))
@@ -208,8 +210,8 @@ def insets(lang, site=False):
         tr('В другой задаче нужно было обучить сеть имитировать программу. Финальные тесты скрыли. Участники придумали свои, и чем больше была команда, тем сильнее расходились две оценки в её пользу.',
            'On another task the agents trained a network to imitate a program. The final tests were hidden. The larger the swarm, the more its own tests overstated performance on the real ones.'))
     work = copy(tr('Что меняется в общем контейнере?', 'What changes in a shared container?'),
-        tr(f'В {ref("workspace", "опыте Salesforce")} восьмёркам GPT-6 Luna дали по два часа на каждую из 32 сложных задач ProgramBench. В SimSwarm команды с отдельным контейнером на агента прошли в среднем 19,1% тестов. В общем контейнере получилось 37,9%. Внутри него каждый агент по-прежнему работал в своём Git worktree.',
-           f'In a {ref("workspace", "Salesforce experiment")}, teams of eight GPT-6 Luna agents had two hours per task on 32 hard ProgramBench problems. In SimSwarm they passed an average of 19.1% of the tests with a separate container per worker and 37.9% with one container shared by all eight. Each worker still had a private Git worktree.'),
+        tr(f'В {ref("workspace", "опыте Salesforce")} восьмёркам GPT-6 Luna дали по два часа скорректированного времени на каждую из 32 сложных задач ProgramBench: вместо фактической задержки каждого вызова модели, зависящей от нагрузки сервиса, засчитывали расчётную (§2.2 статьи). В SimSwarm команды с отдельным контейнером на агента прошли в среднем 19,1% тестов. В общем контейнере получилось 37,9%. Внутри него каждый агент по-прежнему работал в своём Git worktree.',
+           f'In a {ref("workspace", "Salesforce experiment")}, teams of eight GPT-6 Luna agents had two hours of adjusted time per task on 32 hard ProgramBench problems: each model call was charged a calculated latency in place of its actual, load-dependent one (§2.2 of the paper). In SimSwarm they passed an average of 19.1% of the tests with a separate container per worker and 37.9% with one container shared by all eight. Each worker still had a private Git worktree.'),
         tr('А в Agensh, где контейнеры раздельные, зато есть личные сообщения, общая доска и обсуждения каждой правки, команды набрали 42,8%. Разницу между системами уже нельзя приписать одной настройке.',
            'In Agensh, teams with separate containers, direct messages, a shared board and discussions on pull requests scored 42.8%. Several things changed at once between the two systems.'))
     talk = copy(tr('Сговор, который виден только в переписке', 'Collusion in the transcript'),

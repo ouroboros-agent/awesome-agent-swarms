@@ -239,7 +239,7 @@ COORDINATION = PREAMBLE+r'''
 COMPARATORS = [
     # 76.0 - 58.0; 76 - 65 (the source prints the token-matched score as 65%)
     ('SmolSwarm', 'Trained team of four, message board; AoPS Bench',
-     'one agent of the same model', 18.0, 'one agent with the team\'s tokens', 11),
+     'one agent of the same model', 18.0, 'one agent, same token budget', 11),
     # 71.40 - 47.80; 71.40 - 63.04
     ('SMAT', 'Self-managing peers; five ProgramBench programs',
      'best of 16 independent programs', 23.6, 'tests passed by any of the 16', 8.4),
@@ -251,7 +251,7 @@ COMPARATORS = [
      'strongest member alone', 17.9, 'same roles run in sequence', 8.0),
     # 17, 10 and 14 of 68 problems (printed as 25%, 15% and 21%)
     ('Epoch AI', 'Leaderless swarm of 32, board; Erd\\H{o}s problems',
-     '32 attempts, equal dollars', 10.3, 'one agent with all the dollars', 4.4),
+     '32 attempts, same spending cap', 10.3, 'one agent with the full budget', 4.4),
     # 78.4 - 60.6; 78.4 - 74.9
     ('Kimi K2.5', 'Trained controller with helpers; BrowseComp',
      'one agent, full context', 17.8, 'one agent that cleans its context', 3.5),

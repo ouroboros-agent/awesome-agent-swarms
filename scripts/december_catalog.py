@@ -166,7 +166,7 @@ def entry(r, lang, known):
     links = []
     if r.get("hn"):
         h = r["hn"]
-        text = f"HN: рейтинг {h['points']}, комментариев {h['comments']}" if ru else f"HN: {h['points']} points, {h['comments']} comments"
+        text = f"HN: рейтинг {h['points']}, комментариев {h['comments']}" if ru else f"HN: {h['points']} points, {en_count(h['comments'], 'comment')}"
         links.append(f"[{text}]({h['url']})")
     if r.get("x"):
         links.append(f"[{'пост в X' if ru else 'post on X'}]({r['x']})")

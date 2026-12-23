@@ -2266,8 +2266,8 @@
       "organization": "Designed allocation of a fixed agent budget.",
       "memory": "Within-team shared state; persistence NR.",
       "baseline": "Parallel single agents and one large team.",
-      "matching": "Same budget of 100 agents; best solution kept by a verifier.",
-      "budget": "Agent count; dollar cost in one comparison.",
+      "matching": "Number of agents (100), 12 hours each; best solution kept by a verifier.",
+      "budget": "Agent count; dollar cost only against GPT-5.6 Sol, with Qwen priced by GPU time and Sol by tokens.",
       "outcome": "Ten teams of ten beat 100 single agents on 10 of 12 tasks and one team of 100 on all four tasks where it ran; at equal dollar cost they beat GPT-5.6 Sol on 4 of 8 tasks.",
       "limits": "Best-of selection, not averages; teams of 64 and 100 saw only the newest 100 forum titles and unread posts, smaller teams the whole index.",
       "scale": {
@@ -2282,7 +2282,7 @@
       "provenance": {
         "archive": "primary source read for the November 2026 edition",
         "source": "https://arxiv.org/html/2611.09798v1",
-        "locator": "Abstract; Figure 1; Section 4",
+        "locator": "Abstract; Figures 1 and 5; Sections 3 and 4; Appendix J",
         "retrieved": "2026-11-14",
         "sha256_of_retrieved_file": "d267dc8acfecb3545df5b7299b264c575da4865e57855b5518b8fde040ee10e9",
         "field_note": "Coded from the primary source; numbers re-read on 14 November 2026 (UTC). NR is field-specific missingness.",
@@ -3961,9 +3961,9 @@
       "organization": "Emergent: the members decide on team size, membership, and division of labor.",
       "memory": "Editable board and private contexts.",
       "baseline": "Sixteen independent runs (mean, best, union); one agent for 24 hours; a lead agent with subagents; Agensh teams of 4, 16, and 32.",
-      "matching": "For each program, the most expensive saved checkpoint within the cost of its 16 independent runs. Three-hour limit.",
+      "matching": "For each program, the saved checkpoint whose cost is closest to that of its 16 independent runs without exceeding it. Three-hour limit.",
       "budget": "Over five programs: US$1,207 for SMAT at selected checkpoints, US$1,731 at three hours; US$1,675 for 32-member Agensh within budget; US$1,861 for 80 solo runs.",
-      "outcome": "Mean hidden tests passed: 71.40% for the selected SMAT checkpoint per program (73.05% after three hours), 63.04% for the union of sixteen programs, 47.80% for the best of them, 61.63% for Agensh with 32 agents. FFmpeg supplies 30.0 of the 41.8 points summed over programs; the mean lead over the union is 2.9 points without it.",
+      "outcome": "Mean fraction of hidden tests passed: 71.40% for the selected SMAT checkpoint per program (73.05% after three hours), 63.04% for the union of sixteen programs, 47.80% for the best of them, 61.63% for Agensh with 32 agents. FFmpeg supplies 30.0 of the 41.8 points summed over programs; the mean lead over the union is 2.9 points without it.",
       "limits": "One team run per program; five of 200 programs, chosen for their low pass rates; on GROMACS the team ends below the union.",
       "scale": {
         "concurrent": "Four initially; peaks of 9–31 across programs; time-averaged membership 16.5 across five tasks. A separate project peaked at 147.",
@@ -4060,7 +4060,7 @@
     },
     {
       "id": "epoch-inference-scaling-math",
-      "label": "Erdős problems at equal cost",
+      "label": "Erdős problems under a common spending cap",
       "domain": "Scaling and resource tradeoffs",
       "source_class": "Research report",
       "orgs": [
@@ -4072,9 +4072,9 @@
       "exchange": "Files on a shared virtual filesystem used as a message board; in the tree, messages to superior and subordinates only.",
       "organization": "None assigned; a prompted leader and an enforced hierarchy as variants.",
       "memory": "Shared files and private contexts.",
-      "baseline": "32 independent attempts; one agent that works until the same budget is spent.",
-      "matching": "Dollars per problem.",
-      "budget": "About US$6,300 per problem with GPT-6.2 Astra and US$9,600 with GPT-6 Astra; about US$4.5 million in total.",
+      "baseline": "32 independent attempts; one agent that works until it finds a proof or reaches the same limit.",
+      "matching": "Dollar limit per problem; a run ends once it finds a proof, so realized spending can differ.",
+      "budget": "Limit of US$9,600 per problem at GPT-6 Astra prices, about US$6,300 at the lower prices of GPT-6.2 Astra; about US$4.5 million in total.",
       "outcome": "With GPT-6.2 Astra, a swarm of 32 solves 17 of 68 problems, one long run 14 (exact McNemar p = 0.25), and 32 independent attempts 10. At up to US$4,280 per problem the tree solves 11 and the leaderless swarm 14 (p = 0.25).",
       "limits": "Each method ran once per problem; one domain with a proof checker.",
       "scale": {
@@ -4258,9 +4258,9 @@
       "organization": "Learned by fine-tuning on the model's own successful team transcripts; no roles.",
       "memory": "Board and private contexts.",
       "baseline": "One agent that may spend the team's tokens; a vote of independent agents; the model trained on solo solutions.",
-      "matching": "Total output tokens, communication included.",
+      "matching": "Budget of total output tokens, communication included.",
       "budget": "About 75,600 output tokens for four trained agents and about 360,000 for sixteen base agents per problem on AoPS Bench.",
-      "outcome": "AoPS Bench: the trained team of four reaches 76.0%, one agent with the team's tokens 65%. Training on solo solutions raises one agent from 50.5% to 54.2% and lowers the average team member from 69.8% to 60.6%.",
+      "outcome": "AoPS Bench: the trained team of four reaches 76.0%, one agent with the team's token budget 65%. Training on solo solutions raises one agent from 50.5% to 54.2% and lowers the average team member from 69.8% to 60.6%.",
       "limits": "Competition mathematics with one small model; latency derived from fixed inference speeds.",
       "scale": {
         "concurrent": "4 in training; up to 16 in evaluation",
@@ -4295,8 +4295,8 @@
       "organization": "None assigned; working rules are varied (immediate messages, one writer per deliverable, ending by vote).",
       "memory": "Shared repository and board; one container for all agents or one for each.",
       "baseline": "One agent; one container for each agent; another harness (Agensh); four independent agents in the model-adaptation study.",
-      "matching": "Tasks, model, and time limit; researcher-hours and GPU-hours in the model-adaptation study.",
-      "budget": "Tokens observed; 16 researcher-hours and 16 H200 GPU-hours for each setup in the model-adaptation study.",
+      "matching": "Tasks, model, and a time limit adjusted for inference latency; tokens and dollars not matched. Researcher-hours and GPU-hours in the model-adaptation study.",
+      "budget": "Two adjusted hours per ProgramBench task, tokens observed; 16 researcher-hours and 16 H200 GPU-hours for each setup in the model-adaptation study.",
       "outcome": "ProgramBench with GPT-6 Luna at one, four, and eight agents: 33.5, 35.1, and 37.9% in a shared container; 26.3, 22.7, and 19.1% in separate ones. Model adaptation: knowledge-graph queries 25.84 for one agent, 23.11 for the swarm, 14.81 for the best of four independent agents; text embeddings 67.70, 65.95, and 67.94.",
       "limits": "On Terminal-Bench 2.1 the workspace effect lies within the spread of three runs; the model-adaptation study has one run for each setup.",
       "scale": {
@@ -4311,7 +4311,7 @@
       "provenance": {
         "archive": "primary source read for the December 2026 edition",
         "source": "https://arxiv.org/abs/2612.31265v1",
-        "locator": "Section 2.1; Tables 2 and 3; Sections 6.1, 6.2, 7.1 and 7.2 with Figures 11–14; Appendices E and L",
+        "locator": "Sections 2.1 and 2.2; Tables 2 and 3; Sections 6.1, 6.2, 7.1 and 7.2 with Figures 11–14; Appendices E and L",
         "retrieved": "2026-12-22",
         "sha256_of_retrieved_file": "51425ec34dc331c90acb64f52f0385b39c46705553cb7be0da41ab2e2a4f5fa8",
         "field_note": "Coded from the primary source on 22 December 2026 (UTC). No experiment was repeated. NR is field-specific missingness in the source as read."
