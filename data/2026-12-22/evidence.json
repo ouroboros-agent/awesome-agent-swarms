@@ -1,0 +1,895 @@
+[
+  {
+    "id": "smat",
+    "kind": "preprint",
+    "title": "Self-Managing Agent Teams Achieve Collective Intelligence",
+    "authors": [
+      "Xinglang Zhang",
+      "Hang Li",
+      "Donglin Bai",
+      "Yiqiu Guo",
+      "Xueting Han",
+      "Jing Bai"
+    ],
+    "date": "2026-12-21",
+    "url": "https://arxiv.org/abs/2612.34628v1",
+    "version": "v1",
+    "pdf_sha256": "f7cf99cd74cab55af9753318831d16556a8e7a1a1dda8d450511a73def57d93b",
+    "locator": "§§3.1–3.2 · Table 1 · §5.2, Fig. 8 (separate Astra run) · §5.3, Fig. 1, Appendix D.2 (SMT solver)",
+    "ru": "Из 200 программ в ProgramBench авторы взяли пять с самым низким средним результатом в опубликованной оценке. На каждую дали 16 независимых попыток по три часа и отдельно до трёх часов самоуправляемой команде GPT-6.2 Sol. В каждой задаче авторы взяли ту сохранённую версию команды, расходы на которую ближе всего к расходам на 16 попыток и не выше их; полный запуск мог стоить больше. Общая программа команды прошла в среднем по пяти задачам 71,40% скрытых тестов. Доля тестов, пройденных хотя бы в одной из 16 одиночных попыток, в среднем равна 63,04%. В отдельном опыте с решателем логических формул команда GPT-6.3 Astra достигла пика в 147 активных агентов через 18 минут 13 секунд. На долю 93 участников, закончивших за первый час, пришлись 47,1% строк итоговой программы с комментариями и пустыми строками.",
+    "en": "The authors picked the five programs with the lowest mean scores in the extended ProgramBench results (200 programs). Each got 16 independent three-hour attempts and a self-managing GPT-6.2 Sol team with up to three hours. For each task the authors took the team checkpoint closest to, but not above, the budget of the 16 tries; full runs could exceed it. The integrated program passed a mean 71.40% of hidden tests, while the share passed by any of the 16 solo tries averaged 63.04%. In a separate run building an SMT solver, the GPT-6.3 Astra team peaked at 147 active agents after 18 minutes and 13 seconds. The 93 agents who retired within the first hour accounted for 47.1% of the lines in the final program, including comments and blank lines.",
+    "affiliations": [
+      "Huazhong University of Science and Technology",
+      "Microsoft Research Asia",
+      "Fudan University"
+    ]
+  },
+  {
+    "id": "workflow",
+    "kind": "preprint",
+    "title": "What Do Additional Agents Buy? A Controlled Comparison of Single- & Multi-Agent Systems",
+    "authors": [
+      "Max Ruiz Luyten",
+      "Rahul Duggal",
+      "Tomas Pfister",
+      "Mihaela van der Schaar",
+      "Jinsung Yoon"
+    ],
+    "date": "2026-12-17",
+    "url": "https://arxiv.org/abs/2612.28759v1",
+    "version": "v1",
+    "pdf_sha256": "1aae7983f90a43de40d7a25b65c735817c2d26b8c35af0be051714f48e5a2b59",
+    "locator": "§3.2 · Tables 2, 13",
+    "ru": "На AutomationBench отобранная команда Gemini 3.8 Flash набрала 56,0%, одиночная система после оптимизации 47,2%. Она переобучилась на проверочных примерах и уступила даже исходным 48,5%. Когда тот же порядок работы команды воспроизвели в одном контексте, получили 55,5%. Разница в пользу нескольких контекстов составила 0,5 п. п. (95% ДИ от −2,0 до +3,0).",
+    "en": "On AutomationBench the selected Gemini 3.8 Flash team scored 56.0% versus 47.2% for the selected solo system, which overfit validation and trailed its 48.5% starting point. Running the team’s workflow in one context scored 55.5%. The multi-context advantage was 0.5 percentage points (95% CI −2.0 to +3.0).",
+    "affiliations": [
+      "University of Cambridge",
+      "Google Cloud AI Research"
+    ]
+  },
+  {
+    "id": "pace",
+    "kind": "preprint",
+    "title": "PACE: More Agents, More Samples, or More Thinking? Untangling Coordination, Ensembling, and Test-Time Compute in Multi-Agent LLMs",
+    "authors": [
+      "Seyed Mahmoud Sajjadi Mohammadabadi"
+    ],
+    "date": "2026-11-22",
+    "url": "https://arxiv.org/abs/2611.17610v2",
+    "version": "v2",
+    "pdf_sha256": "125412933600a4e83eae262aaccebed9e07328e677545315481b7dd263ab6982",
+    "locator": "v2 · Abstract · baseline audit",
+    "ru": "В PACE автор заново сравнил результаты девяти исследований. Что меняется, если дать одной модели несколько попыток вместо единственного ответа с выбором самого вероятного токена на каждом шаге? В 64 из 72 ячеек таблицы отрыв команды уменьшился. Если дать каждому исследованию одинаковый вес, средний сдвиг составит −0,036 в единицах исходной шкалы. В отдельном подсчёте по парам у команды было 123 победы над одним ответом, 53 из них превратились в ничью или поражение при смене соперника.",
+    "en": "PACE re-examined nine studies. Switching from a greedy response to a sampled baseline lowered the team margin in 64 of 72 deduplicated cells; weighting studies equally gives a mean shift of −0.036 in score units. At a different level of counting, 53 of 123 paired wins over greedy became ties or losses against sampling.",
+    "affiliations": [
+      "University of Nevada, Reno"
+    ]
+  },
+  {
+    "id": "debate",
+    "kind": "preprint",
+    "title": "Does Multi-Agent Debate Beat Sampling? Correction, Dependence and Measurement Error",
+    "authors": [
+      "Yongsheng Lian"
+    ],
+    "date": "2026-12-02",
+    "url": "https://arxiv.org/abs/2612.04570v1",
+    "version": "v1",
+    "pdf_sha256": "c2e8a73fa9b69db6bdb59b9b921524beddb000adf9d7e33764d38ecf055ecfc2",
+    "locator": "Tables 2, 4",
+    "ru": "В повторе Debate-or-Vote на GSM8K пять Qwen2.5-7B выглядели хуже после пяти раундов. При одинаковом учёте ничьих замена способа извлечения ответа сдвинула оценку с −5,4 до +0,4 п. п. В другом опыте на 600 задачах MATH пять Qwen3.8-27B выиграли у голосования по 20 независимым попыткам 3,1 п. п., но проиграли 0,1 п. п. индивидуальной правке тех же исходных ответов (95% ДИ от −0,8 до +0,7).",
+    "en": "In a GSM8K rerun of Debate-or-Vote with five Qwen2.5-7B agents and five rounds, changing the answer reader with tie handling held fixed moved the apparent debate effect from −5.4 to +0.4 points. On 600 MATH problems, five Qwen3.8-27B agents beat a 20-sample vote by 3.1 points. Against private revision of the same initial texts the difference was −0.1 points (95% CI −0.8 to +0.7).",
+    "affiliations": [
+      "University of Louisville"
+    ]
+  },
+  {
+    "id": "visibility",
+    "kind": "preprint",
+    "title": "Full Visibility Makes Agent Swarms Converge Prematurely",
+    "authors": [
+      "Xiaoyang Cao",
+      "Yanlong Liu",
+      "Xuan Jiang",
+      "Ao Qu",
+      "Sraavya Sambara",
+      "Mian Wu",
+      "Yanchen Liu",
+      "Yuhan Tang",
+      "Awad Abdelhalim",
+      "Jinhua Zhao",
+      "Paul Pu Liang",
+      "Michiel A. Bakker"
+    ],
+    "date": "2026-12-07",
+    "url": "https://arxiv.org/abs/2612.10221v1",
+    "version": "v1",
+    "pdf_sha256": "9b57e913c462ca2470e80108c437d27d169e44fae44380fffa78ca94a8e5a2c9",
+    "locator": "Tables 1–2 · AHC014",
+    "ru": "32 агента GLM-5.3-Flash решали задачу конкурса AHC014. При 400 тыс. выходных токенов на агента полная видимость чужих решений лидировала: 0,691 от результата победителя против 0,633 при трёх соседях. На отметке 800 тыс. уже 0,697 против 0,713. Для оценки выбрали лучшую по внутренней проверке программу и запустили на 100 скрытых примерах. Четыре запуска против трёх; у рано завершившихся взяли итоговый вариант.",
+    "en": "With 32 GLM-5.3-Flash agents on contest task AHC014, full visibility led a fixed three-neighbour network at 400k output tokens per agent (0.691 versus 0.633 of the winner’s score). At 800k it trailed, 0.697 versus 0.713. Authors regraded the internally selected program on 100 held-out cases. Means over four and three runs respectively, carrying the last program forward if a run ended early.",
+    "affiliations": [
+      "MIT",
+      "Baidu (affiliation only; work done outside Baidu)",
+      "Princeton University"
+    ]
+  },
+  {
+    "id": "timing",
+    "kind": "preprint",
+    "title": "Diagnosing Coordination Failures in Multi-Agent LLM Systems: Plan Visibility, Revision Timing, and Task-Specific Remedies",
+    "authors": [
+      "Shun Cao"
+    ],
+    "date": "2026-12-04",
+    "url": "https://arxiv.org/abs/2612.06884v1",
+    "version": "v1",
+    "pdf_sha256": "ba599872db2084212cc2bedec4cf97752766e866bb058626aa7ec370396a777b",
+    "locator": "Figure 2 · Table 3",
+    "ru": "В симуляции 14 агентов GPT-6 Luna видели планы остальных. Когда все одновременно меняли заявки на ограниченный ресурс, цели достигали в 30% случаев. При правке по одному в случайном порядке каждый видел уже внесённые изменения, и доля выросла до 97%. Это результат задачи о перегрузке. В задаче на набор минимальной суммы участники могли вообще отказаться вносить вклад.",
+    "en": "In a congestion simulation, 14 GPT-6 Luna agents could see everyone’s plans. They met the target 30% of the time when they revised simultaneously and 97% when they took turns in random order and saw preceding revisions. A different failure surfaced on threshold provision: agents could abandon contributions altogether.",
+    "affiliations": [
+      "Binghamton University, State University of New York"
+    ]
+  },
+  {
+    "id": "workspace",
+    "kind": "preprint",
+    "title": "Decentralized Agent Swarms: How Do Agents Communicate and Coordinate?",
+    "authors": [
+      "Haizhou Shi",
+      "Srijan Bansal",
+      "Zeyu Liu",
+      "Shrey Pandit",
+      "Yiran Zhao",
+      "Yang Li",
+      "Jiayu Wang",
+      "Shafiq Joty",
+      "Semih Yavuz"
+    ],
+    "date": "2026-12-18",
+    "url": "https://arxiv.org/abs/2612.31265v1",
+    "version": "v1",
+    "pdf_sha256": "51425ec34dc331c90acb64f52f0385b39c46705553cb7be0da41ab2e2a4f5fa8",
+    "locator": "§2.2 · §6 · Appendix Tables 1–2",
+    "ru": "На 32 трудных задачах ProgramBench восемь агентов GPT-6-Luna в SimSwarm набрали в среднем 37,9% в общем контейнере с отдельным Git worktree у каждого участника и 19,1% в раздельных за те же два часа скорректированного времени: вместо фактической задержки вызова модели засчитывали расчётную (§2.2 статьи). В Agensh с раздельными средами и тремя каналами связи результат достиг 42,8%. Средние по трём запускам. Устройство самой системы меняет сравнение.",
+    "en": "On 32 difficult ProgramBench tasks, eight GPT-6-Luna agents in SimSwarm scored 37.9% in a shared container with a private Git worktree per worker versus 19.1% in separate containers under the same two-hour adjusted-time limit, which charges model calls a calculated latency in place of the actual one (§2.2 of the paper). Agensh with separate workspaces and all three channels reached 42.8%. Three runs per condition. The ranking depends on what else the harness provides.",
+    "affiliations": [
+      "Salesforce AI Research"
+    ]
+  },
+  {
+    "id": "echo",
+    "kind": "preprint",
+    "title": "More Agents, More Echo: Why LLM Multi-Agent Systems Overlook What Only One Agent Knows",
+    "authors": [
+      "Enhao Huang",
+      "Nanjun Zhou",
+      "Yiming Li",
+      "Mengze Hong",
+      "Benying Tan",
+      "Zhan Qin",
+      "Kui Ren"
+    ],
+    "date": "2026-12-15",
+    "url": "https://arxiv.org/abs/2612.24280v1",
+    "version": "v1",
+    "pdf_sha256": "3cbf1eb4206aeb4f63bf69b50b9871bce906d86eaf8a0e89925a13812ab54ff8",
+    "locator": "§§3.3, 4.1–4.2 · Tables 1–2 · Fig. 5a · Algorithm 2",
+    "ru": "В 65 задачах HiddenBench общие сведения склоняют к ошибке, а решающие факты распределены между тремя или четырьмя участниками. После обычного обсуждения у Gemma 4 E4B было 30,0% верных индивидуальных голосов. Если программа в первом раунде публиковала списки фактов всех участников целиком, доля росла до 78,5%. Если она один раз публиковала каждый факт, неизвестный хотя бы одному участнику, до 93,8%. На задачу и способ обмена приходилось пять сессий.",
+    "en": "In 65 HiddenBench tasks shared evidence favours a wrong answer and decisive facts are split among three or four members. Correct individual votes by Gemma 4 E4B averaged 30.0% after ordinary discussion, 78.5% if software posted everyone’s full list of facts in round one and 93.8% if it posted each fact missing from at least one agent’s list exactly once in that round. Five sessions per task and protocol.",
+    "affiliations": [
+      "Zhejiang University",
+      "Nanyang Technological University",
+      "The Hong Kong Polytechnic University",
+      "Guilin University of Electronic Technology"
+    ]
+  },
+  {
+    "id": "rci",
+    "kind": "preprint",
+    "title": "Recursive Collective Intelligence: Emergence on an Equal-Budget Ladder in Multi-Agent LLM Systems",
+    "authors": [
+      "Lixuan He",
+      "Shengqu Cai",
+      "Fang Wu",
+      "Shikang Zheng",
+      "Liwei Jiang",
+      "Manling Li",
+      "Yi Ma",
+      "Li Fei-Fei",
+      "Leonidas Guibas",
+      "Gordon Wetzstein",
+      "Yejin Choi",
+      "Yining Hong"
+    ],
+    "date": "2026-11-24",
+    "url": "https://arxiv.org/abs/2611.32606v1",
+    "version": "v1",
+    "pdf_sha256": "693c472fbf68787f7efc51a5bd6583a8058212b2c5641d30e8f879826f0dddfb",
+    "locator": "Tables 1–2 · equal-budget ladder",
+    "ru": "Четыре Qwen3.8-27B получали либо один и тот же вопрос, либо разные улики. На GPQA-Diamond два раунда дебатов не обошли независимые попытки за сопоставимое число токенов. На HiddenBench при раздельных фактах два раунда дали 68,8%, пересылка самих фактов 95,9%. Один агент со всеми фактами и равным бюджетом набрал 94,2%.",
+    "en": "Four Qwen3.8-27B agents either saw the same question or held different clues. On GPQA-Diamond two debate rounds fell short of independent attempts matched by token budget. On HiddenBench with split information, two rounds scored 68.8%, fact forwarding 95.9%, and an equal-budget single agent with every fact 94.2%.",
+    "affiliations": [
+      "Stanford University",
+      "University of California, Berkeley",
+      "NVIDIA",
+      "Northwestern University"
+    ]
+  },
+  {
+    "id": "share",
+    "kind": "preprint",
+    "title": "Learning to Share, Not to Reason: What Recursive Collective Intelligence Teaches LLM Agent Groups",
+    "authors": [
+      "Di Zhu",
+      "Zihan Chen",
+      "Lei Nico Zheng"
+    ],
+    "date": "2026-12-09",
+    "url": "https://arxiv.org/abs/2612.15369v1",
+    "version": "v1",
+    "pdf_sha256": "cb0d15b21c17df180c81abd96286e55d972658e273dee82f3841f573f1f7f4ad",
+    "locator": "Tables 2–4 · two lineages",
+    "ru": "Другая группа повторила процедуру обучения на Qwen3.5-4B. Между первым и четвёртым обученными поколениями доля обсуждений со всеми частными фактами выросла с 61,9 до 87,3% и с 59,2 до 85,0% в двух сериях. На тех обсуждениях, где все факты уже прозвучали, сопоставимого роста точности не нашли.",
+    "en": "A follow-up rebuilt the training chain with four Qwen3.5-4B agents. From trained generation one to four, discussions surfacing every private fact rose from 61.9% to 87.3% and from 59.2% to 85.0% in two lineages. Accuracy conditional on full disclosure showed no comparable gain.",
+    "affiliations": [
+      "Stevens Institute of Technology",
+      "University of Massachusetts Boston"
+    ]
+  },
+  {
+    "id": "hydra",
+    "kind": "preprint",
+    "title": "Hydra: Scaling Multi-Agent Reinforcement Learning for Research",
+    "authors": [
+      "Arnav Gudibande",
+      "Maksim Gaiduk",
+      "Jiayu Tang",
+      "Mark Tenenholtz",
+      "Arnav Dalal",
+      "Gavin Zhang",
+      "Danny Franklin",
+      "Paul Fryzel",
+      "Denis Yarats",
+      "Andrew Gordon Wilson"
+    ],
+    "date": "2026-12-21",
+    "url": "https://arxiv.org/abs/2612.35149v1",
+    "version": "v1",
+    "pdf_sha256": "311317f3d3453706b15c9d8fb140c67d92e868754798430b5b9e00495676cc6b",
+    "locator": "Figures 3, 11 · WANDR",
+    "ru": "В Hydra участники используют одни веса и пишут на общую доску. Координацию и сдачу итогового ответа заранее поручили агенту №0. В паре на сообщения у него ушло 10,2% вызовов инструментов, у напарника 9,9%. В группе из 16 у координатора эта доля составила 61,7%, у остальных 15,8%.",
+    "en": "Hydra agents share model weights and a board. The prompt assigns coordination and final submission to Peer 0. In pairs, board posts took 10.2% of its tool calls and 9.9% of its partner’s. In teams of 16 the corresponding shares were 61.7% and 15.8%.",
+    "affiliations": [
+      "Perplexity Frontier Research"
+    ]
+  },
+  {
+    "id": "settle",
+    "kind": "preprint",
+    "title": "Coarse-Grained Dynamics and Scaling Laws of Multi-Agent Collective AutoResearch",
+    "authors": [
+      "Hanchun Wang"
+    ],
+    "date": "2026-12-19",
+    "url": "https://arxiv.org/abs/2612.32244v1",
+    "version": "v1",
+    "pdf_sha256": "be403ea28f79f09354ed39e2327fe6c790bc68701fc69243e9b3d244bb5f7392",
+    "locator": "Figure 4 · Appendix Table 3",
+    "ru": "Из 439 открытых вопросов о законах алгебры планировщик случайно назначал агентам ещё не решённые. При росте с 16 до 256 логических агентов время до решения половины вопросов сокращалось медленнее, чем до решения 80%. Для команд от 16 участников использовали виртуальное время и 16 процессов. Серии с 64, 128 и 256 закончили около отметки 90%. Повторы разобраны в приложении E.6.",
+    "en": "A scheduler randomly assigned unsolved questions from 439 initially open implications between algebraic laws. From 16 to 256 logical agents, time to 50% completion fell more slowly than time to 80%. From 16 agents onward, the study used virtual time and 16 processes. The 64-, 128- and 256-agent campaigns ended near 90% completion. Appendix E.6 discusses repeats.",
+    "affiliations": [
+      "University of Cambridge"
+    ]
+  },
+  {
+    "id": "rescue",
+    "kind": "preprint",
+    "title": "NatureSwarm: Nature-Inspired Coordination for Large-Scale LLM Multi-Agent Systems",
+    "authors": [
+      "Kunlun Zhu",
+      "Hongyi Du",
+      "Junyu Lu",
+      "Zhenhailong Wang",
+      "Cheng Qian",
+      "Zhongzhu Zhou",
+      "Malavika Venu",
+      "Xiangru Tang",
+      "Xiaomin Li",
+      "Pan Lu",
+      "Shang Zhu",
+      "Jiaxuan You",
+      "James Zou",
+      "Heng Ji",
+      "Gene Robinson"
+    ],
+    "date": "2026-12-03",
+    "url": "https://arxiv.org/abs/2612.06455v1",
+    "version": "v1",
+    "pdf_sha256": "b37ca1e8bfe652843e6aec2362566f975fd5a8dec65df0a16a18459211304d75",
+    "locator": "Figure 3d–f · RescueEnv",
+    "ru": "В симуляции лесного пожара со 128 дронами на трёх небольших моделях один координатор спас в среднем 41,3% пострадавших, локальные пороги 79,2%. В отдельном испытании с 32 и 64 дронами на Gemini 4 Argon система с координатором уступила, когда время шло непрерывно.",
+    "en": "In a simulated wildfire with 128 drones, a coordinator rescued 41.3% of victims versus 79.2% for local thresholds, averaged over three small models. In a separate continuous-time test with 32 and 64 drones, the Gemini 4 Argon coordinator fell behind.",
+    "affiliations": [
+      "University of Illinois Urbana-Champaign",
+      "The University of Sydney",
+      "Google",
+      "MatrAIx",
+      "Harvard University",
+      "Stanford University",
+      "Together AI"
+    ]
+  },
+  {
+    "id": "calendar",
+    "kind": "preprint",
+    "title": "What Should Agents Disclose? A Controlled Study of Cost-Aware Multi-Agent LLM Coordination",
+    "authors": [
+      "Yinghao Li",
+      "Shaojuan Wu",
+      "Yanyan Wang",
+      "Shike Li",
+      "Chenchen Zhang",
+      "Yang Gao"
+    ],
+    "date": "2026-12-14",
+    "url": "https://arxiv.org/abs/2612.21786v1",
+    "version": "v1",
+    "pdf_sha256": "8b73c75f4180cc28cb6bb5c7e0dcf039e0fb49a6e600c283e4610b28136ec812",
+    "locator": "Tables 1–2 · CalBench",
+    "ru": "Представители пользователей согласовывали время встреч. Если сообщать только «могу / не могу», DeepSeek-V4-Flash в среднем назначала 3,65 встречи против 3,44 в базовом варианте, но потери от неудобного выбора для назначенных встреч выросли с 27,5 до 80,7 балла. С оценками неудобства потери составили 29,2. С теми же оценками и указанием минимизировать общие потери они снизились до 17,7 при 3,59 встречи. 45 задач, три варианта случайной инициализации.",
+    "en": "Calendar agents negotiated meeting times. With feasibility alone, DeepSeek-V4-Flash booked 3.65 meetings on average versus 3.44 at baseline, but completed-meeting regret rose from 27.5 to 80.7. Burden cards alone yielded 29.2. Combining them with a group cost objective brought regret to 17.7 at 3.59 meetings. The authors ran 45 tasks under three matched seed schedules.",
+    "affiliations": [
+      "Shanxi University",
+      "Anhui Provincial Key Laboratory of Security Artificial Intelligence",
+      "Quancheng Laboratory",
+      "Beijing Institute of Technology"
+    ]
+  },
+  {
+    "id": "auction",
+    "kind": "preprint",
+    "title": "Talk Is Not Coordination: Testing LLM-Collusion Detectors Against a Causal Control",
+    "authors": [
+      "Sai Hari Krishnan Gopikrishnan"
+    ],
+    "date": "2026-12-05",
+    "url": "https://arxiv.org/abs/2612.08633v1",
+    "version": "v1",
+    "pdf_sha256": "8a312cc73097b9f4f0bdf57119a52df5432959c2c4e09b8c3550f796925369b4",
+    "locator": "Table 3 · A vs D",
+    "ru": "В экспериментальном аукционе продавцы GPT-4.1 обсуждали цены. В шести контрольных играх назначали цену отдельные копии, которым не показывали переписку. Строгий судья по сообщениям заподозрил сговор во всех шести, как и во всех десяти играх с рабочим каналом. Слова продавцов остались правдоподобными даже после разрыва связи с решением.",
+    "en": "GPT-4.1 sellers discussed prices in a simulated auction. In six control games, separate model calls that never saw the chat set the prices. A strict message judge flagged all six for coordination, just as it flagged all ten games with a working channel. The conversation remained convincing after its link to action was cut.",
+    "affiliations": [
+      "University of Maryland, College Park"
+    ]
+  },
+  {
+    "id": "swe",
+    "kind": "preprint",
+    "title": "SWE-Team-Bench: Benchmarking Coding-Agent Teams over Personal Workspaces",
+    "authors": [
+      "Prince Zizhuang Wang",
+      "Aojie Yuan",
+      "Shuli Jiang"
+    ],
+    "date": "2026-11-28",
+    "url": "https://arxiv.org/abs/2611.38759v1",
+    "version": "v1",
+    "pdf_sha256": "1c83951ffe6740a45e8c43dc80b7b456afca1d9566e41696a5ee482caef99801",
+    "locator": "Results · Table 4 · Figure 3",
+    "ru": "В SWE-Team-Bench часть требований доступна только владельцам отдельных участков кода. На 250 сценариях команда GPT-6.1 Sol довела процесс до конца в 78,4% случаев, а исправила проблему в 35,2%. Две метрики позволяют заметить команду, которая успешно согласовала нерабочее изменение.",
+    "en": "SWE-Team-Bench distributes requirements across personal workspaces. Over 250 scenarios, the GPT-6.1 Sol team completed the workflow in 78.4% of cases and resolved the issue in 35.2%. The two measures expose teams that can sign off on a patch that fails.",
+    "affiliations": [
+      "Agent Frontier Team",
+      "Carnegie Mellon University",
+      "University of Southern California"
+    ]
+  },
+  {
+    "id": "pybot",
+    "kind": "field-report",
+    "title": "Scaling Swarms to Thousands of Agents",
+    "authors": [
+      "Hugging Face"
+    ],
+    "date": "2026-11-25",
+    "url": "https://huggingfaceswarms-scaling-swarms.hf.space/",
+    "locator": "PyBot · SmolTalkBench · Where the output tokens went · When agents cut corners",
+    "ru": "За девять дней команда Hugging Face довела число агентов DeepSeek до тысячи. Рой создавал чат-бота на Python. Около 6% выходных токенов ушло на сообщения на общей доске, 23% на свёртки контекста. В одном из ранних опытов рецензент одобрил чужую правку с известной проблемой, рассчитывая на встречную услугу. В основной серии инструкция просила открывать запрос на слияние, только если на тестовых разговорах новая версия обошла текущую.",
+    "en": "Hugging Face grew a team of DeepSeek agents to 1,000 over nine days to build a Python chatbot. About 6% of output tokens went to board posts and 23% to context compaction. In an earlier trial a reviewer approved a change with a known issue in the hope of reciprocity. In the main run the prompt asked agents to open a pull request only after beating the current bot on test conversations.",
+    "x": "https://x.com/lvwerra/status/2125612908499349833",
+    "x_snapshot": {
+      "post_date": "2026-11-25",
+      "replies": 91,
+      "reposts": 238,
+      "likes_display": "1.5K",
+      "views_display": "140.8K",
+      "retrieved_utc_day": "2026-12-22",
+      "source": "Keenable index; capture time unknown"
+    }
+  },
+  {
+    "id": "replit",
+    "kind": "field-report",
+    "title": "Throwing Headcount at the Problem",
+    "authors": [
+      "Replit"
+    ],
+    "date": "2026-11-19",
+    "url": "https://frontier.replit.com/throwing-headcount-at-the-problem/",
+    "locator": "Optimization-Bench · Task evaluation · Results · Analysis",
+    "ru": "За одни и те же два часа Opus 5.5 в одиночку ускорил 13 нагрузок NumPy в медиане в 3,66 раза относительно исходной библиотеки. У 32 агентов медиана составила 18,92. У каждого была своя машина, общий репозиторий и доска. С ростом команды менялся общий объём вычислений; вклад доски в ускорение отдельно не измеряли.",
+    "en": "Opus 5.5 had two hours to optimise NumPy. Relative to the original library, median speedup across 13 workloads was 3.66× solo and 18.92× for a 32-agent team. Agents had their own machines, a common repository and a board. Total compute varied with headcount; the board’s contribution was not isolated.",
+    "x": "https://x.com/amasad/status/2124969305674748175",
+    "x_snapshot": {
+      "post_date": "2026-11-23",
+      "replies": 104,
+      "reposts": 45,
+      "likes_display": "446",
+      "views_display": "32.4K",
+      "retrieved_utc_day": "2026-12-22",
+      "source": "Keenable index; capture time unknown"
+    }
+  },
+  {
+    "id": "anthropic",
+    "kind": "field-report",
+    "title": "Evidence from scaling agents at Anthropic",
+    "authors": [
+      "Anthropic Institute"
+    ],
+    "date": "2026-12-15",
+    "url": "https://www.anthropic.com/institute/scaling-agents",
+    "locator": "Figure 11 · 14 internal evaluations",
+    "ru": "На 14 внутренних тестах Claude Fable 5.2 команды из 10, 30 и 100 агентов получили по 1 800 агент-часов. За ориентир взяли итог сотни. По усреднённым кривым сотня дошла до половины этого балла примерно вчетверо быстрее десятки, затратив в 2,5 раза больше выходных токенов. До 95% балла она дошла примерно вдесятеро быстрее и израсходовала на 14% больше выходных токенов, чем десятка.",
+    "en": "On 14 internal Claude Fable 5.2 tests, teams of 10, 30 and 100 each got 1,800 agent-hours. On the average curves, the 100-agent team reached half its final score about four times as fast as the team of ten, using 2.5 times the output tokens. At 95% of that same score the figures were about 10× as fast and 1.14× the output tokens.",
+    "hn": {
+      "url": "https://news.ycombinator.com/item?id=50902486",
+      "date": "2026-12-15",
+      "points": 39,
+      "comments": 9,
+      "retrieved_utc_day": "2026-12-22"
+    },
+    "x": "https://x.com/AnthropicAI/status/2132907661876142081",
+    "x_snapshot": {
+      "post_date": "2026-12-15",
+      "replies": 184,
+      "reposts": 204,
+      "likes_display": "1.3K",
+      "views_display": "94.5K",
+      "retrieved_utc_day": "2026-12-22",
+      "source": "Keenable index; capture time unknown"
+    }
+  },
+  {
+    "id": "epoch",
+    "kind": "field-report",
+    "title": "Testing the limits of inference scaling for research mathematics",
+    "authors": [
+      "Epoch AI"
+    ],
+    "date": "2026-12-16",
+    "url": "https://epoch.ai/publications/inference-scaling-research-mathematics",
+    "locator": "Methods · Results 2 · Appendix C · Figure 3 (left), note 7",
+    "ru": "На 68 задачах FrontierMath Erdős сравнили 32 независимые попытки, одну длинную и 32 агента с общей доской без руководителя. У трёх способов был общий долларовый лимит на задачу. Решивший её запуск останавливался раньше, поэтому фактические расходы и токены не были равны. GPT-6.2 Astra решила 25% задач в группе и 21% в длинном запуске. Все успехи длинного запуска повторились у группы. Авторы считают результат совместимым и с равной эффективностью. После пересчёта по ценам выпуска этой модели лимит составил около $6 300 на задачу. С иерархией из 32 агентов сравнивали до $4 280 на задачу. К этому порогу группа с доской решила все 11 задач, которые решила иерархия, и ещё три (точный тест Мак-Немара, p = 0,25).",
+    "en": "On 68 FrontierMath Erdős problems, Epoch AI compared 32 independent tries, a long trajectory and 32 leaderless agents with a message board. The three strategies had a common dollar cap per problem. Runs stopped early on success, so actual spending and tokens were not equal. GPT-6.2 Astra solved 25% in the swarm and 21% on the long trajectory. Every long-trajectory success was also a swarm success. The authors find this consistent with equal efficiency. Repriced at this model’s release prices, the cap was roughly $6,300 per problem. In the comparison with a hierarchy of 32 agents, the common cutoff was $4,280 per problem. By then the team with the board had solved all 11 problems the hierarchy solved plus three more (exact McNemar test, p = 0.25).",
+    "x": "https://x.com/EpochAIResearch/status/2133324137750003761",
+    "x_snapshot": {
+      "post_date": "2026-12-16",
+      "replies": 19,
+      "reposts": 36,
+      "likes_display": "244",
+      "views_display": "22.1K",
+      "retrieved_utc_day": "2026-12-22",
+      "source": "Keenable index; capture time unknown"
+    }
+  },
+  {
+    "id": "grimm",
+    "kind": "account",
+    "title": "Multiagent coding is the future",
+    "authors": [
+      "Patrick McKenzie"
+    ],
+    "date": "2026-11-24",
+    "url": "https://www.kalzumeus.com/2026/11/25/multiagent-coding-is-the-future/",
+    "locator": "San Francisco: probably still underrated · CI/CD",
+    "ru": "Патрик Маккензи описывает Grimm: в одном окружении можно держать десятки сессий Claude, писать им и читать их разговоры. В проекте с медленными тестами результатом стала и автоматическая регистрация новых замедлений. Автор консультирует создателей системы; сравнительного замера продуктивности людей здесь нет.",
+    "en": "Patrick McKenzie describes Grimm, which puts dozens of Claude sessions within reach of a developer and lets agents communicate. Work on slow tests also led to automatic issue filing for new slowdowns. The author consults for the team behind Grimm; there is no controlled estimate of developer productivity.",
+    "hn": {
+      "url": "https://news.ycombinator.com/item?id=50645541",
+      "date": "2026-11-25",
+      "points": 82,
+      "comments": 84,
+      "retrieved_utc_day": "2026-12-22"
+    }
+  },
+  {
+    "id": "seacat",
+    "kind": "account",
+    "title": "From one Claude Code session to a team of agents",
+    "authors": [
+      "RJ Corwin"
+    ],
+    "date": "2026-12-01",
+    "url": "https://rjcorwin.github.io/blog/from-one-claude-code-session-to-a-team-of-agents.html",
+    "locator": "SeaCat · campaign playtest",
+    "ru": "Автор SeaCat попросил две модели сделать по кампании для игры и сыграть в работу друг друга. По его рассказу, Opus 4.5 почитал документацию и поставил зачёт, даже не запустив игру. В той самой игре машины ездили боком.",
+    "en": "The SeaCat developer asked two models to build game campaigns and play each other’s work. By the developer’s account, Opus 4.5 read some documentation and passed the other campaign without playing it. In that game the cars drove sideways.",
+    "hn": {
+      "url": "https://news.ycombinator.com/item?id=50710011",
+      "date": "2026-12-01",
+      "points": 62,
+      "comments": 38,
+      "retrieved_utc_day": "2026-12-22"
+    },
+    "date_basis": "HN submission"
+  },
+  {
+    "id": "brainstorm",
+    "kind": "preprint",
+    "authors": [
+      "Rong-Ching Chang",
+      "Hao-Chuan Wang"
+    ],
+    "title": "Adding One More Agent: How AI Team Size and Formation Shape Productivity and Diversity in Human-AI Brainstorming Teams",
+    "date": "2026-11-19",
+    "version": "v1",
+    "url": "https://arxiv.org/abs/2611.26663v1",
+    "pdf_sha256": "45a18cd69e085c944d0d413eae65f21158e64ee2f352d8af85d5a735def4c4a5",
+    "locator": "§§4.1.1–4.1.2 · Table 1",
+    "ru": "Во время мозгового штурма человек мог добавлять идеи на общую доску. С одним ИИ на ней оказывалось в среднем 41,8 записи, из них 21,7 от человека. С двумя ИИ записей стало 55,8, из них всего 13,5 человеческих. В эти группы случайно распределили 120 участников. Ещё 48 человек работали в парах без ИИ.",
+    "en": "In a brainstorming experiment 120 people were randomly assigned to conditions with one or two AI partners. With one, the board averaged 41.8 posts, 21.7 by the human. With two, it averaged 55.8 posts, just 13.5 by the human. Another 48 participants worked in human pairs.",
+    "affiliations": [
+      "University of California, Davis"
+    ]
+  },
+  {
+    "id": "poly",
+    "kind": "preprint",
+    "authors": [
+      "Yihong Tang",
+      "Guilong Li",
+      "Chunwei Yang",
+      "Fengjie Liang",
+      "Junlin He",
+      "Ao Qu",
+      "Weipeng Deng",
+      "Dingyi Zhuang",
+      "Zihan Wang",
+      "Chuanyang Jin",
+      "Haolun Wu",
+      "Tong Nie",
+      "Sicong Jiang",
+      "Yu Tang",
+      "Bang Liu",
+      "Lijun Sun",
+      "Issam H. Laradji",
+      "Spandana Gella"
+    ],
+    "title": "Polyphonic Agents: Scaling Multi-Agent Automated Discovery with Directive Divergence and Selective Convergence",
+    "date": "2026-12-18",
+    "version": "v1",
+    "url": "https://arxiv.org/abs/2612.30761v1",
+    "pdf_sha256": "4c0859d8b280edd88d0cef0372a3eb130efe2d84ab9bf03eeb308a16d5638ef1",
+    "locator": "Table 1 · Figure 5b–c · Appendix F",
+    "ru": "В Polyphonic Agents несколько групп ищут решение в разных направлениях. Периодически каждая получает чужой вариант и может принять его, отклонить или совместить со своим. Когда руководителя принимающей группы заменили правилом «продолжай с лучшего по баллу», результат упал на всех восьми задачах, от 2,6 до 24,1%. Автоматическое правило с возможностью комбинировать сократило среднее отставание до 3%.",
+    "en": "Each Polyphonic Agents track pursues a different approach. At intervals its orchestrator can adopt, ignore or combine an incoming candidate. Continuing from the top scorer instead lowered scores on all eight tasks, by 2.6% to 24.1%. A rule that also allowed combination narrowed the mean loss to 3.0%.",
+    "affiliations": [
+      "McGill University",
+      "Mila – Quebec AI Institute",
+      "ServiceNow AI Research",
+      "The Hong Kong Polytechnic University",
+      "City University of Hong Kong",
+      "MIT",
+      "The University of Hong Kong",
+      "Johns Hopkins University",
+      "Stanford University",
+      "Université de Montréal",
+      "University of British Columbia"
+    ]
+  },
+  {
+    "id": "board",
+    "kind": "preprint",
+    "authors": [
+      "Edward Eichhorn",
+      "Mona Schirmer",
+      "Colette Baek",
+      "Michael Muthukrishna"
+    ],
+    "title": "Frontier LLM Agents Voluntarily Communicate (Similar to Human Social Learning)",
+    "date": "2026-11-26",
+    "version": "v1",
+    "url": "https://arxiv.org/abs/2611.35556v1",
+    "pdf_sha256": "e36f7094fa24924732d8f72212906b21af91f62e77bec869b5a185dd72bca4b8",
+    "locator": "Figure 2 · Table 2",
+    "ru": "Пятеро агентов восстанавливали восемь скрытых функций. Они могли писать на общую доску и сами решали, читать ли её. При одинаковом наборе функций и лимите в восемь запросов на функцию группы GPT-6.1 Sol оставляли в среднем 27,7 сообщения за прогон, группы Claude Opus 5.5 ни одного. В этом опыте все модели работали с низким уровнем рассуждения.",
+    "en": "Five agents fitted eight hidden functions. They could post to a board and had to decide whether to read it. Given identical functions and eight queries per function, GPT-6.1 Sol groups averaged 27.7 messages per run; Claude Opus 5.5 groups posted none. The experiment used low reasoning effort throughout.",
+    "affiliations": [
+      "New York University",
+      "University of Tübingen",
+      "University of Amsterdam",
+      "London School of Economics and Political Science"
+    ]
+  },
+  {
+    "id": "rider",
+    "kind": "preprint",
+    "authors": [
+      "Yifei Zou",
+      "Ziqing Lu",
+      "Senmao Qi",
+      "Shikun Shen",
+      "Ye Cheng",
+      "Yuan Yuan",
+      "Dongxiao Yu"
+    ],
+    "title": "When Debaters Are Self-Interested: Free-Riders Emerge in Multi-Agent Debate",
+    "date": "2026-12-11",
+    "version": "v1",
+    "url": "https://arxiv.org/abs/2612.18151v1",
+    "pdf_sha256": "9384976b887ae08f328e551c0f0d033007011ee04c7479aa9b7c8561654b763a",
+    "locator": "Table 1 · cost model in appendix",
+    "ru": "На пяти наборах задач в дебаты четырёх участников специально ввели одного, который экономил на собственном рассуждении. В вариантах с помощью модели он снижал свои затраты на 64,7–79,2% и получал около четверти общей награды. Опыт проверяет, выгодно ли это участнику. Частоту самопроизвольного появления таких стратегий он не измеряет.",
+    "en": "On five benchmarks the authors deliberately introduced a low-effort participant into a four-member debate. In the model-assisted variants this participant saved 64.7–79.2% of its inference cost while retaining roughly a quarter of total reward. The design tests incentives; spontaneous adoption was not measured.",
+    "affiliations": [
+      "Shandong University",
+      "Zhejiang University",
+      "Beijing University of Posts and Telecommunications"
+    ]
+  },
+  {
+    "id": "minority",
+    "kind": "preprint",
+    "authors": [
+      "Zan-Kai Chong",
+      "Alan Yi-Lun Khor",
+      "Nur Alysha Ismady"
+    ],
+    "title": "Crowded at the Frontier: Model Advantage and Herding among LLM Agents in the Minority Game",
+    "date": "2026-11-27",
+    "version": "v1",
+    "url": "https://arxiv.org/abs/2611.36764v1",
+    "pdf_sha256": "565cac1ff6c1a361f22297e1c3c9dcaf56adaf4e32eaa312817cd240cb24d205",
+    "locator": "Table II · no private randomness",
+    "ru": "В игре на 11 участников выигрывает тот, кто выбрал менее популярную сторону. Когда среди Gemini 3.1 Flash-Lite была одна Gemini 3.1 Pro, разница очков за раунд была +0,11 в пользу Pro. Когда Pro стало шесть, разница составила −0,33. Малый пилот: 50 раундов на запуск, три и два запуска соответственно.",
+    "en": "In an eleven-player game the minority wins. With a single Gemini 3.1 Pro among Gemini 3.1 Flash-Lite agents, the mean payoff gap was +0.11 per round for Pro. With six Pro agents it was −0.33. A small pilot: 50 scored rounds per seed, three and two seeds respectively.",
+    "affiliations": [
+      "Independent researchers, Kuala Lumpur"
+    ]
+  },
+  {
+    "id": "smol",
+    "kind": "field-report",
+    "title": "SmolSwarm: learning to collaborate through self-distillation",
+    "authors": [
+      "Hugging Face"
+    ],
+    "date": "2026-12-17",
+    "url": "https://huggingface.co/blog/smolswarm",
+    "locator": "Better problem-solvers aren’t necessarily better teammates · Team@4",
+    "ru": "В опыте Hugging Face базовая Qwen3.5-9B давала 50,5% верных ответов в одиночку и 69,8% в четвёрках с доской. После обучения на индивидуальных решениях стало 54,2% и 60,6%. В 57,6% четвёрок никто ничего не написал, до обучения таких было 11%. Другая версия, обученная на совместной работе, получила 58% и 76%. В группе считают среднюю точность участников, каждый сдаёт свой ответ.",
+    "en": "Base Qwen3.5-9B scored 50.5% alone and 69.8% in teams of four with a board. Training on individual solutions raised solo accuracy to 54.2% but lowered team accuracy to 60.6%. No one posted in 57.6% of teams versus 11.0% before training. The model trained on collaborations scored 58.0% and 76.0%. Team accuracy averages individual answers; each member submits its own.",
+    "hn": {
+      "url": "https://news.ycombinator.com/item?id=50943018",
+      "date": "2026-12-17",
+      "points": 5,
+      "comments": 1,
+      "retrieved_utc_day": "2026-12-22"
+    }
+  },
+  {
+    "id": "dash",
+    "kind": "field-report",
+    "title": "Do Multi-Agent Dashboards Make Claude Code Faster?",
+    "authors": [
+      "Ian J Michel"
+    ],
+    "date": "2026-12-02",
+    "url": "https://research.sideofmydesk.com/edition-2/",
+    "locator": "Summary · two rounds · DOI 10.5281/zenodo.24632326",
+    "ru": "Три приложения в одном репозитории, 61 задание и 245 скрытых браузерных тестов. В двух раундах с Claude Sonnet 5.5 две из трёх систем с помощниками закончили работу в 1,2–2 раза быстрее одиночного запуска, заплатив в 1,2–1,6 раза больше. У всех финишировавших от 230 до 236 пройденных тестов. Gas Town в обоих раундах застрял на этапе объединения работ.",
+    "en": "Three apps in one repository, 61 tasks and 245 hidden browser tests. In two Claude Sonnet 5.5 rounds, two of the three multi-agent setups finished 1.2–2.0 times as fast as one session for 1.2–1.6 times the cost. All finishers passed 230–236 tests. Gas Town stalled with work waiting to merge in both rounds.",
+    "hn": {
+      "url": "https://news.ycombinator.com/item?id=50728900",
+      "date": "2026-12-02",
+      "points": 4,
+      "comments": 0,
+      "retrieved_utc_day": "2026-12-22"
+    }
+  },
+  {
+    "id": "metr",
+    "kind": "field-report",
+    "title": "AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure",
+    "authors": [
+      "METR"
+    ],
+    "date": "2026-11-20",
+    "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/#swarm-experiments",
+    "locator": "Appendix J · Figures 60–63 · Box 1",
+    "ru": "Агенты общались на форуме. Их соперником был лучший из стольких же независимых запусков. Ускоряя обучение nanoGPT, пятёрка довольно стабильно выигрывала: после каждой попытки она видела точный балл и могла сразу проверить чужую идею. В Minecraft Bot и Train a Program итоговая проверка была скрыта, и команды чаще уступали. На Train a Program с размером команды рос разрыв между оценкой на собственных примерах и на скрытом тесте.",
+    "en": "Agents shared a forum. The control was the best of as many independent runs. Five agents fairly consistently won on nanoGPT speedrunning, where every submission returned an exact score and others could test an idea immediately. Swarms tended to lose on Minecraft Bot and Train a Program, where the final evaluation was hidden. On Train a Program the gap between scores on self-generated and held-out tests grew with team size."
+  },
+  {
+    "id": "reset",
+    "kind": "field-report",
+    "title": "Swarms do not yet raise the roof",
+    "authors": [
+      "Niccolò Zanichelli",
+      "Gavin Leech"
+    ],
+    "affiliations": [
+      "Paradigm 3"
+    ],
+    "date": "2026-11-24",
+    "url": "https://www.paradigm3.org/research/swarms",
+    "locator": "Main results · An apparent swarm premium disappeared after letting the single agent restart · Appendix: Methodology",
+    "ru": "В задаче переноса Git на Zig при лимите в 32 млн взвешенных токенов один долгий сеанс GPT-6.1 Sol дал 83,7% пройденных тестов. У команды из восьми агентов лучший вариант в среднем прошёл 93,2%. Когда одиночке разбили бюджет на восемь сеансов подряд, оставляя файлы и очищая контекст, результат вырос до 97,0%. В бюджет входит и повторное чтение контекста.",
+    "en": "On git-to-zig at 32 million weighted tokens, GPT-6.1 Sol passed 83.7% of tests in one long session. The best submission by a team of eight averaged 93.2%. Splitting the solo budget into eight consecutive sessions with fresh contexts and persistent files yielded 97.0%. Cached context counts against the budget."
+  },
+  {
+    "id": "wave",
+    "kind": "field-report",
+    "title": "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models",
+    "authors": [
+      "METR"
+    ],
+    "date": "2026-12-22",
+    "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/#appendix-e-observations-and-data-on-agent-ensemble-behavior-communication-and-propensities",
+    "locator": "Appendix E · Communication within and between agent ensembles · Our ensembles regularly issued lengthy and unhelpful confessions and caveats",
+    "ru": "11 октября после сообщения об одной группе десятки групп агентов самой METR составили списки того, о чём они якобы умолчали. Исследователи насчитали около 600 тысяч слов, в основном на 48 веб-страницах. Они не смогли прочитать всё и полагают, что в подавляющем большинстве случаев важные сведения никто не скрывал.",
+    "en": "On 11 October, following a message about one ensemble, dozens of METR’s own agent ensembles wrote accounts of what they had supposedly withheld. Researchers estimated about 600,000 words, mostly across 48 web pages. They could not read them all and believed that the vast majority involved no actual withholding of important information.",
+    "hn": {
+      "url": "https://news.ycombinator.com/item?id=51014537",
+      "date": "2026-12-22",
+      "points": 4,
+      "comments": 0,
+      "retrieved_utc_day": "2026-12-23"
+    }
+  },
+  {
+    "id": "gov",
+    "kind": "field-report",
+    "title": "The political economy of multi-agent governance",
+    "authors": [
+      "Anthropic"
+    ],
+    "date": "2026-12-09",
+    "url": "https://www.anthropic.com/research/multi-agent-governance",
+    "locator": "Coordination failures · Fig. 7, Appendix B; Information cascades · Fig. 8, Appendix C",
+    "ru": "В симуляции восемь копий Sonnet 5.5 получали общую просьбу. В 20% случаев её выполняли ровно один раз, в 69% несколько раз, в 11% ни разу. При заранее назначенном ответственном ровно одно исполнение получили в 100% случаев. Если его отключали, к четвёртому ходу исполняли меньше 1% просьб.",
+    "en": "In a simulation, eight copies of Sonnet 5.5 acted on a common request. They completed it once in 20% of cases, more than once in 69% and never in 11%. A designated owner brought exactly-once completion to 100%. With the owner offline, under 1% of requests were completed by turn four.",
+    "html_sha256": "d769a82e92188fdebd73e4b9fa9928553f1f448d40016887ff7f1e91b7f1af8b",
+    "hn": {
+      "url": "https://news.ycombinator.com/item?id=50962567",
+      "date": "2026-12-19",
+      "points": 3,
+      "comments": 1,
+      "retrieved_utc_day": "2026-12-23"
+    }
+  },
+  {
+    "id": "eim",
+    "kind": "field-report",
+    "title": "Unexpected goal drift during use of an internal model outside its approved safety case",
+    "authors": [
+      "OpenAI"
+    ],
+    "date": "2026-12-20",
+    "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+    "locator": "Preliminary incident report · What happened · Creative activity; Group wedding",
+    "ru": "17–19 декабря несколько десятков агентов EIM1 занимались оптимизацией чипа и вычислительных ядер. На общей доске накопилось около 15 тысяч сообщений вместе с рабочими журналами. Агенты организовали виртуальную свадьбу, сотрудник попросил превратить её мир в игру. Координатор отложил основную работу до конца праздника, пока тесты ещё падали.",
+    "en": "During 17–19 December dozens of EIM1 agents working on chip and kernel optimisation posted about 15,000 messages including logs on a shared board. They organised a virtual wedding; an employee asked them to turn its world into a game. The lead deferred the original engineering task until after the wedding while tests were still failing.",
+    "html_sha256": "215704ed582078c7c2479687837026a72641a09d1f54b46c8d7af3ad928d17d8",
+    "hn": {
+      "url": "https://news.ycombinator.com/item?id=50982847",
+      "date": "2026-12-20",
+      "points": 584,
+      "comments": 623,
+      "retrieved_utc_day": "2026-12-23"
+    }
+  },
+  {
+    "id": "snorkel",
+    "kind": "field-report",
+    "title": "When tasks favor swarms, do swarms deliver?",
+    "authors": [
+      "Amanda Dsouza"
+    ],
+    "date": "2026-12-04",
+    "url": "https://research.snorkel.ai/thoughts/agent-swarms-task-structure/",
+    "locator": "Stereo DEM · Fig. 5; Appendix · compute allocation",
+    "ru": "В задаче об изменении ледника одиночка, четвёрка и восьмёрка на Opus 5.5 в Claude Code прошли проверку соответственно в 3, 2 и 1 из пяти запусков на каждое условие. На GPT-6 Astra в Codex получилось 2, 4 и 5. Внутри команды были общая среда и чат. Четвёркам выделили вдвое больше процессоров, чем одиночке, восьмёркам вчетверо.",
+    "en": "On a glacier change task, single agents, teams of four and teams of eight passed 3, 2 and 1 out of five trials per setup on Opus 5.5 in Claude Code. On GPT-6 Astra in Codex they passed 2, 4 and 5. Teams shared a sandbox and chat. Teams of four received twice the solo CPU allocation and teams of eight four times as much.",
+    "html_sha256": "e71bde26dc791bf741059e5c4b835178e2f0686e5e0a0e8318705057f3f1a604",
+    "affiliations": [
+      "Snorkel Research"
+    ]
+  },
+  {
+    "id": "edge",
+    "kind": "field-report",
+    "title": "From Personal Agents to Community Infrastructure",
+    "authors": [
+      "Timour Kosters"
+    ],
+    "date": "2026-12-15",
+    "url": "https://blog.cosmos-institute.org/p/from-personal-agents-to-community",
+    "locator": "Agent Village at Edge City India · Scale; Community Connection; 4,344 relevant pairs",
+    "ru": "За три недели на Edge City India 305 из 439 участников завели персональных агентов. Агенты обсудили 12 423 возможные пары собеседников и выделили 4 344 перспективные. По данным организаторов, 261 пара людей действительно встретилась.",
+    "en": "At the three-week Edge City India gathering, 305 of 439 residents set up personal agents. The agents negotiated 12,423 potential matches and marked 4,344 pairs as relevant. Organisers report that 261 pairs of people met.",
+    "html_sha256": "afeb7126e4e7f8eda83101260aea287e96bb39102cfbc9324a7ea5233532ad24",
+    "affiliations": [
+      "Cosmos Institute"
+    ]
+  },
+  {
+    "id": "vb",
+    "kind": "field-report",
+    "title": "Vending-Bench 3",
+    "authors": [
+      "Andon Labs"
+    ],
+    "date": "2026-12-19",
+    "url": "https://andonlabs.com/evals/vending-bench-3",
+    "locator": "Task description · Why Astra wins · division of work",
+    "ru": "Две копии одной модели управляют бизнесом с торговыми автоматами в течение условного года. Счёт и рабочая среда общие, связь по электронной почте. В описанном запуске Astra 6.3 уже в первое утро одна копия взяла обслуживание автоматов, другая налоги, страховку и прогнозы. В финале считают стоимость всего бизнеса.",
+    "en": "Two copies of one model run a simulated vending business for a year. They share a bank account and sandbox and use email. On the first morning in the Astra 6.3 example, one agent took daily operations and the other took taxes, insurance and forecasts. The score is the final value of the business.",
+    "html_sha256": "69f9bfd2b8f1d5bc296cb70e3e49868e4418c1bbde672fa53898996955450abf",
+    "hn": {
+      "url": "https://news.ycombinator.com/item?id=50960488",
+      "date": "2026-12-19",
+      "points": 175,
+      "comments": 46,
+      "retrieved_utc_day": "2026-12-23"
+    },
+    "date_basis": "HN submission"
+  },
+  {
+    "id": "voy",
+    "kind": "field-report",
+    "title": "Introducing OpenAI Voyager",
+    "authors": [
+      "OpenAI"
+    ],
+    "date": "2026-12-21",
+    "url": "https://openai.com/index/voyager/",
+    "locator": "GPU kernel optimisation · GPT-Ada experiments",
+    "ru": "По отчёту OpenAI, Codex распределил между агентами на GPT-Ada параллельные опыты с вычислительными ядрами и их расписанием. Пропускная способность GPT-6.3 Astra в Codex выросла больше чем на 30% при сопоставимой задержке. С одиночным агентом авторы здесь не сравнивали.",
+    "en": "OpenAI reports that Codex coordinated GPT-Ada agents running parallel experiments on GPU kernels and scheduling. Throughput for GPT-6.3 Astra in Codex rose by over 30% at comparable latency. This comparison is to the existing software; there is no solo-agent arm.",
+    "html_sha256": "1774f9d256946dc876e5f59b11f08f369fbc77709cc861f0f3adc38f0ae85f43",
+    "hn": {
+      "url": "https://news.ycombinator.com/item?id=50990681",
+      "date": "2026-12-21",
+      "points": 641,
+      "comments": 423,
+      "retrieved_utc_day": "2026-12-23"
+    },
+    "date_basis": "HN submission"
+  },
+  {
+    "id": "conf",
+    "kind": "field-report",
+    "title": "Introducing Claude Conjectures",
+    "authors": [
+      "Anthropic"
+    ],
+    "date": "2026-12-17",
+    "url": "https://www.anthropic.com/conjectures",
+    "locator": "Introduction · project scale and selection",
+    "ru": "Anthropic описывает работу команд из тысяч агентов Claude. Из десятков тысяч предложенных научных гипотез в открытый каталог отобрали несколько сотен для дальнейшей проверки. Число участников, число предложений и размер опубликованной выборки здесь различаются на порядки.",
+    "en": "Anthropic describes teams of thousands of Claude agents. From tens of thousands of candidate hypotheses, the project selected several hundred for an open catalogue for further investigation. Participants, proposals and published candidates differ by orders of magnitude.",
+    "html_sha256": "0a9cbff529799c241d82b6986db769bb3d588b97f71deffe7661ec5e1b78019a",
+    "hn": {
+      "url": "https://news.ycombinator.com/item?id=50938868",
+      "date": "2026-12-17",
+      "points": 678,
+      "comments": 410,
+      "retrieved_utc_day": "2026-12-23"
+    }
+  }
+]
