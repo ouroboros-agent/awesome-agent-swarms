@@ -136,8 +136,8 @@ def teaser(kind, f):
     a quarter of a second. 11-15.5 s: the reader scrolls on: "delivered is not read", then the pull-out from six agents
     to 1,024. 15.5-24 s: the same 1,024 dots re-form into the scale of real swarms (scrolling on), then the page is
     jumped to three more parts: the Agensh curve, a self-spreading idea, the map of the sources."""
-    H, hx, st = f["H"], f["hx"], f["step"]
-    b = Board()
+    H, hx, st = f["H"], f["heroTop"] + f["hx"], f["step"]
+    b = Board().jump(f["heroTop"])    # the animation tour starts at the diagram, after the research entry
     for m in range(4):
         b.speed(2.0).hold(SCHEME_END[m] / 2.0, f"scheme {m + 1}")
         if m < 3:
@@ -169,11 +169,11 @@ def tour(kind, f):
     step just before, it lands at the step's top, where the previous card has left the window.
 
     Each `shows` line is a promise checked against the frames taken (run): at least a fifth of a second of every part."""
-    H, hx, st, at = f["H"], f["hx"], f["step"], f["arrive"]
+    H, hx, st, at = f["H"], f["heroTop"] + f["hx"], f["step"], f["arrive"]
     order = [k for k, _, _ in f["steps"]]
     tab = lambda m: f"document.querySelectorAll('.tab')[{m}].click()"
-    top = (0, hx + 0.03 * H)                  # the first screen before its text starts to leave
-    b = Board()
+    top = (f["heroTop"], hx + 0.03 * H)                  # the first screen before its text starts to leave
+    b = Board().jump(f["heroTop"])    # the animation tour starts at the diagram, after the research entry
     b.still_at_end = True
     b.lead = 1.05
     # the first screen: four ways for a finding to reach the others
@@ -258,6 +258,7 @@ def run(a):
     with sync_playwright() as p:
         b, ctx, pg, problems = stage.open_page(p, engine, page, w, h, dpr, phone=phone)
         f = stage.page_facts(pg)
+        pg.evaluate("scrollTo(0, %s)" % f["heroTop"])
         bd = BOARDS[a.board](a.kind, f)
         if bd.lead:
             pg.evaluate(f"__vc.run({round(bd.lead * 60)})")
@@ -318,7 +319,7 @@ def run(a):
         page_s = rows[-1][1] - (log[i0 - 1][1] if i0 else clock0)
         shots.append(dict(label=label, start_s=round(i0 / a.fps, 3), end_s=round(i1 / a.fps, 3), frames=i1 - i0, page_s=round(page_s, 2),
                           page_speed=round(page_s / ((i1 - i0) / a.fps), 2), scroll_y=[rows[0][2], rows[-1][2]],
-                          scheme_tabs=sorted({r[3] + 1 for r in rows if r[2] < f["hx"] + 0.03 * f["H"] + 1}), steps=sorted({r[4] for r in rows if r[4]})))
+                          scheme_tabs=sorted({r[3] + 1 for r in rows if f["heroTop"] <= r[2] < f["heroTop"] + f["hx"] + 0.03 * f["H"] + 1}), steps=sorted({r[4] for r in rows if r[4]})))
 
     def seen(r, need):
         return (("tab" not in need or r[3] == need["tab"]) and ("step" not in need or r[4] == need["step"])
@@ -332,7 +333,7 @@ def run(a):
     if missing:
         raise SystemExit(f"{name}: the storyboard promises parts of the page that the frames do not show for a fifth of a second: {missing}")
     probe, sha = encode(master, final, a.fps, a.crf)
-    schemes = sorted({r[3] + 1 for r in log if r[2] < f["hx"] + 0.03 * f["H"] + 1})
+    schemes = sorted({r[3] + 1 for r in log if f["heroTop"] <= r[2] < f["heroTop"] + f["hx"] + 0.03 * f["H"] + 1})
     steps = []
     for r in log:
         if r[4] and (not steps or steps[-1] != r[4]):

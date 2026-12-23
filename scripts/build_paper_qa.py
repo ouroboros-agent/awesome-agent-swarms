@@ -59,12 +59,20 @@ def main():
         'at_least_10_100_1000_10000':[sum(1 for v in sim if v>=t) for t in (10,100,1000,10000)]}
     # Catalogue and map counts quoted in Section 2 (repository data; absent from a paper-only checkout).
     catalogue=None
-    base=ROOT/'updates/2026-10-19/catalogue.json'; added=ROOT/'updates/2026-11-12/map-catalogue.json'
-    if base.exists() and added.exists():
-        works=json.loads(base.read_text())['works'];mapc=json.loads(added.read_text())
-        merged={m['record'] for m in mapc['map']['merged']};allrecs=works+mapc['added']
+    base=ROOT/'updates/2026-10-19/catalogue.json'; added=ROOT/'updates/2026-11-12/map-catalogue.json'; later=ROOT/'updates/2026-11-17/additions.json'
+    if base.exists() and added.exists() and later.exists():
+        works=json.loads(base.read_text())['works'];mapc=json.loads(added.read_text());late=json.loads(later.read_text())['added']
+        merged={m['record'] for m in mapc['map']['merged']};allrecs=works+mapc['added']+late
         catalogue={'records':len(allrecs),'distinct_primary_sources':len({r['urls']['primary'] for r in allrecs if r['id'] not in merged}),
-            'added_19_october':len(json.loads(base.read_text())['added_ids']),'added_12_november':len(mapc['added'])}
+            'added_19_october':len(json.loads(base.read_text())['added_ids']),'added_12_november':len(mapc['added']),'added_17_november':len(late)}
+    # Counts of the scale screening quoted in Section 3 (repository data; absent from a paper-only checkout).
+    scale=None
+    summary=ROOT/'data/scale-2026-11-summary.json'
+    if summary.exists():
+        sm=json.loads(summary.read_text());t,so=sm['team'],sm['society'];oc,ok_=sm['outcomes'],sm['other_kinds']
+        scale={'records':sm['records'],'comparable':oc['C'],'teams':t['n'],'team_median':t['median'],'teams_at_10_100_1000':[t['at'][k]['sure'] for k in ('10','100','1000')],
+            'teams_at_1000_exact_approximate':[t['at']['1000']['exact'],t['at']['1000']['approximate']],'populations':so['n'],'population_median':so['median'],
+            'other_unit':oc['O'],'no_number_in_what_was_read':oc['X'],'not_read_beyond_row_or_abstract':oc['U'],'outside_the_count':oc['E'],'other_kinds':ok_}
     vendor=json.loads((PAPER/'vendor/upstream.json').read_text())
     vendor_bad=[name for name,data in vendor['files'].items() if sha(PAPER/'vendor'/name)!=data['sha256']]
     out_of_page=[]
@@ -103,7 +111,18 @@ def main():
         'no_overflow_or_citation_warnings':all(v==0 for k,v in warning_counts.items() if k!='underfull_boxes'),
         'dated_cohort_statistics_match_text':cohort['records_with_reported_simultaneous_population']==99 and cohort['median_reported_population']==7 and cohort['at_least_10_100_1000_10000']==[42,15,7,4],
         'bibliography_keys_unique_across_files':len(bib_keys)==len(keys),
-        'catalogue_counts_match_text':catalogue is None or (catalogue['records']==314 and catalogue['distinct_primary_sources']==306)}
+        'catalogue_counts_match_text':catalogue is None or (catalogue['records']==337 and catalogue['distinct_primary_sources']==329 and '337 records' in ' '.join(text.split()) and '329 distinct' in ' '.join(text.split()))}
+    if scale is not None:
+        # the two columns interleave in the layout text, so the sentences are read from the text in reading order
+        flat=' '.join(run(['pdftotext',str(pdf),'-']).split()).replace('- ','')
+        said=[f"all {scale['records']} records",f"stated in {scale['comparable']} records",f"{scale['teams']} are teams",f"{scale['teams_at_10_100_1000'][0]} have at least ten agents",
+            f"{scale['teams_at_10_100_1000'][1]} at least 100",f"The other {scale['populations']} are populations",f"{scale['population_median'][0]} with every bound at its lower end",
+            f"{scale['population_median'][1]} with every bound at its upper end",f"In {scale['other_unit']} further records",f"{scale['not_read_beyond_row_or_abstract']} were read no further",
+            f"{scale['outside_the_count']} lie outside the count"]+[f"({scale['other_kinds'][k]}" for k in ('solo','parallel','surrogate','nodes','cumulative','platform','cap','unsized')]
+        missing=[x for x in said if x.replace('- ','') not in flat]
+        checks['scale_screening_counts_match_text']=(not missing and scale['team_median']==[9,9] and scale['teams_at_10_100_1000'][2]==5 and scale['teams_at_1000_exact_approximate']==[3,2]
+            and scale['no_number_in_what_was_read']==17 and 'five at least 1,000' in flat and 'Seventeen records state no number' in flat and 'median size is nine agents' in flat)
+        scale['phrases_missing_from_pdf_text']=missing
     report={'generated_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
         'pdf':{'path':'paper/swarm-dynamics.pdf','sha256':sha(pdf),'bytes':pdf.stat().st_size,'pages':pages},
         'main_pages':f'1–{refs-1}','bibliography_pages':f'{refs}–{labels["app:evidence"]-1}',
@@ -111,9 +130,10 @@ def main():
         'bibliography_entries':len(keys),'bibliography_files':{f.name:len(re.findall(r'@\w+\{',f.read_text())) for f in bib_files},'cited_keys':len(cites),'missing_keys':sorted(cites-keys),
         'manual_evidence_records':len(records),'administrative_inventory_records':len(inventory),
         'preserved_logical_figures':len(rights['figures']),'original_vector_diagrams':len(rights['original_report_diagrams']),
-        'november_edition_figures':len(refresh),'dated_cohort_3_october':cohort,'catalogue':catalogue or 'repository data not present',
+        'figures_added_since_october':len(refresh),'dated_cohort_3_october':cohort,'catalogue':catalogue or 'repository data not present',
+        'scale_screening_17_november':scale or 'repository data not present',
         'checks':checks,'figure_hash_failures':failures,'vendor_hash_failures':vendor_bad,'out_of_page_text':out_of_page,
-        'visual_check':'Recorded separately in visual-review.md; automated checks do not establish visual readability.'}
+        'visual_check':'Not recorded in this file. Automated checks do not establish visual readability; reading the rendered pages is a separate step of each release.'}
     (QA/'verification.json').write_text(json.dumps(report,indent=2)+'\n')
     if args.render:
         from PIL import Image, ImageDraw

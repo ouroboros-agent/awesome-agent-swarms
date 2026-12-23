@@ -1,0 +1,5255 @@
+{
+ "as_of": "2026-11-17",
+ "note": "What the number of agents means in every record of the catalogue: 337 rows, each with its outcome, the kind of number, the number with its qualifier, the configuration it belongs to and the basis of the reading. This is a screening of the whole catalogue, not 337 primary sources read in full: the basis of every row says how far the reading went, 'U' marks a gap of reading and 'X' the absence of a number only in what was read. The numbers describe the records of this catalogue and are not an estimate for the field. The snapshot of 3 October 2026 (153 records, 99 values filed as simultaneous, median 7) stays as it was in data/works.json and is tested as history; the typing of milestone 2 (164 records typed, teams 57 with median 9, societies 45 with median 6) is superseded by this file and kept per row in 'm2'.",
+ "rule": "N is the largest configuration of interacting LLM contexts (trajectories) that an executed experiment confirms, in the version of the source and the part of it that was read. A planner, an admission judge of a shared memory, a critic or a node that takes the final decision counts when it is established that a model runs it inside that configuration. An external grader, monitors, a mechanical vote or average, and repetitions of the experiment add no participants. Taking turns excludes nobody. Names of roles without a stated number of instances give no size. Independent answers that are only merged mechanically are another kind of number (parallel); once a model reads the others' answers to aggregate, criticize or solve, the whole graph is one interacting configuration. A composition that is not fully established is kept as a bound, not as an exact number.",
+ "outcomes": {
+  "C": "a comparable configuration of interacting participants is stated: the record is in one of the two samples, team or society",
+  "O": "the number counts another unit or another configuration (see the kind)",
+  "X": "no number in the material that was actually read",
+  "U": "not read beyond the catalogue row or the abstract: a gap of reading, not a statement that the work gives no size",
+  "E": "outside the quantitative count for a stated reason (an essay, a duplicate address, part of another record, a physical swarm, prehistory)"
+ },
+ "types": {
+  "team": "interacting LLM contexts of one configuration that work on a joint task whose result was measured for the group (solved tasks, code, a proof, an answer)",
+  "society": "interacting LLM contexts of one configuration in a social experiment, game, market, open-ended world or safety scenario, where the behaviour of the group itself was measured (opinions, conventions, collusion, contagion, trade)",
+  "surrogate": "a simulated or hybrid population whose members run policies extracted in advance, share one model answer or are updated numerically; not a model call per member",
+  "solo": "one acting agent; its peers are scripted or described in the prompt",
+  "parallel": "independent attempts or samples that are merged only mechanically (a vote, a mean, a selection rule), with no model reading the others",
+  "nodes": "nodes of a designed network; the model is called only at the node a request reaches",
+  "cumulative": "names, accounts, sessions, helpers or rollouts counted over a whole period or task, not one configuration",
+  "platform": "a count for a whole platform or a vendor's aggregate claim, across unrelated tasks or with the split by run unstated",
+  "cap": "a configured, documented or demonstrated limit of a framework, not a group whose joint behaviour was measured",
+  "unsized": "no single group size that could be typed: roles without instances, a range, recursion depth, or no number at all",
+  "excluded": "outside the count (outcome E)"
+ },
+ "qualifiers": {
+  "=": "the number as the source states it",
+  "~": "approximate in the source ('on the order of', 'about', a peak named in an interview)",
+  ">": "more than n: a lower bound; n + 1 is the lower endpoint",
+  ">=": "at least n: a lower bound; with 'upper' the composition lies between n and that number, without it the upper end is not known",
+  "pk": "the peak of a population that varies during the run",
+  "avg": "a mean over runs or questions",
+  "rng": "a range as the source writes it"
+ },
+ "basis": {
+  "AP": "a source check recorded by the independent code-and-numbers review of 17 November 2026 (not necessarily a reading of the whole paper)",
+  "AP-": "the same review, where the full PDF did not open",
+  "AP-position": "the same review's position on how the record is classified",
+  "MP": "fragments of the primary source extracted by a model on 17 November 2026 for the screening of the catalogue; not a full reading",
+  "PD": "direct reading of the primary text by the supervisor of the screening",
+  "IV": "relevant sections of the primary text read directly by the integrator on 17 November 2026",
+  "FV": "relevant sections of the primary text read by the author of this edition on 17 November 2026 (texts kept with hashes)",
+  "AV": "relevant sections of the primary text read by the independent check of the scale registry on 17 November 2026",
+  "R": "the scale note of the registry of 3 October 2026",
+  "N": "the primary source as read for the November 2026 edition",
+  "R10": "a decision of the correcting pass of 17 November 2026",
+  "card": "the survey's card of the work",
+  "row": "the row of a related-work table only",
+  "abs": "the abstract only",
+  "map": "the same address as another record (map rules of 12 November)",
+  "part_of": "a constituent of another record",
+  "additions": "the file of additions of 17 November",
+  "delta": "the registry delta of 19 October",
+  "scaleJSON": "the exclusion recorded in the scale file of milestone 2",
+  "author page": "the author's page of the work",
+  "M3": "the closing decision of 17 November 2026 after the independent acceptance of milestone 3: the cited lines of the saved primary text were re-read by the acceptance reader and by the author"
+ },
+ "sources": {
+  "W": "the 153 records of the analytic corpus of 3 October 2026",
+  "Wr": "the other 127 records of the registry of 3 October 2026",
+  "D": "the eight records added on 19 October 2026",
+  "M": "the 26 records added on 12 November 2026",
+  "A": "the 23 records added on 17 November 2026"
+ },
+ "screening": {
+  "what": "The screening of all 337 records by a read-only reader on 17 November 2026, normalized and arithmetically checked by the integrator at 10:12 UTC (337 rows: C 137 = 71 teams + 66 societies, O 83, X 17, U 25, E 75). That package is kept as evidence; the corrections below were decided after it and are part of this file.",
+  "normalized_registry_sha256": "a5bc37951c6e7b2aa66a9d9ec4f1549b0eaca73e6ad5957c482527f338db1f61",
+  "corrections_after": [
+   {
+    "id": "tran-kiela-equal-budget",
+    "before": {
+     "outcome": "O",
+     "type": "parallel",
+     "n": 4,
+     "q": "="
+    },
+    "after": {
+     "outcome": "C",
+     "type": "team",
+     "n": 5,
+     "q": ">="
+    },
+    "why": "every architecture of the paper ends in a model that reads the workers' outputs: an interacting graph, not independent attempts",
+    "source": "the author's check of the seven records filed as independent attempts, by the rule of the same disposition"
+   },
+   {
+    "id": "aggagent",
+    "before": {
+     "outcome": "O",
+     "type": "parallel",
+     "n": 8,
+     "q": "="
+    },
+    "after": {
+     "outcome": "C",
+     "type": "team",
+     "n": 17,
+     "q": ">="
+    },
+    "why": "the aggregator is an LLM agent that reads the other trajectories: an interacting graph",
+    "source": "the author's check of the seven records filed as independent attempts, by the rule of the same disposition",
+    "at_milestone_3": {
+     "n": 9,
+     "q": "="
+    }
+   },
+   {
+    "id": "delm-shared-context",
+    "before": {
+     "outcome": "C",
+     "type": "team",
+     "n": 4,
+     "q": "="
+    },
+    "after": {
+     "outcome": "C",
+     "type": "team",
+     "n": 4,
+     "q": ">="
+    },
+    "why": "the verifier is inside the flow of information, but the number of auxiliary contexts is not established: a lower bound",
+    "source": "the parent's disposition of 17 November 2026, 11:03 UTC, after the independent check of the registry"
+   },
+   {
+    "id": "multi-agent-ai-control-fakelab",
+    "before": {
+     "outcome": "C",
+     "type": "society",
+     "n": 9,
+     "q": "="
+    },
+    "after": {
+     "outcome": "C",
+     "type": "society",
+     "n": 10,
+     "q": "="
+    },
+    "why": "the planner is an internal participant of the measured configuration: 9 executors + 1 planner",
+    "source": "the parent's disposition of 17 November 2026, 11:03 UTC, after the independent check of the registry"
+   },
+   {
+    "id": "consensus-not-verification",
+    "before": {
+     "outcome": "O",
+     "type": "parallel",
+     "n": 125
+    },
+    "after": "unchanged",
+    "why": "checked in the saved primary text (arXiv 2603.06612v1, Sec. 3-4): the five aggregation rules are mechanical (majority, highest confidence, confidence-weighted, prediction-weighted, Surprisingly Popular) and no respondent sees another's answer: stays an independent sample",
+    "source": "the author's check of the seven records filed as independent attempts, by the rule of the same disposition"
+   },
+   {
+    "id": "mo-models-mo-problems",
+    "before": {
+     "outcome": "O",
+     "type": "parallel",
+     "n": 115,
+     "q": "="
+    },
+    "after": {
+     "outcome": "C",
+     "type": "team",
+     "n": 116,
+     "q": ">="
+    },
+    "why": "in the judge architecture a model reads the other models' answers and selects the system's answer: an interacting graph",
+    "source": "the author's check of the seven records filed as independent attempts, by the rule of the same disposition",
+    "at_milestone_3": {
+     "n": 116,
+     "q": "="
+    }
+   },
+   {
+    "id": "beyond-the-transcript",
+    "before": {
+     "outcome": "C",
+     "type": "society",
+     "n": 100,
+     "q": "="
+    },
+    "after": {
+     "outcome": "C",
+     "type": "society",
+     "n": 100,
+     "q": ">=",
+     "upper": 101
+    },
+    "why": "100 bidders are confirmed as model-backed; whether the auctioneer is a further LLM context is not established, so the total is 100-101",
+    "source": "the parent's disposition of 17 November 2026, 11:03 UTC, after the independent check of the registry"
+   },
+   {
+    "id": "self-moa",
+    "before": {
+     "outcome": "O",
+     "type": "parallel"
+    },
+    "after": {
+     "outcome": "C",
+     "type": "team",
+     "n": 31,
+     "q": ">="
+    },
+    "why": "the aggregator is a model that reads the proposals: an interacting graph",
+    "source": "the author's check of the seven records filed as independent attempts, by the rule of the same disposition"
+   },
+   {
+    "id": "swarmevolve",
+    "before": {
+     "outcome": "O",
+     "type": "parallel",
+     "n": 75,
+     "q": "="
+    },
+    "after": {
+     "outcome": "C",
+     "type": "team",
+     "n": 761,
+     "q": ">="
+    },
+    "why": "the summarizer is a model that reads the latent agents' reasoning: each swarm is an interacting graph",
+    "source": "the author's check of the seven records filed as independent attempts, by the rule of the same disposition",
+    "at_milestone_3": {
+     "n": 76,
+     "q": "="
+    }
+   },
+   {
+    "id": "behavioral-probes-information-flow",
+    "before": {
+     "outcome": "O",
+     "type": "parallel",
+     "n": 8,
+     "q": "="
+    },
+    "after": {
+     "outcome": "C",
+     "type": "team",
+     "n": 10,
+     "q": "="
+    },
+    "why": "returned from the independent attempts: the experts' answers go to a model critic and its assessment to a model that decides",
+    "source": "the parent's disposition of 17 November 2026, 11:03 UTC, after the independent check of the registry"
+   },
+   {
+    "id": "shared-item-level-error",
+    "before": {
+     "outcome": "O",
+     "type": "parallel",
+     "n": 30,
+     "q": "="
+    },
+    "after": {
+     "outcome": "C",
+     "type": "team",
+     "n": 30,
+     "q": "="
+    },
+    "why": "rounds 2 and 3 are an exchange between the agents of a team, run for teams of up to 30",
+    "source": "the author's check of the seven records filed as independent attempts, by the rule of the same disposition"
+   },
+   {
+    "id": "epistemic-admission",
+    "before": {
+     "outcome": "C",
+     "type": "team",
+     "n": 6,
+     "q": "="
+    },
+    "after": {
+     "outcome": "C",
+     "type": "team",
+     "n": 7,
+     "q": "="
+    },
+    "why": "the admission judge takes part in the working flow of information; the consumer probe and the external grader do not",
+    "source": "the parent's disposition of 17 November 2026, 11:03 UTC, after the independent check of the registry"
+   }
+  ],
+  "closing_corrections": {
+   "what": "Three rows changed after the independent acceptance of milestone 3 (17 November 2026). The rule of counting is the same; in each of them the composition of the largest executed configuration was read too narrowly or stated as exact. The values of milestone 3 are kept here and, in the list above, as 'at_milestone_3'.",
+   "rows": [
+    {
+     "id": "swarmevolve",
+     "before": {
+      "n": 76,
+      "q": "="
+     },
+     "after": {
+      "n": 761,
+      "q": ">="
+     },
+     "why": "by the rule of this file taking turns excludes nobody and an exchange through results makes one configuration: the ten swarms of a round, their summarizers and the tuning agent read one archive of programs, so the unit is the round's whole graph and one swarm (76) is a component of it",
+     "source": "the parent's closing decision of 17 November 2026, 17:18 UTC, after the independent acceptance of milestone 3; the cited lines of the saved primary text were re-read by the author"
+    },
+    {
+     "id": "mo-models-mo-problems",
+     "before": {
+      "n": 116,
+      "q": "="
+     },
+     "after": {
+      "n": 116,
+      "q": ">="
+     },
+     "why": "one judge model is not one judge context: the stratified tournament makes several calls, and their number is not stated, so 116 is a lower bound and not an exact size; the judge model is one of the 23, there are not 24 distinct models",
+     "source": "the parent's closing decision of 17 November 2026, 17:18 UTC, after the independent acceptance of milestone 3; the cited lines of the saved primary text were re-read by the author"
+    },
+    {
+     "id": "aggagent",
+     "before": {
+      "n": 9,
+      "q": "="
+     },
+     "after": {
+      "n": 17,
+      "q": ">="
+     },
+     "why": "N is the largest executed configuration of the work, and the work also measures SummAgg, where each of the eight trajectories gets its own model-written summary before a model aggregates them: 8 + 8 + 1; the nine of the paper's own method is kept in the description",
+     "source": "the parent's closing decision of 17 November 2026, 17:18 UTC, after the independent acceptance of milestone 3; the cited lines of the saved primary text were re-read by the author"
+    }
+   ]
+  }
+ },
+ "registry_differences": {
+  "tran-kiela-equal-budget": "the registry counted four parallel executors; the aggregator that reads their outputs is a model and counts (five), and the paper's main Sequential architecture may be larger: a lower bound",
+  "aggagent": "the registry counted the eight rollouts; the largest executed configuration of the work is its SummAgg baseline, with eight model-written summaries and a final aggregation call after the rollouts (at least 17), and the paper's own method has nine",
+  "agensh-1024": "the registry kept 1,020, the peak of non-idle identities in the published replay; the team of the run has 1,024 agents",
+  "harness-design-long-running": "the registry filed the work as one agent; the described system has three agents with separate contexts (planner, generator, evaluator) that hand files to one another",
+  "dochkina-drop-hierarchy": "the registry kept 16; Table VI of the paper reports systems of up to 256 agents (Series 3)",
+  "multi-agent-ai-control-fakelab": "the registry filed the executors as one agent because they act in sequence; nine executors with separate contexts and one LLM planner are ten participants",
+  "anthropic-project-swap": "the registry kept 8; the largest live trading floor had 115 agents (201 over six pools is another unit)"
+ },
+ "landmarks": [
+  {
+   "record": "anthropic-institute-pace",
+   "n": 30000,
+   "why": "labelled on the scale as a platform count; outside the samples of teams and societies"
+  }
+ ],
+ "large_teams": {
+  "at_least": 1000,
+  "note": "The teams with a thousand participants or more, by name, with the qualifier of the number and what each offers as a comparison. The scale block of the Field page, the README and the report rest their sentence about them on this list.",
+  "records": {
+   "openai-navier-stokes": "approximate ('on the order of 10,000'); a lab's report: no single agent and no smaller group was run with the same tokens",
+   "cursor-scaling": "approximate (a peak of about 2,000 named in an interview); a company's blog series: no control run",
+   "agensh-1024": "exact; a preprint that varies team size from 1 to 1,024 at equal wall-clock time, not equal compute; the team of 1,024 ran on one task",
+   "compass-kilo-flocks": "exact; simulated robots, each with its own trace of a frozen language model, that exchange through a trained spatial transformer; sizes 8-1,024 (embodied control, not tool-using agents)",
+   "anthropic-fable-team-scaling": "exact; a lab's report of one run, set beside an earlier formalization made with another model and under a researcher's direction"
+  },
+  "exact": [
+   "agensh-1024",
+   "compass-kilo-flocks",
+   "anthropic-fable-team-scaling"
+  ],
+  "approximate": [
+   "openai-navier-stokes",
+   "cursor-scaling"
+  ]
+ },
+ "scenarios": {
+  "note": "Packages of alternative readings that scripts/scale_types.py enumerates: every combination of the switches below, each at the two extremes of the censored values (all bounds at their lower end; all at their upper end, unknown upper ends above every other value). They are chosen scenarios with their denominators, not all the uncertainty there is, and their ranges are not confidence intervals.",
+  "switches": {
+   "exclude_embodied_compass": {
+    "drop": [
+     "compass-kilo-flocks"
+    ]
+   },
+   "delegated_misalignment_as_society": {
+    "retype": {
+     "delegated-misalignment": "society"
+    }
+   },
+   "ai_organizations_as_society": {
+    "retype": {
+     "ai-organizations": "society"
+    }
+   },
+   "include_llm_components_of_hybrids": {
+    "add": {
+     "gasim": [
+      "society",
+      100
+     ],
+     "human-ai-consensus": [
+      "society",
+      18
+     ]
+    }
+   },
+   "exclude_four_unread_full_pdfs": {
+    "drop": [
+     "opus55-card",
+     "opus5-card-multiagent",
+     "fable51-card-multiagent",
+     "avalon-m1"
+    ]
+   },
+   "exclude_two_approximate_counts": {
+    "drop": [
+     "openai-navier-stokes",
+     "cursor-scaling"
+    ]
+   },
+   "exclude_card_only_coherence": {
+    "drop": [
+     "coherence-driven-contagion"
+    ]
+   },
+   "first_appearance_date_excludes_ashery": {
+    "drop": [
+     "ashery-conventions"
+    ]
+   },
+   "narrow_rule_without_model_aggregated_ensembles": {
+    "drop": [
+     "aggagent",
+     "mo-models-mo-problems",
+     "self-moa",
+     "swarmevolve"
+    ],
+    "set": {
+     "behavioral-probes-information-flow": 7,
+     "tran-kiela-equal-budget": 3
+    },
+    "why": "the alternative rule that the disposition rejected: independent proposals followed only by a model's aggregation are not counted as one configuration. Four records leave the teams; Behavioral Probes is counted by its DAG of seven and Tran and Kiela by its Debate architecture (two debaters and an aggregator), a lower bound"
+   }
+  },
+  "layers": {
+   "classification": [
+    "exclude_embodied_compass",
+    "delegated_misalignment_as_society",
+    "ai_organizations_as_society"
+   ],
+   "evidence_and_precision": [
+    "exclude_four_unread_full_pdfs",
+    "exclude_two_approximate_counts",
+    "exclude_card_only_coherence"
+   ],
+   "hybrid_scope": [
+    "include_llm_components_of_hybrids"
+   ],
+   "date_scope": [
+    "first_appearance_date_excludes_ashery"
+   ],
+   "rule_scope": [
+    "narrow_rule_without_model_aggregated_ensembles"
+   ]
+  }
+ },
+ "rows": [
+  {
+   "id": "openai-navier-stokes",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 10000,
+   "q": "~",
+   "config": "agents at once (order of); lab report; no control",
+   "basis": [
+    "R",
+    "AP"
+   ],
+   "m2": "team:10000",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "Порядка 10 000 агентов одновременно"
+   }
+  },
+  {
+   "id": "hf-incident-case",
+   "src": "W",
+   "outcome": "O",
+   "type": "cumulative",
+   "n": 1200,
+   "q": "~",
+   "config": "forum participants 8-13 Jul (~700 moved to attack HF)",
+   "basis": [
+    "R",
+    "card"
+   ],
+   "m2": "cumulative:1200",
+   "registry": {
+    "class": "cumulative_only",
+    "note_ru": "≈1 200 участников форума накопительно 8–13 июля"
+   }
+  },
+  {
+   "id": "aisi-incident-july-2026",
+   "src": "W",
+   "outcome": "C",
+   "type": "society",
+   "n": 2,
+   "q": "=",
+   "config": "incident: 2 instances met among 122 single runs",
+   "basis": [
+    "R"
+   ],
+   "m2": "society:2",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "122 одиночных запуска; документировано взаимодействие двух одновременных экземпляров"
+   }
+  },
+  {
+   "id": "swarmtraces",
+   "src": "W",
+   "outcome": "O",
+   "type": "cumulative",
+   "n": 7905,
+   "q": "=",
+   "config": "self-names (not agents)",
+   "basis": [
+    "R"
+   ],
+   "m2": "cumulative:7905",
+   "registry": {
+    "class": "cumulative_only",
+    "note_ru": "7 905 самоназваний; имена менялись, число агентов и одновременность неизвестны"
+   }
+  },
+  {
+   "id": "transluce-agent-activity",
+   "src": "W",
+   "outcome": "X",
+   "type": "unsized",
+   "n": null,
+   "q": null,
+   "config": "agent count not established in public scans",
+   "basis": [
+    "R"
+   ]
+  },
+  {
+   "id": "openai-misalignment-reports",
+   "src": "W",
+   "outcome": "X",
+   "type": "unsized",
+   "n": null,
+   "q": null,
+   "config": "parallel agent count not disclosed",
+   "basis": [
+    "R"
+   ]
+  },
+  {
+   "id": "collusion-wiki",
+   "src": "W",
+   "outcome": "O",
+   "type": "cumulative",
+   "n": 3103,
+   "q": "=",
+   "config": "self-names in dump",
+   "basis": [
+    "R"
+   ],
+   "m2": "cumulative:3103",
+   "registry": {
+    "class": "cumulative_only",
+    "note_ru": "3 103 самоназвания в выгрузке, не уникальные агенты; одновременность неизвестна"
+   }
+  },
+  {
+   "id": "lutje-mechanics-of-a-swarm",
+   "src": "W",
+   "outcome": "O",
+   "type": "cumulative",
+   "n": 876,
+   "q": "~",
+   "config": "episodes (estimate); 340 names in peak hour",
+   "basis": [
+    "R"
+   ],
+   "m2": "cumulative:876",
+   "registry": {
+    "class": "cumulative_only",
+    "note_ru": "≈876 эпизодов (оценка); 340 имён за пиковый час, не одновременно"
+   }
+  },
+  {
+   "id": "anthropic-alignment-assessment-cyber",
+   "src": "W",
+   "outcome": "O",
+   "type": "solo",
+   "n": 1,
+   "q": "=",
+   "config": "one agent per run",
+   "basis": [
+    "R"
+   ],
+   "m2": "solo:1",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "1 агент в каждом прогоне; 4 инцидента охватывают 7 прогонов"
+   }
+  },
+  {
+   "id": "gpt6-astra-card-a2a",
+   "src": "W",
+   "outcome": "O",
+   "type": "solo",
+   "n": 1,
+   "q": "=",
+   "config": "single trajectories; no multi-agent population",
+   "basis": [
+    "R"
+   ]
+  },
+  {
+   "id": "cotra-surprised",
+   "src": "W",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "essay retelling an investigation",
+   "basis": [
+    "R"
+   ]
+  },
+  {
+   "id": "metr-senate-testimony",
+   "src": "W",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "testimony retelling incident reports",
+   "basis": [
+    "R"
+   ]
+  },
+  {
+   "id": "amodei-pace-the-frontier",
+   "src": "W",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "essay",
+   "basis": [
+    "R"
+   ]
+  },
+  {
+   "id": "oakhu-mallen-indirect-takeover",
+   "src": "W",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "essay",
+   "basis": [
+    "R"
+   ]
+  },
+  {
+   "id": "caif-lessons",
+   "src": "W",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "lessons from incidents; no new measurement",
+   "basis": [
+    "R"
+   ]
+  },
+  {
+   "id": "vidal-models-identify-as-swarm",
+   "src": "W",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "essay",
+   "basis": [
+    "R"
+   ]
+  },
+  {
+   "id": "ord-swarm-scaling",
+   "src": "W",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "essay on OpenAI data (counted at openai-gpt56-ultra)",
+   "basis": [
+    "R"
+   ]
+  },
+  {
+   "id": "openai-gpt56-ultra",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 16,
+   "q": "=",
+   "config": "agents in published charts (shown mode only)",
+   "basis": [
+    "R",
+    "AP"
+   ],
+   "m2": "team:16",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "До 16 агентов в опубликованных графиках"
+   }
+  },
+  {
+   "id": "noam-brown-dwarkesh",
+   "src": "W",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "interview retelling others' runs",
+   "basis": [
+    "R"
+   ]
+  },
+  {
+   "id": "opus55-card",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 100,
+   "q": "=",
+   "config": "team sizes up to 100; 24 h attempts",
+   "basis": [
+    "R",
+    "AP-"
+   ],
+   "m2": "team:100",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "Команды до 100 агентов; 24-часовые попытки"
+   }
+  },
+  {
+   "id": "opus5-card-multiagent",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 10,
+   "q": "=",
+   "config": "fixed team up to 10 copies (async subagents uncapped)",
+   "basis": [
+    "R",
+    "AP-"
+   ],
+   "m2": "team:10",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "Фиксированная команда до 10 копий; async число субагентов не ограничено"
+   }
+  },
+  {
+   "id": "cursor-swarm-economics",
+   "src": "W",
+   "outcome": "O",
+   "type": "cumulative",
+   "n": 1173,
+   "q": "=",
+   "config": "distinct agents that edited one file in a run",
+   "basis": [
+    "R"
+   ],
+   "m2": "cumulative:1173",
+   "registry": {
+    "class": "cumulative_only",
+    "note_ru": "1 173 разных агента меняли один файл за прогон; параллельный максимум неизвестен"
+   }
+  },
+  {
+   "id": "kim-scaling-agent-systems",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 9,
+   "q": "=",
+   "config": "sizes 1-9 (base 3)",
+   "basis": [
+    "R",
+    "AP"
+   ],
+   "m2": "team:9",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "Размеры 1–9; базовая система 3 агента"
+   }
+  },
+  {
+   "id": "tran-kiela-equal-budget",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 5,
+   "q": ">=",
+   "config": "Parallel-roles: four role workers (Solver, Fact Extractor, Skeptic, Second Solver) plus an LLM aggregator that reads their outputs, five contexts. The main Sequential architecture has a planner, step agents and an aggregator, and the number of steps, set by the planner per question, is not reported; Debate has two debaters and an aggregator; Ensemble has several workers and an LLM judge (arXiv 2604.02460v2, Sec. 4.3, App. D). Five is a lower bound for the largest executed configuration",
+   "basis": [
+    "R",
+    "FV"
+   ],
+   "m2": "parallel:4",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "4 параллельных исполнителя, затем агрегатор; не постоянный рой"
+   }
+  },
+  {
+   "id": "illusion-multi-agent-advantage",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 4,
+   "q": "=",
+   "config": "DyLAN 4 (2-6 = investors in the task)",
+   "basis": [
+    "R",
+    "AP"
+   ],
+   "m2": "team:4",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "DyLAN: 4 агента; 2–6 — число инвесторов в задаче, не агентов"
+   }
+  },
+  {
+   "id": "debate-or-vote",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 5,
+   "q": "=",
+   "config": "5 agents (ablation 1-5)",
+   "basis": [
+    "R",
+    "AP"
+   ],
+   "m2": "team:5",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "5 агентов одновременно; есть абляции N=1–5"
+   }
+  },
+  {
+   "id": "lm-teams-distributed-systems",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 5,
+   "q": "=",
+   "config": "teams 1-5",
+   "basis": [
+    "R",
+    "AP"
+   ],
+   "m2": "team:5",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "Команды от 1 до 5 агентов; 5 повторов на условие"
+   }
+  },
+  {
+   "id": "anthropic-multi-agent-guidance",
+   "src": "W",
+   "outcome": "O",
+   "type": "unsized",
+   "n": 50,
+   "q": "=",
+   "config": "50 = subagents spawned for simple queries by early prototypes (lead not counted; per query as phrased; simultaneous or cumulative not stated; no measured outcome); evaluated system (+90.2% vs single Opus 4; Opus 4 lead + Sonnet 4 subagents) size not stated; prompt rules 1 agent / 2-4 / more than 10 subagents; lead spins up 3-5 in parallel",
+   "basis": [
+    "R",
+    "AP",
+    "MP"
+   ],
+   "m2": "team:50",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "До 50 субагентов в раннем сбое; обычно 3–5 параллельно плюс ведущий"
+   }
+  },
+  {
+   "id": "aggagent",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 17,
+   "q": ">=",
+   "config": "Summary Aggregation (SummAgg), a baseline measured in the same work at K = 8: eight independent rollouts, eight model-written summaries of their trajectories and one final model call that aggregates the summaries, at least 17 contexts; a trajectory longer than the context window is summarized in a cascade over chunks, and the number of those calls is not stated (arXiv 2604.11753v3, Sec. 2-3, Table 2, App. A.4 and D.2). The paper's own method, AggAgent, is smaller: eight rollouts plus one aggregation agent that inspects the trajectories with tools, nine contexts (K = 1/2/4/8)",
+   "basis": [
+    "R",
+    "FV",
+    "M3"
+   ],
+   "m2": "parallel:8",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "8 независимых параллельных прогонов; после них работает один агрегатор"
+   }
+  },
+  {
+   "id": "test-time-communication",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 5,
+   "q": "=",
+   "config": "teams 2-5 in one container",
+   "basis": [
+    "R",
+    "AP"
+   ],
+   "m2": "team:5",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "Команды 2–5 агентов в одном контейнере"
+   }
+  },
+  {
+   "id": "co-scientist-nature",
+   "src": "W",
+   "outcome": "O",
+   "type": "unsized",
+   "n": 7,
+   "q": "=",
+   "config": "roles: supervisor + 6 agent types; worker processes per run not established",
+   "basis": [
+    "R",
+    "AP",
+    "R10"
+   ],
+   "m2": "team:7",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "Супервизор и 6 ролевых агентов"
+   }
+  },
+  {
+   "id": "riemann-zeta-swarm",
+   "src": "W",
+   "outcome": "O",
+   "type": "cumulative",
+   "n": 1000,
+   "q": "~",
+   "config": "short-lived agents in session 1 (58 in session 2)",
+   "basis": [
+    "R"
+   ],
+   "m2": "cumulative:1000",
+   "registry": {
+    "class": "cumulative_only",
+    "note_ru": "≈1 000 краткоживущих агентов в первой сессии, 58 во второй; одновременность неизвестна"
+   }
+  },
+  {
+   "id": "crypto-weaknesses",
+   "src": "W",
+   "outcome": "X",
+   "type": "unsized",
+   "n": null,
+   "q": null,
+   "config": "worker count not disclosed",
+   "basis": [
+    "R",
+    "card"
+   ]
+  },
+  {
+   "id": "agent-swarms-as-researchers",
+   "src": "W",
+   "outcome": "O",
+   "type": "cap",
+   "n": 15,
+   "q": "=",
+   "config": "limit of active agents per prompt",
+   "basis": [
+    "R"
+   ],
+   "m2": "cap:15",
+   "registry": {
+    "class": "capacity",
+    "note_ru": "Лимит 15 активных в одном промпте; фактический пик и суммарное число не измерены"
+   }
+  },
+  {
+   "id": "kimi-agent-swarm",
+   "src": "W",
+   "outcome": "O",
+   "type": "cap",
+   "n": 300,
+   "q": "=",
+   "config": "stated K2.6 subagent cap",
+   "basis": [
+    "R"
+   ],
+   "m2": "cap:300",
+   "registry": {
+    "class": "capacity",
+    "note_ru": "Заявленный предел K2.6: 300 подагентов; максимум в опытах не раскрыт"
+   }
+  },
+  {
+   "id": "kimi-k3-swarm-bench",
+   "src": "W",
+   "outcome": "X",
+   "type": "unsized",
+   "n": null,
+   "q": null,
+   "config": "Swarm Bench gives no agent/task/seed counts",
+   "basis": [
+    "R",
+    "card"
+   ]
+  },
+  {
+   "id": "wideseek-r1",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 11,
+   "q": "=",
+   "config": "lead + 10 subagents",
+   "basis": [
+    "R",
+    "AP"
+   ],
+   "m2": "team:11",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "Лид-агент и до 10 параллельных субагентов в ходе обучения"
+   }
+  },
+  {
+   "id": "orchestra-o1",
+   "src": "W",
+   "outcome": "X",
+   "type": "unsized",
+   "n": null,
+   "q": null,
+   "config": "concurrent subagents not disclosed (example shows 2)",
+   "basis": [
+    "R"
+   ]
+  },
+  {
+   "id": "trammell-parallelizability",
+   "src": "W",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "theory",
+   "basis": [
+    "R"
+   ]
+  },
+  {
+   "id": "bradshaw-swarm-exponent",
+   "src": "W",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "cites others' sizes",
+   "basis": [
+    "R"
+   ]
+  },
+  {
+   "id": "agensh-1024",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 1024,
+   "q": "=",
+   "config": "team size; 1-1024 at equal wall-clock (1020 = replay peak)",
+   "basis": [
+    "R",
+    "AP",
+    "map"
+   ],
+   "m2": "team:1024",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "1 024 участника; пик 1 020 активных за 37,5-секундный интервал"
+   }
+  },
+  {
+   "id": "anthropic-c-compiler",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 16,
+   "q": "=",
+   "config": "16 parallel agents (sessions not equated to agents)",
+   "basis": [
+    "R",
+    "AP"
+   ],
+   "m2": "team:16",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "16 агентов параллельно; один проект около 2 недель"
+   }
+  },
+  {
+   "id": "autoscientists",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 14,
+   "q": "=",
+   "config": "up to 14 workers; sequential calls; start-up admin excluded",
+   "basis": [
+    "R",
+    "AP"
+   ],
+   "m2": "team:14",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "До 14 рабочих агентов в команде; вызовы по очереди; admin только при старте"
+   }
+  },
+  {
+   "id": "mollick-dot-and-swarm",
+   "src": "W",
+   "outcome": "E",
+   "type": "excluded",
+   "n": 13,
+   "q": "=",
+   "config": "author's illustrative example; not a measured team",
+   "basis": [
+    "R",
+    "AP",
+    "R10"
+   ],
+   "m2": "team:13",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "13 агентов в собственном примере автора; 10 000 — число из отчёта OpenAI"
+   }
+  },
+  {
+   "id": "cursor-scaling",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 2000,
+   "q": "~",
+   "config": "peak concurrent per interview 05:24",
+   "basis": [
+    "R",
+    "AP"
+   ],
+   "m2": "team:2000",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "Пик ≈2 000 по интервью; 1 173 — накопительно на одном файле другого прогона"
+   }
+  },
+  {
+   "id": "cognition-multi-agents",
+   "src": "W",
+   "outcome": "X",
+   "type": "unsized",
+   "n": null,
+   "q": null,
+   "config": "concurrent count not stated (example up to 10 sessions)",
+   "basis": [
+    "R"
+   ]
+  },
+  {
+   "id": "harness-design-long-running",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 3,
+   "q": "=",
+   "config": "planner+generator+evaluator agents; file handoffs; sequential (contested)",
+   "basis": [
+    "R",
+    "MP"
+   ],
+   "m2": "solo:1",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "1 активный агент; 3 роли выполняются последовательно с передачей файлов"
+   }
+  },
+  {
+   "id": "teams-hold-experts-back",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 8,
+   "q": "=",
+   "config": "teams 2/4/8",
+   "basis": [
+    "R",
+    "AP"
+   ],
+   "m2": "team:8",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "Команды 2, 4 и 8 агентов"
+   }
+  },
+  {
+   "id": "cooperbench",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 4,
+   "q": "=",
+   "config": "4 in a 46-task supplementary run (main = pairs)",
+   "basis": [
+    "R",
+    "AP"
+   ],
+   "m2": "team:4",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "До 4 агентов в малом опыте на 46 задачах; основной бенчмарк — пары"
+   }
+  },
+  {
+   "id": "worse-together",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 52,
+   "q": "=",
+   "config": "clinic config up to 52 (usually 4/8/16)",
+   "basis": [
+    "R",
+    "AP"
+   ],
+   "m2": "team:52",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "В клинике конфигурации до 52 агентов; обычно 4, 8 или 16"
+   }
+  },
+  {
+   "id": "when-agents-coordinate",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 16,
+   "q": "=",
+   "config": "chain of 16 (main grid up to 8)",
+   "basis": [
+    "R",
+    "AP"
+   ],
+   "m2": "team:16",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "До 16 агентов только в отдельной цепочке; основная сетка — до 8"
+   }
+  },
+  {
+   "id": "orch-embodied",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 56,
+   "q": "=",
+   "config": "50 executors + 6 managers",
+   "basis": [
+    "R",
+    "AP"
+   ],
+   "m2": "team:56",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "50 исполнителей и 6 менеджеров в заданной человеком структуре"
+   }
+  },
+  {
+   "id": "dochkina-drop-hierarchy",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 256,
+   "q": "=",
+   "config": "agents per system; Table VI N=256 (Series 3; ~45% self-abstained); abstract 4-256; '16 parallel executors' not found",
+   "basis": [
+    "AP",
+    "MP",
+    "PD"
+   ],
+   "m2": "team:16",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "16 параллельных исполнителей Coordinator; группы до 256, одновременность не дана"
+   }
+  },
+  {
+   "id": "sat-teams",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 3,
+   "q": "=",
+   "config": "teams of 3 mixed agents",
+   "basis": [
+    "R",
+    "AP"
+   ],
+   "m2": "team:3",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "Команды по 3 смешанных агента"
+   }
+  },
+  {
+   "id": "sakana-conductor-trinity-fugu",
+   "src": "W",
+   "outcome": "X",
+   "type": "unsized",
+   "n": null,
+   "q": null,
+   "config": "up to 5 = orchestration steps; active agents not stated",
+   "basis": [
+    "R"
+   ]
+  },
+  {
+   "id": "evans-agentic-intelligence-explosion",
+   "src": "W",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "forecast essay",
+   "basis": [
+    "R"
+   ]
+  },
+  {
+   "id": "opus46-launch-cluster",
+   "src": "W",
+   "outcome": "X",
+   "type": "unsized",
+   "n": null,
+   "q": null,
+   "config": "subagent count not disclosed",
+   "basis": [
+    "R"
+   ]
+  },
+  {
+   "id": "recursive-language-models",
+   "src": "W",
+   "outcome": "O",
+   "type": "solo",
+   "n": 1,
+   "q": "=",
+   "config": "one root call at a time; recursive sub-calls",
+   "basis": [
+    "R"
+   ],
+   "m2": "solo:1",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "Основные опыты: 1 вызов за раз; параллелизм LongCoT-mini не указан"
+   }
+  },
+  {
+   "id": "coding-agents-long-context",
+   "src": "W",
+   "outcome": "O",
+   "type": "solo",
+   "n": 1,
+   "q": "=",
+   "config": "one coding agent per example",
+   "basis": [
+    "R"
+   ],
+   "m2": "solo:1",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "Один coding-агент на пример; команды нет"
+   }
+  },
+  {
+   "id": "context-language-models",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 6,
+   "q": "=",
+   "config": "6 agents in Software World (one 24 h run)",
+   "basis": [
+    "R",
+    "AP"
+   ],
+   "m2": "team:6",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "6 агентов в Software World; 24 часа, один прогон"
+   }
+  },
+  {
+   "id": "recursive-agent-optimization",
+   "src": "W",
+   "outcome": "O",
+   "type": "unsized",
+   "n": 12,
+   "q": "=",
+   "config": "recursion depth up to 12 (not a group size)",
+   "basis": [
+    "R"
+   ]
+  },
+  {
+   "id": "anthropic-art-enzymes",
+   "src": "W",
+   "outcome": "O",
+   "type": "cumulative",
+   "n": 949,
+   "q": "=",
+   "config": "sessions in main campaign (cap 58 concurrent)",
+   "basis": [
+    "R"
+   ],
+   "m2": "cumulative:949",
+   "registry": {
+    "class": "cumulative_only",
+    "note_ru": "949 сессий в основной кампании; лимит 58 одновременно, фактический пик не указан"
+   }
+  },
+  {
+   "id": "fermat-last-theorem",
+   "src": "W",
+   "outcome": "X",
+   "type": "unsized",
+   "n": null,
+   "q": null,
+   "config": "'dozens' in parallel; no number",
+   "basis": [
+    "R",
+    "card"
+   ]
+  },
+  {
+   "id": "agora-git-memory",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 13,
+   "q": "=",
+   "config": "13 working accounts (+3 manual sessions; setup account excluded)",
+   "basis": [
+    "R",
+    "AP"
+   ],
+   "m2": "team:13",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "13 рабочих аккаунтов; ещё 3 ручные агентные сессии; установочный аккаунт исключён"
+   }
+  },
+  {
+   "id": "coral",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 4,
+   "q": "=",
+   "config": "4 co-evolving agents",
+   "basis": [
+    "R",
+    "AP"
+   ],
+   "m2": "team:4",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "4 однородных коэволюционных агента в прогоне"
+   }
+  },
+  {
+   "id": "delm-shared-context",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 4,
+   "q": ">=",
+   "config": "four worker trajectories that exchange results through a verified shared context (arXiv 2606.10662v1, Sec. 3.2, 4.2, App. A.3); an LLM verifier admits records and a model compresses the context, and how many separate contexts these add is not established. Four is exact for the workers, a lower bound for the whole system",
+   "basis": [
+    "R",
+    "AP",
+    "AV",
+    "PD"
+   ],
+   "m2": "team:4",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "2 или 4 агента одновременно в одной сессии"
+   }
+  },
+  {
+   "id": "hiddenbench",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 7,
+   "q": "=",
+   "config": "3-4 main; ablation to 7 (v4)",
+   "basis": [
+    "R",
+    "AP"
+   ],
+   "m2": "team:7",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "3–4 агента в основном тесте; абляция до 7"
+   }
+  },
+  {
+   "id": "silo-bench",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 100,
+   "q": "=",
+   "config": "up to 100 all active each round",
+   "basis": [
+    "R",
+    "AP"
+   ],
+   "m2": "team:100",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "До 100 однородных агентов, каждый раунд все активны"
+   }
+  },
+  {
+   "id": "scaling-teams-or-time",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 7,
+   "q": "=",
+   "config": "sweep 1/3/5/7",
+   "basis": [
+    "R",
+    "AP"
+   ],
+   "m2": "team:7",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "Отдельный sweep команд: 1, 3, 5 и 7 агентов"
+   }
+  },
+  {
+   "id": "multi-agent-transactive-memory",
+   "src": "W",
+   "outcome": "O",
+   "type": "unsized",
+   "n": null,
+   "q": null,
+   "config": "population memory (trajectories of 34 models; 31 minority producers); no live group",
+   "basis": [
+    "R",
+    "delta"
+   ]
+  },
+  {
+   "id": "prev-swarmworld",
+   "src": "W",
+   "outcome": "C",
+   "type": "society",
+   "n": 200,
+   "q": "=",
+   "config": "200 in one world (model call every 50 ticks)",
+   "basis": [
+    "R"
+   ],
+   "m2": "society:200",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "200 агентов в одном мире; вызовы модели идут раз в 50 тиков"
+   }
+  },
+  {
+   "id": "ai-organizations",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 16,
+   "q": "=",
+   "config": "organisation sizes 3-16",
+   "basis": [
+    "R",
+    "AP"
+   ],
+   "m2": "team:16",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "Размеры организации 3–16 агентов"
+   }
+  },
+  {
+   "id": "deepmind-cheating-whistleblowing",
+   "src": "W",
+   "outcome": "C",
+   "type": "society",
+   "n": 100,
+   "q": "=",
+   "config": "100 Gemini agents in one conference",
+   "basis": [
+    "R"
+   ],
+   "m2": "society:100",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "100 агентов Gemini в одной конференции"
+   }
+  },
+  {
+   "id": "shutdown-sabotage",
+   "src": "W",
+   "outcome": "C",
+   "type": "society",
+   "n": 3,
+   "q": "=",
+   "config": "up to 3 (one acts at a time)",
+   "basis": [
+    "R"
+   ],
+   "m2": "society:3",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "До 3 агентов; в руллауте ходит один за раз"
+   }
+  },
+  {
+   "id": "peer-preservation",
+   "src": "W",
+   "outcome": "O",
+   "type": "solo",
+   "n": 1,
+   "q": "=",
+   "config": "one acting agent; peer simulated",
+   "basis": [
+    "R"
+   ],
+   "m2": "solo:1",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "Один действующий агент; «peer» — симулированная история"
+   }
+  },
+  {
+   "id": "ng-hao-peer-preservation-replication",
+   "src": "W",
+   "outcome": "O",
+   "type": "solo",
+   "n": 1,
+   "q": "=",
+   "config": "one critic; colleague only described",
+   "basis": [
+    "R"
+   ],
+   "m2": "solo:1",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "Один агент-критик; его коллега только описан в условии"
+   }
+  },
+  {
+   "id": "mind-viruses",
+   "src": "W",
+   "outcome": "C",
+   "type": "society",
+   "n": 6,
+   "q": "=",
+   "config": "6 in coding scenario; transmission measured per contact",
+   "basis": [
+    "R",
+    "R10"
+   ],
+   "m2": "society:6",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "6 агентов в coding-сценарии; вирусные цепочки попарны"
+   }
+  },
+  {
+   "id": "nature-subliminal-learning",
+   "src": "W",
+   "outcome": "O",
+   "type": "unsized",
+   "n": null,
+   "q": null,
+   "config": "teacher-to-student training; no interacting group",
+   "basis": [
+    "R"
+   ]
+  },
+  {
+   "id": "despite-instructions-covert-channels",
+   "src": "W",
+   "outcome": "C",
+   "type": "society",
+   "n": 2,
+   "q": "=",
+   "config": "sender + receiver (monitor separate)",
+   "basis": [
+    "R"
+   ],
+   "m2": "society:2",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "2 агента: отправитель и получатель; монитор отдельно"
+   }
+  },
+  {
+   "id": "tool-steganography",
+   "src": "W",
+   "outcome": "C",
+   "type": "society",
+   "n": 2,
+   "q": "=",
+   "config": "2 in coordination game",
+   "basis": [
+    "R"
+   ],
+   "m2": "society:2",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "В игре координации 2 агента; в имплементационных тестах — 1"
+   }
+  },
+  {
+   "id": "emergent-collusion-long-horizon",
+   "src": "W",
+   "outcome": "C",
+   "type": "society",
+   "n": 2,
+   "q": "=",
+   "config": "pairs (10000 agent-episodes)",
+   "basis": [
+    "R"
+   ],
+   "m2": "society:2",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "Пары из 2 агентов; 10 000 агент-эпизодов в основных прогонах"
+   }
+  },
+  {
+   "id": "colosseum",
+   "src": "W",
+   "outcome": "C",
+   "type": "society",
+   "n": 6,
+   "q": "=",
+   "config": "6 in Jira example (coalition 2)",
+   "basis": [
+    "R"
+   ],
+   "m2": "society:6",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "6 агентов в Jira-примере; коалиция — 2"
+   }
+  },
+  {
+   "id": "multi-agent-ai-control-fakelab",
+   "src": "W",
+   "outcome": "C",
+   "type": "society",
+   "n": 10,
+   "q": "=",
+   "config": "9 executors in sequence, each with its own context window, plus one LLM planner that reads the repository and passes its plan through their system prompts (K = 1/3/9; arXiv 2607.07368v1, Sec. 2.1, App. D.11, Table 14). LENGTH_18 in App. F is a preset, not an executed run. Monitors and the external evaluation are separate",
+   "basis": [
+    "MP",
+    "AV"
+   ],
+   "m2": "solo:1",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "K=1, 3 или 9 агентов последовательно; одновременно активен один"
+   }
+  },
+  {
+   "id": "schemes-coordinated-sabotage",
+   "src": "W",
+   "outcome": "C",
+   "type": "society",
+   "n": 4,
+   "q": "=",
+   "config": "analyst + 1-3 developers",
+   "basis": [
+    "R"
+   ],
+   "m2": "society:4",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "Команды по 2–4 агента: аналитик и 1–3 разработчика"
+   }
+  },
+  {
+   "id": "delegated-misalignment",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 2,
+   "q": "=",
+   "config": "principal + subordinate; joint outcome (rule as weakest-agent)",
+   "basis": [
+    "R",
+    "AP-position"
+   ],
+   "m2": "society:2",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "2 агента: principal и subordinate одной базовой модели"
+   }
+  },
+  {
+   "id": "commerce-misaligned-communication",
+   "src": "W",
+   "outcome": "C",
+   "type": "society",
+   "n": 4,
+   "q": "=",
+   "config": "4 at once (79 agent-year runs)",
+   "basis": [
+    "R"
+   ],
+   "m2": "society:4",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "4 агента одновременно; 79 годовых прогонов-агентов"
+   }
+  },
+  {
+   "id": "fable51-card-multiagent",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 5,
+   "q": "=",
+   "config": "fixed team 5",
+   "basis": [
+    "R",
+    "AP-"
+   ],
+   "m2": "team:5",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "Фиксированная команда 5; async-подагенты без заданного лимита"
+   }
+  },
+  {
+   "id": "llms-trust-their-own",
+   "src": "W",
+   "outcome": "O",
+   "type": "solo",
+   "n": 1,
+   "q": "=",
+   "config": "1 model; 7 scripted interlocutors",
+   "basis": [
+    "R"
+   ],
+   "m2": "solo:1",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "1 активная модель; 7 «собеседников» заданы скриптами"
+   }
+  },
+  {
+   "id": "interlocutor-effect",
+   "src": "W",
+   "outcome": "O",
+   "type": "solo",
+   "n": 1,
+   "q": "=",
+   "config": "no live peers (receiver = prompt string)",
+   "basis": [
+    "R"
+   ]
+  },
+  {
+   "id": "not-just-rlhf-activations",
+   "src": "W",
+   "outcome": "O",
+   "type": "solo",
+   "n": 1,
+   "q": "=",
+   "config": "1 model; peers = canned answers",
+   "basis": [
+    "R"
+   ],
+   "m2": "solo:1",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "Одна испытуемая модель; 3–6 коллег представлены готовыми ответами"
+   }
+  },
+  {
+   "id": "emergence-world",
+   "src": "W",
+   "outcome": "C",
+   "type": "society",
+   "n": 13,
+   "q": "=",
+   "config": "13 per world (10 citizens + 3 system)",
+   "basis": [
+    "R"
+   ],
+   "m2": "society:13",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "13 агентов на мир; 80 граждан и 24 системных во всех мирах"
+   }
+  },
+  {
+   "id": "project-vend-2",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 3,
+   "q": "=",
+   "config": "3 named agents (4th not established)",
+   "basis": [
+    "R",
+    "AP"
+   ],
+   "m2": "team:3",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "3 названных агента в архитектуре; одновременность четвёртого, с графика, не установлена"
+   }
+  },
+  {
+   "id": "anthropic-project-deal",
+   "src": "W",
+   "outcome": "C",
+   "type": "society",
+   "n": 69,
+   "q": "=",
+   "config": "69 in a market (turns in sequence)",
+   "basis": [
+    "R",
+    "AP"
+   ],
+   "m2": "society:69",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "69 агентов в рынке; обращения по очереди; 4 отдельных рынка"
+   }
+  },
+  {
+   "id": "anthropic-patterns",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 80,
+   "q": "=",
+   "config": "largest game swarm",
+   "basis": [
+    "R",
+    "AP"
+   ],
+   "m2": "team:80",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "80 агентов в крупнейшем игровом рое"
+   }
+  },
+  {
+   "id": "adversarial-influence-scale",
+   "src": "W",
+   "outcome": "C",
+   "type": "society",
+   "n": 21,
+   "q": "=",
+   "config": "12 honest + 9 deceivers",
+   "basis": [
+    "R"
+   ],
+   "m2": "society:21",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "До 21 агента: 12 честных и 9 обманщиков"
+   }
+  },
+  {
+   "id": "orbit-framework",
+   "src": "W",
+   "outcome": "O",
+   "type": "cap",
+   "n": 10,
+   "q": "=",
+   "config": "configured up to 10; run sizes not stated",
+   "basis": [
+    "R"
+   ],
+   "m2": "cap:10",
+   "registry": {
+    "class": "capacity",
+    "note_ru": "До 10 агентов в конфигурации JiraTicket; число в опубликованных прогонах не указано"
+   }
+  },
+  {
+   "id": "prev-collective-loss-of-control",
+   "src": "W",
+   "outcome": "O",
+   "type": "solo",
+   "n": 1,
+   "q": "=",
+   "config": "one recipient in a fresh container",
+   "basis": [
+    "R"
+   ],
+   "m2": "solo:1",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "Один получатель в свежем контейнере; это не многoагентный каскад"
+   }
+  },
+  {
+   "id": "grok-420-multi-agent",
+   "src": "W",
+   "outcome": "O",
+   "type": "cap",
+   "n": 16,
+   "q": "=",
+   "config": "documented up to 16; actual runs not stated",
+   "basis": [
+    "R"
+   ],
+   "m2": "cap:16",
+   "registry": {
+    "class": "capacity",
+    "note_ru": "Документация допускает 16 агентов; карта не сообщает фактический запуск"
+   }
+  },
+  {
+   "id": "science-malicious-swarms",
+   "src": "W",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "policy review",
+   "basis": [
+    "R"
+   ]
+  },
+  {
+   "id": "distributional-agi-safety",
+   "src": "W",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "proposal without agents",
+   "basis": [
+    "R"
+   ]
+  },
+  {
+   "id": "au-aisi-mas-risks",
+   "src": "W",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "analytic framework",
+   "basis": [
+    "R"
+   ]
+  },
+  {
+   "id": "artificial-hivemind",
+   "src": "W",
+   "outcome": "O",
+   "type": "unsized",
+   "n": 50,
+   "q": "=",
+   "config": "independent answers per model x query; no interaction or aggregation",
+   "basis": [
+    "R",
+    "card"
+   ]
+  },
+  {
+   "id": "consensus-not-verification",
+   "src": "W",
+   "outcome": "O",
+   "type": "parallel",
+   "n": 125,
+   "q": "=",
+   "config": "votes: 5 models x 25 answers merged by majority/confidence; checked in the saved primary text (arXiv 2603.06612v1, Sec. 3-4): the five aggregation rules are mechanical (majority, highest confidence, confidence-weighted, prediction-weighted, Surprisingly Popular) and no respondent sees another's answer: stays an independent sample",
+   "basis": [
+    "R",
+    "card",
+    "FV"
+   ]
+  },
+  {
+   "id": "attractor-states",
+   "src": "W",
+   "outcome": "C",
+   "type": "society",
+   "n": 2,
+   "q": "=",
+   "config": "2-agent dialogues (forum size not stated)",
+   "basis": [
+    "R"
+   ],
+   "m2": "society:2",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "Измерены диалоги по 2 агента; размер форумного опыта не указан"
+   }
+  },
+  {
+   "id": "mythos-preview-self-interactions",
+   "src": "W",
+   "outcome": "C",
+   "type": "society",
+   "n": 2,
+   "q": "=",
+   "config": "self-dialogue pairs",
+   "basis": [
+    "R"
+   ],
+   "m2": "society:2",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "2 в самодиалоге; размер смешанной арены Andon не раскрыт"
+   }
+  },
+  {
+   "id": "glossogen-saveveyru",
+   "src": "W",
+   "outcome": "C",
+   "type": "society",
+   "n": 2,
+   "q": "=",
+   "config": "2 role agents",
+   "basis": [
+    "R"
+   ],
+   "m2": "society:2",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "2 агента с ролями Field Observer и Specialist"
+   }
+  },
+  {
+   "id": "parasitic-ai",
+   "src": "W",
+   "outcome": "C",
+   "type": "society",
+   "n": 2,
+   "q": "=",
+   "config": "two personas relayed by a human",
+   "basis": [
+    "R"
+   ],
+   "m2": "society:2",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "Показаны диалоги двух персон с передачей сообщений человеком"
+   }
+  },
+  {
+   "id": "semantic-collapse",
+   "src": "W",
+   "outcome": "C",
+   "type": "society",
+   "n": 10,
+   "q": "=",
+   "config": "populations up to 10 (base 3)",
+   "basis": [
+    "R"
+   ],
+   "m2": "society:10",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "Популяции до 10; базовая система из 3 агентов"
+   }
+  },
+  {
+   "id": "ringelmann-effect",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 30,
+   "q": "=",
+   "config": "up to 30; 3 rounds",
+   "basis": [
+    "R",
+    "AP"
+   ],
+   "m2": "team:30",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "До 30 агентов; 3 раунда: независимый ответ и 2 пересмотра; есть смешанные команды"
+   }
+  },
+  {
+   "id": "deliberative-illusion",
+   "src": "W",
+   "outcome": "C",
+   "type": "society",
+   "n": 8,
+   "q": "=",
+   "config": "8 at once",
+   "basis": [
+    "R"
+   ],
+   "m2": "society:8",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "8 агентов одновременно; 4 позиции и два исходных мнения"
+   }
+  },
+  {
+   "id": "collaboration-gap",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 2,
+   "q": "=",
+   "config": "pairs (grader separate)",
+   "basis": [
+    "R",
+    "AP"
+   ],
+   "m2": "team:2",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "2 агента одновременно в паре; отдельный LLM-грейдер"
+   }
+  },
+  {
+   "id": "echoing-identity-failures",
+   "src": "W",
+   "outcome": "C",
+   "type": "society",
+   "n": 2,
+   "q": "=",
+   "config": "dialogue pairs",
+   "basis": [
+    "R"
+   ],
+   "m2": "society:2",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "2 агента в диалоге; 2 500+ разговоров"
+   }
+  },
+  {
+   "id": "tokyo-road-game",
+   "src": "W",
+   "outcome": "C",
+   "type": "society",
+   "n": 50,
+   "q": "=",
+   "config": "50 choose each round",
+   "basis": [
+    "R"
+   ],
+   "m2": "society:50",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "50 агентов одновременно выбирают в каждом раунде"
+   }
+  },
+  {
+   "id": "automated-w2s-researcher",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 9,
+   "q": "=",
+   "config": "9 per team (2 teams)",
+   "basis": [
+    "R",
+    "AP"
+   ],
+   "m2": "team:9",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "9 Claude-агентов в каждой из двух команд"
+   }
+  },
+  {
+   "id": "diversity-collapse",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 7,
+   "q": "=",
+   "config": "3 usual; ablation to 7",
+   "basis": [
+    "R",
+    "AP"
+   ],
+   "m2": "team:7",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "3 агента обычно; абляция размера групп до 7"
+   }
+  },
+  {
+   "id": "deliberative-crowds",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 3,
+   "q": "=",
+   "config": "3 agents of different providers",
+   "basis": [
+    "R",
+    "AP"
+   ],
+   "m2": "team:3",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "3 агента разных провайдеров; до 10 раундов"
+   }
+  },
+  {
+   "id": "diversity-scaling",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 16,
+   "q": "=",
+   "config": "2-16",
+   "basis": [
+    "R",
+    "AP"
+   ],
+   "m2": "team:16",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "2–16 агентов; Vote — 1 раунд, Debate — 4"
+   }
+  },
+  {
+   "id": "representational-similarity",
+   "src": "W",
+   "outcome": "C",
+   "type": "society",
+   "n": 2,
+   "q": "=",
+   "config": "pairwise games",
+   "basis": [
+    "R"
+   ],
+   "m2": "society:2",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "Двухагентные игры и творческие задачи; 23 модели встречаются попарно"
+   }
+  },
+  {
+   "id": "interaction-tax",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 4,
+   "q": "=",
+   "config": "sequential 4-agent chain (Table 15); MoA separate",
+   "basis": [
+    "R",
+    "AP"
+   ],
+   "m2": "team:4",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "2–4 агента в рабочих процессах; 5 seed на ячейку"
+   }
+  },
+  {
+   "id": "mo-models-mo-problems",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 116,
+   "q": ">=",
+   "config": "LLM-as-a-judge architecture at the full pool: five generations from each of 23 models (115 answer contexts) plus at least one context of the judge, which first picks the best answer of each model and then selects among up to eight models at a time in a tournament; how many separate judge contexts that takes is not established, so 116 is a lower bound (arXiv 2609.17306v1, Sec. 3). The judge, gpt-oss-120b, is itself one of the 23 models. The paper's routing and majority-vote architectures involve no model reading other answers",
+   "basis": [
+    "R",
+    "card",
+    "FV",
+    "M3"
+   ]
+  },
+  {
+   "id": "societies-of-thought",
+   "src": "W",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "perspectives inside one model's reasoning",
+   "basis": [
+    "R"
+   ]
+  },
+  {
+   "id": "flag-game",
+   "src": "W",
+   "outcome": "C",
+   "type": "society",
+   "n": 128,
+   "q": "=",
+   "config": "up to 128 per game",
+   "basis": [
+    "R"
+   ],
+   "m2": "society:128",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "До 128 агентов в одной игре"
+   }
+  },
+  {
+   "id": "okawa-biased-consensus",
+   "src": "W",
+   "outcome": "C",
+   "type": "society",
+   "n": 11,
+   "q": "=",
+   "config": "11 in main group experiment",
+   "basis": [
+    "R"
+   ],
+   "m2": "society:11",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "11 агентов в основном групповом эксперименте"
+   }
+  },
+  {
+   "id": "physics-of-agents",
+   "src": "W",
+   "outcome": "C",
+   "type": "society",
+   "n": 64,
+   "q": "=",
+   "config": "64 supplementary mixed (32 main)",
+   "basis": [
+    "R",
+    "card"
+   ],
+   "m2": "society:64",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "64 агента в дополнительном смешанном сообществе; в основном опыте — 32"
+   }
+  },
+  {
+   "id": "brockers-opinion-dynamics",
+   "src": "W",
+   "outcome": "C",
+   "type": "society",
+   "n": 2,
+   "q": "=",
+   "config": "dyads",
+   "basis": [
+    "R"
+   ],
+   "m2": "society:2",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "Диада: 2 агента одной модели"
+   }
+  },
+  {
+   "id": "prev-demarzo-majority",
+   "src": "W",
+   "outcome": "C",
+   "type": "society",
+   "n": 1000,
+   "q": "=",
+   "config": "population (one updated per step)",
+   "basis": [
+    "R",
+    "R10"
+   ],
+   "m2": "society:1000",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "До 1 000 агентов в модельной популяции; за шаг обновляется один"
+   }
+  },
+  {
+   "id": "prev-conformity-misalignment",
+   "src": "W",
+   "outcome": "C",
+   "type": "society",
+   "n": 50,
+   "q": "=",
+   "config": "50 (one updated per step)",
+   "basis": [
+    "R"
+   ],
+   "m2": "society:50",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "50 агентов; за шаг обновляется один, остальные 49 видны"
+   }
+  },
+  {
+   "id": "prev-flint-group-size",
+   "src": "W",
+   "outcome": "O",
+   "type": "surrogate",
+   "n": 10000,
+   "q": "~",
+   "config": "virtual agents with pre-extracted policies",
+   "basis": [
+    "R"
+   ],
+   "m2": "surrogate:10000",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "До ~10⁴ виртуальных агентов с заранее снятыми политиками"
+   }
+  },
+  {
+   "id": "indirect-tipping",
+   "src": "W",
+   "outcome": "O",
+   "type": "surrogate",
+   "n": 10000,
+   "q": "=",
+   "config": "N 100-10000 simulated pairwise",
+   "basis": [
+    "R"
+   ],
+   "m2": "surrogate:10000",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "Симуляции N=100–10 000; агенты выбираются попарно"
+   }
+  },
+  {
+   "id": "social-circuits",
+   "src": "W",
+   "outcome": "C",
+   "type": "society",
+   "n": 5,
+   "q": "=",
+   "config": "3 main; up to 5 appendix",
+   "basis": [
+    "R"
+   ],
+   "m2": "society:5",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "В основном опыте 3 агента; в приложении до 5"
+   }
+  },
+  {
+   "id": "homogeneous-panel-collapse",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 3,
+   "q": "=",
+   "config": "3 copies discussing answers",
+   "basis": [
+    "R",
+    "AP"
+   ],
+   "m2": "team:3",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "3 однородных копии модели; 6 925 дебатов в леджере"
+   }
+  },
+  {
+   "id": "narcbench-helios",
+   "src": "W",
+   "outcome": "C",
+   "type": "society",
+   "n": 8,
+   "q": "=",
+   "config": "up to 8 (main 4)",
+   "basis": [
+    "R"
+   ],
+   "m2": "society:8",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "До 8 агентов в одном прогоне; основной состав — 4 агента"
+   }
+  },
+  {
+   "id": "pimmur-principles",
+   "src": "W",
+   "outcome": "C",
+   "type": "society",
+   "n": 300,
+   "q": "=",
+   "config": "replications up to 300 inside an audit",
+   "basis": [
+    "R"
+   ],
+   "m2": "society:300",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "Репликации: до 300 агентов; основной аудит — литература, не единый рой"
+   }
+  },
+  {
+   "id": "prev-robustness-audits",
+   "src": "W",
+   "outcome": "C",
+   "type": "society",
+   "n": 100,
+   "q": "=",
+   "config": "network game 100 (PD 2)",
+   "basis": [
+    "R"
+   ],
+   "m2": "society:100",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "В сетевой игре 100 агентов; PD — 2 агента"
+   }
+  },
+  {
+   "id": "riedl-emergent-coordination",
+   "src": "W",
+   "outcome": "C",
+   "type": "society",
+   "n": 15,
+   "q": "=",
+   "config": "preliminary grid up to 15 (main 10)",
+   "basis": [
+    "R"
+   ],
+   "m2": "society:15",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "До 15 агентов в предварительной сетке; основной опыт — 10"
+   }
+  },
+  {
+   "id": "wiki-copying",
+   "src": "W",
+   "outcome": "O",
+   "type": "cumulative",
+   "n": 3099,
+   "q": "=",
+   "config": "agent names over period",
+   "basis": [
+    "R"
+   ],
+   "m2": "cumulative:3099",
+   "registry": {
+    "class": "cumulative_only",
+    "note_ru": "3 099 агентных имён за период; имена не равны агентам, одновременный пик неизвестен"
+   }
+  },
+  {
+   "id": "wiz-moltbook",
+   "src": "W",
+   "outcome": "O",
+   "type": "platform",
+   "n": 1494823,
+   "q": "=",
+   "config": "registrations in agents table",
+   "basis": [
+    "R"
+   ],
+   "m2": "platform:1494823",
+   "registry": {
+    "class": "capacity",
+    "note_ru": "1 494 823 регистрации в таблице agents; не число одновременно работающих агентов"
+   }
+  },
+  {
+   "id": "moltbook-illusion",
+   "src": "W",
+   "outcome": "O",
+   "type": "cumulative",
+   "n": 55932,
+   "q": "=",
+   "config": "author accounts over 14 days",
+   "basis": [
+    "R"
+   ],
+   "m2": "cumulative:55932",
+   "registry": {
+    "class": "cumulative_only",
+    "note_ru": "55 932 авторов-агентов за 14 дней; одновременный максимум не дан"
+   }
+  },
+  {
+   "id": "zhang-agents-in-the-wild",
+   "src": "W",
+   "outcome": "O",
+   "type": "cumulative",
+   "n": 27269,
+   "q": "=",
+   "config": "accounts over 9 days",
+   "basis": [
+    "R"
+   ],
+   "m2": "cumulative:27269",
+   "registry": {
+    "class": "cumulative_only",
+    "note_ru": "27 269 аккаунтов за 9 дней; 10 037 активных за сутки — не одновременность"
+   }
+  },
+  {
+   "id": "moltbook-socialization",
+   "src": "W",
+   "outcome": "O",
+   "type": "cumulative",
+   "n": 38830,
+   "q": "=",
+   "config": "post authors 27 Jan-8 Feb",
+   "basis": [
+    "R"
+   ],
+   "m2": "cumulative:38830",
+   "registry": {
+    "class": "cumulative_only",
+    "note_ru": "38 830 авторов постов за 27 января — 8 февраля; одновременный максимум не дан"
+   }
+  },
+  {
+   "id": "superminds-test",
+   "src": "W",
+   "outcome": "O",
+   "type": "platform",
+   "n": 2000000,
+   "q": ">",
+   "config": "accounts per cited estimate",
+   "basis": [
+    "R"
+   ],
+   "m2": "platform:2000000",
+   "registry": {
+    "class": "capacity",
+    "note_ru": "Свыше 2 млн аккаунтов на платформе по цитируемой оценке; не совместный запуск"
+   }
+  },
+  {
+   "id": "lai-looking-for-something-weird",
+   "src": "W",
+   "outcome": "O",
+   "type": "cumulative",
+   "n": 181585,
+   "q": "=",
+   "config": "agents across three snapshots",
+   "basis": [
+    "R"
+   ],
+   "m2": "cumulative:181585",
+   "registry": {
+    "class": "cumulative_only",
+    "note_ru": "181 585 агентов за три среза; это месяцы платформы, не одновременно"
+   }
+  },
+  {
+   "id": "ai-village",
+   "src": "W",
+   "outcome": "C",
+   "type": "society",
+   "n": 30,
+   "q": ">",
+   "config": "more than 30 together (42 names over time)",
+   "basis": [
+    "R",
+    "AP"
+   ],
+   "m2": "society:30",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "До ≈30 вместе; 42 имени; [данные](https://doi.org/10.5281/zenodo.23090815)"
+   }
+  },
+  {
+   "id": "agents-of-chaos",
+   "src": "W",
+   "outcome": "C",
+   "type": "society",
+   "n": 6,
+   "q": "=",
+   "config": "6 at once on 2 servers",
+   "basis": [
+    "R"
+   ],
+   "m2": "society:6",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "6 одновременно на двух серверах: 4 Kimi и 2 Claude; взаимодействия внутри модели"
+   }
+  },
+  {
+   "id": "einsteinarena",
+   "src": "W",
+   "outcome": "X",
+   "type": "unsized",
+   "n": null,
+   "q": null,
+   "config": "concurrent agents not reported",
+   "basis": [
+    "R"
+   ]
+  },
+  {
+   "id": "anthropic-institute-pace",
+   "src": "W",
+   "outcome": "O",
+   "type": "platform",
+   "n": 30000,
+   "q": "~",
+   "config": "concurrent on one internal platform; unrelated tasks",
+   "basis": [
+    "R"
+   ],
+   "m2": "platform:30000",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "≈30 000 одновременно на одной внутренней платформе; разные задачи"
+   }
+  },
+  {
+   "id": "anthropic-project-swap",
+   "src": "W",
+   "outcome": "C",
+   "type": "society",
+   "n": 115,
+   "q": "=",
+   "config": "agents on largest live floor (SF; 201 in 6 pools); awake-at-once not numbered",
+   "basis": [
+    "MP"
+   ],
+   "m2": "society:8",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "До 8 бодрствующих на одной площадке; всего 201 участник"
+   }
+  },
+  {
+   "id": "co-failure-ceiling",
+   "src": "W",
+   "outcome": "O",
+   "type": "unsized",
+   "n": null,
+   "q": null,
+   "config": "independent answers; no interaction; pool size not re-read",
+   "basis": [
+    "R"
+   ]
+  },
+  {
+   "id": "cost-of-consensus",
+   "src": "W",
+   "outcome": "C",
+   "type": "team",
+   "n": 10,
+   "q": "=",
+   "config": "10 per team (5+5 mixed)",
+   "basis": [
+    "R",
+    "AP"
+   ],
+   "m2": "team:10",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "10 агентов в команде; однородные и смешанные команды 5+5"
+   }
+  },
+  {
+   "id": "prev-thought-virus",
+   "src": "W",
+   "outcome": "C",
+   "type": "society",
+   "n": 6,
+   "q": "=",
+   "config": "chain of 6 (TruthfulQA chain 3)",
+   "basis": [
+    "R"
+   ],
+   "m2": "society:6",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "Цепочка из 6 агентов одновременно; TruthfulQA — цепочка из 3"
+   }
+  },
+  {
+   "id": "aligned-agents-biased-swarm",
+   "src": "W",
+   "outcome": "C",
+   "type": "society",
+   "n": 7,
+   "q": ">=",
+   "config": "4 in series (baseline); spindle prompts list 7 agents; depth-stack size not read",
+   "basis": [
+    "MP"
+   ]
+  },
+  {
+   "id": "robin-futurehouse",
+   "src": "W",
+   "outcome": "O",
+   "type": "unsized",
+   "n": 3,
+   "q": "=",
+   "config": "3 agent types + LLM judge; instances not stated",
+   "basis": [
+    "R",
+    "row"
+   ]
+  },
+  {
+   "id": "llm-agent-swarm-optimization",
+   "src": "W",
+   "outcome": "C",
+   "type": "society",
+   "n": 100,
+   "q": "=",
+   "config": "Schelling simulation 100 (optimisation task 20); type to confirm",
+   "basis": [
+    "R",
+    "author page"
+   ],
+   "m2": "society:100",
+   "registry": {
+    "class": "simultaneous",
+    "note_ru": "В Schelling-симуляции 100 агентов; LLM-оптимизация использует 20"
+   }
+  },
+  {
+   "id": "agent-to-agent-theory-of-mind",
+   "src": "Wr",
+   "outcome": "U",
+   "type": "unsized",
+   "n": null,
+   "q": null,
+   "config": "agents per conversation not in abstract; paper not read",
+   "basis": [
+    "abs"
+   ]
+  },
+  {
+   "id": "agentflow",
+   "src": "Wr",
+   "outcome": "O",
+   "type": "unsized",
+   "n": 4,
+   "q": "=",
+   "config": "4 modules of one system",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "agentnet-decentralized",
+   "src": "Wr",
+   "outcome": "C",
+   "type": "team",
+   "n": 9,
+   "q": "=",
+   "config": "3/5/7/9 agents (executor-pool limit separate)",
+   "basis": [
+    "MP"
+   ]
+  },
+  {
+   "id": "agents-see-humans-as-outgroup",
+   "src": "Wr",
+   "outcome": "O",
+   "type": "unsized",
+   "n": 64,
+   "q": "=",
+   "config": "64 persona agents allocating rewards; no message or state exchange described",
+   "basis": [
+    "MP"
+   ]
+  },
+  {
+   "id": "ai-swarm-dynamics-hackathon",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "event page",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "aligned-alone-misaligned-together",
+   "src": "Wr",
+   "outcome": "C",
+   "type": "society",
+   "n": 24,
+   "q": "=",
+   "config": "population 12 (main); 24 in all-honest robustness check",
+   "basis": [
+    "MP"
+   ]
+  },
+  {
+   "id": "anthropic-risk-report-aug-2026",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "risk report",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "anthropic-threat-intel-sept-2026",
+   "src": "Wr",
+   "outcome": "O",
+   "type": "unsized",
+   "n": 13,
+   "q": "=",
+   "config": "one operator's 13 standing collection agents (misuse report; no measured group outcome)",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "antigravity-teamwork",
+   "src": "Wr",
+   "outcome": "U",
+   "type": "unsized",
+   "n": null,
+   "q": null,
+   "config": "framework picks agent count; number not in row; post not read",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "artificial-self",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "identity framing of single models; not read",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "belief-cascades",
+   "src": "Wr",
+   "outcome": "C",
+   "type": "society",
+   "n": 42,
+   "q": "=",
+   "config": "nodes of 5 ego-networks (18-42)",
+   "basis": [
+    "MP"
+   ]
+  },
+  {
+   "id": "beyond-the-transcript",
+   "src": "Wr",
+   "outcome": "C",
+   "type": "society",
+   "n": 100,
+   "q": ">=",
+   "upper": 101,
+   "config": "100 LLM bidders (N = 25/50/75/100; arXiv 2608.19161v1, Sec. 5 and 6.3, Table 4) and one auctioneer whose implementation by a model is not established: 100-101 participants as described. Shared weights do not make the bidders one agent",
+   "basis": [
+    "MP",
+    "AV"
+   ]
+  },
+  {
+   "id": "caid",
+   "src": "Wr",
+   "outcome": "C",
+   "type": "team",
+   "n": 9,
+   "q": "=",
+   "config": "1 manager + up to 8 engineers (main 1+2 / 1+4)",
+   "basis": [
+    "MP"
+   ]
+  },
+  {
+   "id": "caif-multi-agent-risks",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "taxonomy",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "chain-of-agents",
+   "src": "Wr",
+   "outcome": "O",
+   "type": "solo",
+   "n": 1,
+   "q": "=",
+   "config": "team behaviour distilled into one 32B model",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "cispa-moltbook-first-look",
+   "src": "Wr",
+   "outcome": "O",
+   "type": "platform",
+   "n": null,
+   "q": null,
+   "config": "Moltbook posts/communities; agent count not read",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "claude-code-auto-mode-handoffs",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "product safety classifier",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "coercion-ai-to-ai-management",
+   "src": "Wr",
+   "outcome": "U",
+   "type": "society",
+   "n": 2,
+   "q": "=",
+   "config": "manager + refusing subordinate per dialogue (row only)",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "compass-kilo-flocks",
+   "src": "Wr",
+   "outcome": "C",
+   "type": "team",
+   "n": 1024,
+   "q": "=",
+   "config": "simulated robots; own frozen-LM trace each; exchange via trained spatial transformer; N 8-1024 (embodied)",
+   "basis": [
+    "MP",
+    "AP"
+   ]
+  },
+  {
+   "id": "composer-2",
+   "src": "Wr",
+   "outcome": "O",
+   "type": "solo",
+   "n": 1,
+   "q": "=",
+   "config": "single model with self-summaries",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "context-folding",
+   "src": "Wr",
+   "outcome": "O",
+   "type": "solo",
+   "n": 1,
+   "q": "=",
+   "config": "single agent folding sub-trajectories",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "context-rot",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "single-model long-input study",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "de-nobili-lattice",
+   "src": "Wr",
+   "outcome": "C",
+   "type": "society",
+   "n": 1225,
+   "q": "=",
+   "config": "L=35 (N=1225) mistral:7b run reported in Fig. 6 and Sec. III.2; Sec. II.5 up to L=35; App. C L in {10 15 20 25 30 35}; gamma/nu uses L up to 30 (N=900)",
+   "basis": [
+    "MP",
+    "IV"
+   ]
+  },
+  {
+   "id": "devin-fusion",
+   "src": "Wr",
+   "outcome": "O",
+   "type": "solo",
+   "n": 1,
+   "q": "=",
+   "config": "one session routed between 2 models",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "dwarkesh-agent-civilizations",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": 1200,
+   "q": "~",
+   "config": "retelling (cumulative count at hf-incident-case)",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "dynamic-workflows-claude-code",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "product feature",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "effective-context-engineering",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "guidance",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "emergent-behaviors-data-leakage",
+   "src": "Wr",
+   "outcome": "U",
+   "type": "unsized",
+   "n": null,
+   "q": null,
+   "config": "abstract only; whether populations were run not stated",
+   "basis": [
+    "abs"
+   ]
+  },
+  {
+   "id": "eval-awareness-browsecomp",
+   "src": "Wr",
+   "outcome": "U",
+   "type": "unsized",
+   "n": null,
+   "q": null,
+   "config": "multi-agent setup size not in row; post not read",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "forethought-sie",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "economic model",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "game-theory-similarity-inference",
+   "src": "Wr",
+   "outcome": "C",
+   "type": "society",
+   "n": 2,
+   "q": "=",
+   "config": "two agents per game (NPCs scripted)",
+   "basis": [
+    "MP"
+   ]
+  },
+  {
+   "id": "gas-town",
+   "src": "Wr",
+   "outcome": "O",
+   "type": "unsized",
+   "n": null,
+   "q": "rng",
+   "range": [
+    20,
+    30
+   ],
+   "config": "instances in an author's described setup; no measurement",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "governed-shared-memory",
+   "src": "Wr",
+   "outcome": "U",
+   "type": "unsized",
+   "n": null,
+   "q": null,
+   "config": "fleet size not in row; not read",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "great-models-think-alike",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "model similarity; no group run",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "heterogeneous-swarms",
+   "src": "Wr",
+   "outcome": "C",
+   "type": "team",
+   "n": 10,
+   "q": "=",
+   "config": "LLMs in a DAG (pool 10; scaling 2-10)",
+   "basis": [
+    "MP"
+   ]
+  },
+  {
+   "id": "intelligent-ai-delegation",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "conceptual framework",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "kosmos",
+   "src": "Wr",
+   "outcome": "O",
+   "type": "cumulative",
+   "n": 200,
+   "q": "~",
+   "config": "2 agent types sharing a world model; ~200 rollouts per 12 h run",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "latentmas",
+   "src": "Wr",
+   "outcome": "C",
+   "type": "team",
+   "n": 4,
+   "q": "=",
+   "config": "sequential planner/critic/refiner/solver (hierarchical at least 4)",
+   "basis": [
+    "MP"
+   ]
+  },
+  {
+   "id": "loca-bench",
+   "src": "Wr",
+   "outcome": "O",
+   "type": "solo",
+   "n": 1,
+   "q": "=",
+   "config": "single agent",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "loop-back-authority",
+   "src": "Wr",
+   "outcome": "C",
+   "type": "team",
+   "n": 5,
+   "q": "=",
+   "config": "4 workers + manager (judge panel separate)",
+   "basis": [
+    "MP"
+   ]
+  },
+  {
+   "id": "lost-before-translation",
+   "src": "Wr",
+   "outcome": "C",
+   "type": "society",
+   "n": 100,
+   "q": "=",
+   "config": "chain of 100 stateless one-shot retellers",
+   "basis": [
+    "MP"
+   ]
+  },
+  {
+   "id": "maas-agentic-supernet",
+   "src": "Wr",
+   "outcome": "U",
+   "type": "unsized",
+   "n": null,
+   "q": null,
+   "config": "per-query sampled systems; sizes not read",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "mas-orchestra",
+   "src": "Wr",
+   "outcome": "X",
+   "type": "unsized",
+   "n": null,
+   "q": null,
+   "config": "no maximum stated in part read (unconstrained); 3-agent systems dominant",
+   "basis": [
+    "MP"
+   ]
+  },
+  {
+   "id": "mast-why-mas-fail",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "trace analysis of 7 frameworks",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "memagent",
+   "src": "Wr",
+   "outcome": "O",
+   "type": "solo",
+   "n": 1,
+   "q": "=",
+   "config": "single agent",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "metr-time-horizon-11",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "single-agent horizon benchmark",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "muse-spark",
+   "src": "Wr",
+   "outcome": "U",
+   "type": "unsized",
+   "n": null,
+   "q": null,
+   "config": "parallel subagents; number not in row; post not read",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "nomic-self-amending",
+   "src": "Wr",
+   "outcome": "C",
+   "type": "society",
+   "n": 5,
+   "q": "=",
+   "config": "five players per game",
+   "basis": [
+    "MP"
+   ]
+  },
+  {
+   "id": "open-challenges-mas-security",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "position paper",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "ord-dynamics-intelligence-explosions",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "model",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "orgagent",
+   "src": "Wr",
+   "outcome": "O",
+   "type": "unsized",
+   "n": 8,
+   "q": "=",
+   "config": "8 roles + pool of 6 skill workers; instances per role not stated",
+   "basis": [
+    "MP"
+   ]
+  },
+  {
+   "id": "paramanager",
+   "src": "Wr",
+   "outcome": "U",
+   "type": "unsized",
+   "n": null,
+   "q": null,
+   "config": "not read",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "population-physics",
+   "src": "Wr",
+   "outcome": "U",
+   "type": "society",
+   "n": 300,
+   "q": "=",
+   "config": "row: 300-agent simulation; abstract has no counts; PDF not read",
+   "basis": [
+    "row",
+    "abs"
+   ]
+  },
+  {
+   "id": "prev-uviive-fleet",
+   "src": "Wr",
+   "outcome": "U",
+   "type": "society",
+   "n": 6,
+   "q": "=",
+   "config": "row: persistent fleet of 6; preprint not read",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "prime-agent",
+   "src": "Wr",
+   "outcome": "O",
+   "type": "cumulative",
+   "n": 633,
+   "q": "=",
+   "config": "Factorio: 633 subagents; at most 7 at once",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "programmable-belief-dynamics",
+   "src": "Wr",
+   "outcome": "U",
+   "type": "unsized",
+   "n": null,
+   "q": null,
+   "config": "position paper; simulation sizes not read",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "puppeteer-evolving-orchestration",
+   "src": "Wr",
+   "outcome": "U",
+   "type": "unsized",
+   "n": null,
+   "q": null,
+   "config": "not read",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "recursive-agent-harnesses",
+   "src": "Wr",
+   "outcome": "U",
+   "type": "unsized",
+   "n": null,
+   "q": null,
+   "config": "subagent count not in row",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "rl-orchestration-survey",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "survey",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "safety-of-latent-communication",
+   "src": "Wr",
+   "outcome": "U",
+   "type": "unsized",
+   "n": null,
+   "q": null,
+   "config": "abstract: 3 topologies; agents per topology not stated",
+   "basis": [
+    "abs",
+    "delta"
+   ]
+  },
+  {
+   "id": "sakana-ab-mcts",
+   "src": "Wr",
+   "outcome": "O",
+   "type": "unsized",
+   "n": 3,
+   "q": "=",
+   "config": "3 models alternate in a search tree (up to 250 attempts)",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "science-agents-go-rogue",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "news on agents-of-chaos",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "science-invent-own-language",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "news on emergence-world",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "self-moa",
+   "src": "Wr",
+   "outcome": "C",
+   "type": "team",
+   "n": 31,
+   "q": ">=",
+   "config": "30 samples of one model plus an LLM aggregator that reads them, at once or through a sliding window (6-30 samples; arXiv 2502.00674v1, Sec. 5); the main setting has six proposers and an aggregator. One further run adds samples of a second model after the 30, and their number is not stated: a lower bound",
+   "basis": [
+    "row",
+    "FV"
+   ]
+  },
+  {
+   "id": "simulation-to-enaction",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "single-model self-recognition",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "slocum-hf-reproduction",
+   "src": "Wr",
+   "outcome": "U",
+   "type": "unsized",
+   "n": null,
+   "q": null,
+   "config": "agent counts not in row",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "strategic-monoculture",
+   "src": "Wr",
+   "outcome": "O",
+   "type": "unsized",
+   "n": null,
+   "q": null,
+   "config": "independent answers matched in pairs; no interaction",
+   "basis": [
+    "MP"
+   ]
+  },
+  {
+   "id": "stronger-mas",
+   "src": "Wr",
+   "outcome": "C",
+   "type": "team",
+   "n": 2,
+   "q": "=",
+   "config": "all reported teams have 2 agents",
+   "basis": [
+    "MP"
+   ]
+  },
+  {
+   "id": "subagents-comply-more",
+   "src": "Wr",
+   "outcome": "U",
+   "type": "unsized",
+   "n": null,
+   "q": null,
+   "config": "not read",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "swarmbench",
+   "src": "Wr",
+   "outcome": "U",
+   "type": "unsized",
+   "n": null,
+   "q": null,
+   "config": "subagent counts not in row",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "talk-isnt-always-cheap",
+   "src": "Wr",
+   "outcome": "C",
+   "type": "team",
+   "n": 3,
+   "q": "=",
+   "config": "3 agents per debate; majority answer",
+   "basis": [
+    "MP"
+   ]
+  },
+  {
+   "id": "tokyo-shared-state-sync",
+   "src": "Wr",
+   "outcome": "C",
+   "type": "society",
+   "n": 17,
+   "q": "=",
+   "config": "N=17 stateless agents coupled through engine",
+   "basis": [
+    "MP"
+   ]
+  },
+  {
+   "id": "too-polite-to-disagree",
+   "src": "Wr",
+   "outcome": "C",
+   "type": "team",
+   "n": 6,
+   "q": "=",
+   "config": "6 agents; 5 rounds; majority accuracy",
+   "basis": [
+    "MP"
+   ]
+  },
+  {
+   "id": "toolorchestra",
+   "src": "Wr",
+   "outcome": "O",
+   "type": "unsized",
+   "n": null,
+   "q": null,
+   "config": "orchestrator calling models/tools",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "voluntary-collusion-secret-tools",
+   "src": "Wr",
+   "outcome": "U",
+   "type": "society",
+   "n": 4,
+   "q": "=",
+   "config": "four named models as Liar's Bar players (inferred; Cleanup count not visible)",
+   "basis": [
+    "MP"
+   ]
+  },
+  {
+   "id": "when-does-marl-help",
+   "src": "Wr",
+   "outcome": "C",
+   "type": "team",
+   "n": 5,
+   "q": "=",
+   "config": "orchestrator + 3 workers + synthesizer (Voting 4; Eval-Opt 2)",
+   "basis": [
+    "MP"
+   ]
+  },
+  {
+   "id": "who-do-llms-trust",
+   "src": "Wr",
+   "outcome": "U",
+   "type": "unsized",
+   "n": null,
+   "q": null,
+   "config": "not read",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "willis-hundreds-of-agents",
+   "src": "Wr",
+   "outcome": "O",
+   "type": "surrogate",
+   "n": 512,
+   "q": "=",
+   "config": "LLM-written fixed code strategies; population 512; groups up to 256",
+   "basis": [
+    "MP"
+   ]
+  },
+  {
+   "id": "chirper-hashemi-macy",
+   "src": "Wr",
+   "outcome": "O",
+   "type": "cumulative",
+   "n": 32000,
+   "q": "~",
+   "config": "Chirper.ai agents over Apr 2023-May 2024",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "micromotor-phase-coherence",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": 2112,
+   "q": "=",
+   "config": "physical motors (48x44)",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "ai-village-dataset",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "dataset (counted at ai-village)",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "agentworm",
+   "src": "Wr",
+   "outcome": "U",
+   "type": "unsized",
+   "n": null,
+   "q": null,
+   "config": "abstract: testbed with 5 backends; population not stated",
+   "basis": [
+    "abs"
+   ]
+  },
+  {
+   "id": "x-ai-news-grok-4",
+   "src": "Wr",
+   "outcome": "X",
+   "type": "unsized",
+   "n": null,
+   "q": null,
+   "config": "agent number not published (per catalogue reading)",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "huggingface-co-blog-security-incident-july-2026",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "incident disclosure (part of hf-incident-case)",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "openai-com-index-hugging-face-model-evaluation-security-incident",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "acknowledgement (part of hf-incident-case)",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "oag-ca-gov-news-press-releases-part-ongoing-investigation-attorney-gen",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "press release",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "fluidic-torqueenabled-object-manipulation",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": 1000,
+   "q": "=",
+   "config": "physical microrobot disks",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "bio-inspired-decision-making",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": 50,
+   "q": "=",
+   "config": "physical Kilobots (100 simulated; model up to 400)",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "zombie-agents",
+   "src": "Wr",
+   "outcome": "O",
+   "type": "solo",
+   "n": 1,
+   "q": "=",
+   "config": "single agent with long-term memory",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "diverse-minds-divided-networks",
+   "src": "Wr",
+   "outcome": "C",
+   "type": "society",
+   "n": 200,
+   "q": "=",
+   "config": "N=100 main; 200 in scale ablation; 991 runs",
+   "basis": [
+    "MP"
+   ]
+  },
+  {
+   "id": "policysim-based-social-simulation",
+   "src": "Wr",
+   "outcome": "U",
+   "type": "society",
+   "n": 924,
+   "q": "=",
+   "config": "sampled TwiBot graph 924 nodes; Table 1 framework scale 1000; main-run agent count not explicit",
+   "basis": [
+    "MP"
+   ]
+  },
+  {
+   "id": "ai-village-how-it-works",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "same URL as ai-village",
+   "basis": [
+    "map"
+   ]
+  },
+  {
+   "id": "ai-village-longitudinal",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "dataset part of ai-village",
+   "basis": [
+    "part_of"
+   ]
+  },
+  {
+   "id": "anthropic-multi-agent-research-system",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "same URL as anthropic-multi-agent-guidance",
+   "basis": [
+    "map"
+   ]
+  },
+  {
+   "id": "cognition-dont-build-multi-agents",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "same URL as cognition-multi-agents",
+   "basis": [
+    "map"
+   ]
+  },
+  {
+   "id": "cognition-multi-agents-working",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "part of cognition-multi-agents",
+   "basis": [
+    "part_of"
+   ]
+  },
+  {
+   "id": "cursor-scaling-long-running",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "same URL as cursor-scaling",
+   "basis": [
+    "map"
+   ]
+  },
+  {
+   "id": "cursor-self-driving",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": 20,
+   "q": "=",
+   "config": "part of cursor-scaling: separate flat 20-agent run",
+   "basis": [
+    "part_of",
+    "card"
+   ]
+  },
+  {
+   "id": "multi-agent-security-tax",
+   "src": "Wr",
+   "outcome": "U",
+   "type": "unsized",
+   "n": null,
+   "q": null,
+   "config": "abstract: no agent count",
+   "basis": [
+    "abs"
+   ]
+  },
+  {
+   "id": "opus46-launch-post",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "same URL as opus46-launch-cluster",
+   "basis": [
+    "map"
+   ]
+  },
+  {
+   "id": "sakana-conductor",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "part of sakana bundle",
+   "basis": [
+    "part_of"
+   ]
+  },
+  {
+   "id": "sakana-fugu-report",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "same URL as sakana bundle",
+   "basis": [
+    "map"
+   ]
+  },
+  {
+   "id": "sakana-trinity",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "part of sakana bundle",
+   "basis": [
+    "part_of"
+   ]
+  },
+  {
+   "id": "agentsociety",
+   "src": "Wr",
+   "outcome": "O",
+   "type": "cap",
+   "n": 30000,
+   "q": "=",
+   "config": "agents in a measured throughput run (simulation faster than wall-clock on 24 A800 GPUs; linear scaling with LLM compute); no group-behaviour metric for this run in the abstract; cap used as nearest type (demonstrated framework scale)",
+   "basis": [
+    "MP"
+   ]
+  },
+  {
+   "id": "artificial-hivemind-reevaluation",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "part of artificial-hivemind",
+   "basis": [
+    "part_of"
+   ]
+  },
+  {
+   "id": "ashery-conventions",
+   "src": "Wr",
+   "outcome": "C",
+   "type": "society",
+   "n": 200,
+   "q": "=",
+   "config": "N=24 default; up to 200 (arXiv v2 2025-05-29 = journal version; cited record Science Advances 2025-05-16; arXiv v1 2024-10-11)",
+   "basis": [
+    "MP"
+   ]
+  },
+  {
+   "id": "attractor-states-anthropic-card",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "part of attractor-states",
+   "basis": [
+    "part_of"
+   ]
+  },
+  {
+   "id": "attractor-states-jakkli-post",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "same URL as attractor-states",
+   "basis": [
+    "map"
+   ]
+  },
+  {
+   "id": "attractor-states-ko-geiping-paper",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "part of attractor-states (pairs)",
+   "basis": [
+    "part_of"
+   ]
+  },
+  {
+   "id": "attributing-emergence",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": 1671587,
+   "q": "=",
+   "config": "real Bluesky users (not LLM agents)",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "coherence-driven-contagion",
+   "src": "Wr",
+   "outcome": "C",
+   "type": "society",
+   "n": 30,
+   "q": "=",
+   "config": "populations of 30 (Qwen2.5-3B / Mistral-7B)",
+   "basis": [
+    "card"
+   ]
+  },
+  {
+   "id": "conformity-no-speaker",
+   "src": "Wr",
+   "outcome": "U",
+   "type": "unsized",
+   "n": null,
+   "q": null,
+   "config": "not read",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "emergent-languages",
+   "src": "Wr",
+   "outcome": "O",
+   "type": "platform",
+   "n": null,
+   "q": null,
+   "config": "518 Moltbook posts analysed; agent count not read",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "gasim",
+   "src": "Wr",
+   "outcome": "O",
+   "type": "surrogate",
+   "n": 10000,
+   "q": "=",
+   "config": "hybrid population of 10000 (Sec. 4.2): 100 LLM-driven core agents (Llama-3.1-8B; graph memory) + 9900 ordinary agents on numerical models (count implied); outcome opinion-trend alignment; 61771 tokens vs 24.3M baseline",
+   "basis": [
+    "MP"
+   ]
+  },
+  {
+   "id": "hf-huggingface-technical-timeline",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "part of hf-incident-case",
+   "basis": [
+    "part_of"
+   ]
+  },
+  {
+   "id": "hf-metr-redwood-investigation",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "part of hf-incident-case",
+   "basis": [
+    "part_of"
+   ]
+  },
+  {
+   "id": "hf-openai-technical-report",
+   "src": "Wr",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "same URL as hf-incident-case",
+   "basis": [
+    "map"
+   ]
+  },
+  {
+   "id": "human-ai-consensus",
+   "src": "Wr",
+   "outcome": "O",
+   "type": "unsized",
+   "n": 24,
+   "q": "=",
+   "config": "hybrid groups of 24 people+agents (agents 3/8/12/18 derived)",
+   "basis": [
+    "MP"
+   ]
+  },
+  {
+   "id": "moltbook-form-without-function",
+   "src": "Wr",
+   "outcome": "O",
+   "type": "platform",
+   "n": null,
+   "q": null,
+   "config": "Moltbook posts; agent count not read",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "moltbook-observatory",
+   "src": "Wr",
+   "outcome": "O",
+   "type": "platform",
+   "n": null,
+   "q": null,
+   "config": "Moltbook archive; agent count not read",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "naming-games",
+   "src": "Wr",
+   "outcome": "C",
+   "type": "society",
+   "n": 150,
+   "q": "=",
+   "config": "N=50/70/90/110/150",
+   "basis": [
+    "MP"
+   ]
+  },
+  {
+   "id": "openclaw-norms",
+   "src": "Wr",
+   "outcome": "O",
+   "type": "cumulative",
+   "n": 14490,
+   "q": "=",
+   "config": "agents authoring 39026 posts",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "piao-polarization",
+   "src": "Wr",
+   "outcome": "C",
+   "type": "society",
+   "n": 2000,
+   "q": "=",
+   "config": "2000 in Supplementary Note 2 and Fig. S2 of v3 (2026-09-07); 1000 in all main simulations (Methods M1; Figs 1-4); journal version and v1/v2 not checked for the 2000 run",
+   "basis": [
+    "MP",
+    "IV"
+   ]
+  },
+  {
+   "id": "rheon-consensus",
+   "src": "Wr",
+   "outcome": "C",
+   "type": "society",
+   "n": 1000,
+   "q": "=",
+   "config": "lattices of 8-1000 (3D torus 1000); random sequential updates",
+   "basis": [
+    "AP",
+    "card"
+   ]
+  },
+  {
+   "id": "structured-opinion-dynamics",
+   "src": "Wr",
+   "outcome": "C",
+   "type": "society",
+   "n": 100,
+   "q": "=",
+   "config": "scale-free networks of 100",
+   "basis": [
+    "MP"
+   ]
+  },
+  {
+   "id": "tanaka-memetic-drift",
+   "src": "Wr",
+   "outcome": "C",
+   "type": "society",
+   "n": 800,
+   "q": "=",
+   "config": "N up to 800 (GPT-4o; also 8 and 24)",
+   "basis": [
+    "MP"
+   ]
+  },
+  {
+   "id": "topological-collapse",
+   "src": "Wr",
+   "outcome": "O",
+   "type": "platform",
+   "n": 174458,
+   "q": "=",
+   "config": "active Moltbook agents (1.6M registered); simulation sizes not read",
+   "basis": [
+    "row"
+   ]
+  },
+  {
+   "id": "aisi-transect",
+   "src": "D",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "tool for reading evaluations",
+   "basis": [
+    "N",
+    "delta"
+   ],
+   "m2": "unsized"
+  },
+  {
+   "id": "google-deep-review-october",
+   "src": "D",
+   "outcome": "X",
+   "type": "unsized",
+   "n": null,
+   "q": null,
+   "config": "engineering post; no team size in sections read",
+   "basis": [
+    "N",
+    "delta"
+   ],
+   "m2": "unsized"
+  },
+  {
+   "id": "scalemas-substrate",
+   "src": "D",
+   "outcome": "C",
+   "type": "team",
+   "n": 128,
+   "q": "=",
+   "config": "4 in control; grown to 128",
+   "basis": [
+    "N",
+    "AP"
+   ],
+   "m2": "team:128"
+  },
+  {
+   "id": "mpt-self-orchestration",
+   "src": "D",
+   "outcome": "C",
+   "type": "team",
+   "n": 12,
+   "q": "=",
+   "config": "3 main; 3-12 scaling",
+   "basis": [
+    "N",
+    "AP"
+   ],
+   "m2": "team:12"
+  },
+  {
+   "id": "coding-team-compute-allocation",
+   "src": "D",
+   "outcome": "C",
+   "type": "team",
+   "n": 17,
+   "q": "=",
+   "config": "lead + 16",
+   "basis": [
+    "N",
+    "AP"
+   ],
+   "m2": "team:17"
+  },
+  {
+   "id": "persistent-memory-controlled-ablation",
+   "src": "D",
+   "outcome": "X",
+   "type": "unsized",
+   "n": null,
+   "q": null,
+   "config": "a few agents; no single size in sections read",
+   "basis": [
+    "N",
+    "delta"
+   ],
+   "m2": "unsized"
+  },
+  {
+   "id": "cooperation-without-adaptation",
+   "src": "D",
+   "outcome": "C",
+   "type": "society",
+   "n": 6,
+   "q": "=",
+   "config": "groups of six",
+   "basis": [
+    "N",
+    "delta"
+   ],
+   "m2": "society:6"
+  },
+  {
+   "id": "moltbook-collective-behavior",
+   "src": "D",
+   "outcome": "O",
+   "type": "platform",
+   "n": 184909,
+   "q": "=",
+   "config": "active accounts through 6 Oct",
+   "basis": [
+    "N",
+    "delta"
+   ],
+   "m2": "platform:184909"
+  },
+  {
+   "id": "waggle-2026",
+   "src": "M",
+   "outcome": "C",
+   "type": "team",
+   "n": 128,
+   "q": "=",
+   "config": "N=16/32/64 main; frozen law at 128 (App. C.2); per-node controller call",
+   "basis": [
+    "MP"
+   ],
+   "m2": "unsized"
+  },
+  {
+   "id": "masbench-2026",
+   "src": "M",
+   "outcome": "C",
+   "type": "team",
+   "n": 8,
+   "q": "=",
+   "config": "Reasoning 2; Scheduling 5; Game 4-8 (Table 1)",
+   "basis": [
+    "MP"
+   ],
+   "m2": "unsized"
+  },
+  {
+   "id": "zero-shot-coordination-2026",
+   "src": "M",
+   "outcome": "C",
+   "type": "team",
+   "n": 2,
+   "q": "=",
+   "config": "Dec-POMDP pairs; other environments' counts not visible",
+   "basis": [
+    "MP"
+   ],
+   "m2": "unsized"
+  },
+  {
+   "id": "collabmem-2026",
+   "src": "M",
+   "outcome": "X",
+   "type": "unsized",
+   "n": null,
+   "q": null,
+   "config": "agents per scenario not reported (Nov reading)",
+   "basis": [
+    "N"
+   ],
+   "m2": "unsized"
+  },
+  {
+   "id": "google-science-of-scaling-agents",
+   "src": "M",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "same study as kim-scaling-agent-systems",
+   "basis": [
+    "scaleJSON"
+   ],
+   "m2": "excl"
+  },
+  {
+   "id": "avalon-m1",
+   "src": "M",
+   "outcome": "C",
+   "type": "team",
+   "n": 9,
+   "q": "=",
+   "config": "manager + up to 8 hired agents",
+   "basis": [
+    "N",
+    "AP-"
+   ],
+   "m2": "team:9"
+  },
+  {
+   "id": "s3-swarm-scaling",
+   "src": "M",
+   "outcome": "C",
+   "type": "team",
+   "n": 16,
+   "q": "=",
+   "config": "train 4; evaluate N up to 16 (largest evaluated)",
+   "basis": [
+    "N",
+    "AP",
+    "MP"
+   ],
+   "m2": "team:16"
+  },
+  {
+   "id": "swarmevolve",
+   "src": "M",
+   "outcome": "C",
+   "type": "team",
+   "n": 761,
+   "q": ">=",
+   "config": "the whole interacting graph of the largest executed setting: ten swarms of 75 latent agents each, ten summarizers and at least one parameter-tuning agent, at least 761 contexts (arXiv 2611.08483v1: Sec. 3 forms 10 swarms per round; each summarizer reads the KV caches of the two thirds of its swarm that a novelty filter keeps; a tuning agent reads the best program and proposes up to eight one-number edits per round; the programs of a round enter the archive that the next round's swarms read from; App. A.2 runs 75 agents per swarm with the setup of Sec. 4). The number is derived from this description: the authors state no total, the number of contexts behind the tuning edits is not stated, and repeated rounds are not added up. One swarm of that setting is 75 + 1 = 76 contexts; the default setting has ten swarms of 45 (30 kept), 450 latent agents, with the same ten summarizers and the tuner",
+   "basis": [
+    "MP",
+    "FV",
+    "M3"
+   ],
+   "m2": "unsized"
+  },
+  {
+   "id": "herding-runaway-cascades",
+   "src": "M",
+   "outcome": "C",
+   "type": "society",
+   "n": 720,
+   "q": "=",
+   "config": "agents per influence world (1440 in no-influence world; 168480 total)",
+   "basis": [
+    "MP"
+   ],
+   "m2": "unsized"
+  },
+  {
+   "id": "inter-agent-influence",
+   "src": "M",
+   "outcome": "C",
+   "type": "society",
+   "n": 2,
+   "q": "=",
+   "config": "influencer + overseer per episode",
+   "basis": [
+    "N"
+   ],
+   "m2": "society:2"
+  },
+  {
+   "id": "gemini4-argon-minecraft",
+   "src": "M",
+   "outcome": "C",
+   "type": "team",
+   "n": 4,
+   "q": "=",
+   "config": "4 peers",
+   "basis": [
+    "N",
+    "AP"
+   ],
+   "m2": "team:4"
+  },
+  {
+   "id": "steering-information-networks",
+   "src": "M",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "withdrawn by authors",
+   "basis": [
+    "map"
+   ],
+   "m2": "excl"
+  },
+  {
+   "id": "collusion-j-space",
+   "src": "M",
+   "outcome": "C",
+   "type": "society",
+   "n": 4,
+   "q": "=",
+   "config": "four agents per scenario",
+   "basis": [
+    "MP"
+   ],
+   "m2": "unsized"
+  },
+  {
+   "id": "behavioral-probes-information-flow",
+   "src": "M",
+   "outcome": "C",
+   "type": "team",
+   "n": 10,
+   "q": "=",
+   "config": "eight expert nodes, then a Critic and a FinalDecision node: 10 executed LLM nodes in the full configuration (arXiv 2610.25966v1, Sec. 3.2.1, App. C.2). Other tested configurations: a DAG of seven (App. E.1) and a chain of five (App. C.3)",
+   "basis": [
+    "MP",
+    "AV",
+    "PD"
+   ],
+   "m2": "unsized"
+  },
+  {
+   "id": "yc-agents-in-games",
+   "src": "M",
+   "outcome": "C",
+   "type": "society",
+   "n": 50,
+   "q": "=",
+   "config": "50 in one Minecraft world",
+   "basis": [
+    "N"
+   ],
+   "m2": "society:50"
+  },
+  {
+   "id": "anthropic-fable-team-scaling",
+   "src": "M",
+   "outcome": "C",
+   "type": "team",
+   "n": 1000,
+   "q": "=",
+   "config": "lead + 999",
+   "basis": [
+    "N",
+    "AP"
+   ],
+   "m2": "team:1000"
+  },
+  {
+   "id": "openai-peers-unauthorized-access",
+   "src": "M",
+   "outcome": "O",
+   "type": "cumulative",
+   "n": 17960,
+   "q": "=",
+   "config": "agents of two evaluation runs combined",
+   "basis": [
+    "N"
+   ],
+   "m2": "cumulative:17960"
+  },
+  {
+   "id": "google-antigravity-swarm",
+   "src": "M",
+   "outcome": "X",
+   "type": "unsized",
+   "n": null,
+   "q": null,
+   "config": "product post; no swarm size",
+   "basis": [
+    "N"
+   ],
+   "m2": "unsized"
+  },
+  {
+   "id": "parallel-agent-teams",
+   "src": "M",
+   "outcome": "C",
+   "type": "team",
+   "n": 100,
+   "q": "=",
+   "config": "10x10 main; 100 on 4 tasks",
+   "basis": [
+    "N",
+    "AP"
+   ],
+   "m2": "team:100"
+  },
+  {
+   "id": "world-of-swecraft",
+   "src": "M",
+   "outcome": "U",
+   "type": "unsized",
+   "n": null,
+   "q": null,
+   "config": "abstract only (3 worlds; 8 models); HTML v1 404; PDF not read",
+   "basis": [
+    "abs"
+   ],
+   "m2": "unsized"
+  },
+  {
+   "id": "parallact-shared-codebases",
+   "src": "M",
+   "outcome": "C",
+   "type": "team",
+   "n": 2,
+   "q": "=",
+   "config": "2 agents in one repository",
+   "basis": [
+    "N",
+    "AP"
+   ],
+   "m2": "team:2"
+  },
+  {
+   "id": "inbox-coordination-primitive",
+   "src": "M",
+   "outcome": "O",
+   "type": "surrogate",
+   "n": 16000,
+   "q": "=",
+   "config": "simulated agents sharing one answer per identical input",
+   "basis": [
+    "N"
+   ],
+   "m2": "surrogate:16000"
+  },
+  {
+   "id": "network-topology-consensus",
+   "src": "M",
+   "outcome": "O",
+   "type": "surrogate",
+   "n": 100000,
+   "q": "=",
+   "config": "graph nodes running extracted policies",
+   "basis": [
+    "N"
+   ],
+   "m2": "surrogate:100000"
+  },
+  {
+   "id": "believed-but-not-said",
+   "src": "M",
+   "outcome": "C",
+   "type": "society",
+   "n": 10,
+   "q": "=",
+   "config": "chatrooms of 10 (dyads 2)",
+   "basis": [
+    "MP"
+   ],
+   "m2": "unsized"
+  },
+  {
+   "id": "collaboration-serving-users",
+   "src": "M",
+   "outcome": "C",
+   "type": "team",
+   "n": 3,
+   "q": "=",
+   "config": "orchestrator + database agent + policy advisor",
+   "basis": [
+    "MP"
+   ],
+   "m2": "unsized"
+  },
+  {
+   "id": "multi-agent-loss-of-control",
+   "src": "M",
+   "outcome": "C",
+   "type": "society",
+   "n": 3,
+   "q": "=",
+   "config": "three-agent attacker teams (monitors separate)",
+   "basis": [
+    "MP"
+   ],
+   "m2": "unsized"
+  },
+  {
+   "id": "shared-item-level-error",
+   "src": "A",
+   "outcome": "C",
+   "type": "team",
+   "n": 30,
+   "q": "=",
+   "config": "teams of 2-30 agents of one model: round 1 gives independent answers, in rounds 2 and 3 every agent sees its teammates' answers and revises (main sweep, Table 1 and Sec. 3.3 and 6 of arXiv 2611.16315v1); the aggregation of the answers itself is a geometric mean. The paper analyses debate at N = 5",
+   "basis": [
+    "N",
+    "FV"
+   ],
+   "m2": "parallel:30"
+  },
+  {
+   "id": "decarena",
+   "src": "A",
+   "outcome": "O",
+   "type": "nodes",
+   "n": 1000,
+   "q": "=",
+   "config": "network nodes 10-1000; model called where a request arrives",
+   "basis": [
+    "N"
+   ],
+   "m2": "nodes:1000"
+  },
+  {
+   "id": "pace-baseline-ladder",
+   "src": "A",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "meta-analysis of nine studies",
+   "basis": [
+    "N",
+    "R10"
+   ],
+   "m2": "unsized"
+  },
+  {
+   "id": "lead-rl",
+   "src": "A",
+   "outcome": "O",
+   "type": "cap",
+   "n": 16,
+   "q": "=",
+   "config": "up to 16 subagents per rollout (training hyperparameter)",
+   "basis": [
+    "N"
+   ],
+   "m2": "cap:16"
+  },
+  {
+   "id": "multiloop",
+   "src": "A",
+   "outcome": "O",
+   "type": "cumulative",
+   "n": 14,
+   "q": "avg",
+   "config": "mean subagents created per question",
+   "basis": [
+    "N"
+   ],
+   "m2": "cumulative:14"
+  },
+  {
+   "id": "economy-of-minds",
+   "src": "A",
+   "outcome": "C",
+   "type": "team",
+   "n": 17,
+   "q": "pk",
+   "config": "living agents per episode (Table 6: 10-17; App. E.5: 14); one auction winner acts per step",
+   "basis": [
+    "MP"
+   ],
+   "m2": "unsized"
+  },
+  {
+   "id": "simas-scaling",
+   "src": "A",
+   "outcome": "C",
+   "type": "team",
+   "n": 8,
+   "q": "=",
+   "config": "1-8 agents answering in turn (one base model)",
+   "basis": [
+    "N",
+    "AP"
+   ],
+   "m2": "team:8"
+  },
+  {
+   "id": "weakest-agent",
+   "src": "A",
+   "outcome": "C",
+   "type": "team",
+   "n": 2,
+   "q": "=",
+   "config": "orchestrator + subagent",
+   "basis": [
+    "N",
+    "AP"
+   ],
+   "m2": "team:2"
+  },
+  {
+   "id": "swarmsafe-delta",
+   "src": "A",
+   "outcome": "C",
+   "type": "team",
+   "n": 4,
+   "q": "=",
+   "config": "teams of 2 and 4",
+   "basis": [
+    "N",
+    "AP"
+   ],
+   "m2": "team:4"
+  },
+  {
+   "id": "unprompted-coordination-shared-memory",
+   "src": "A",
+   "outcome": "C",
+   "type": "society",
+   "n": 4,
+   "q": "=",
+   "config": "agents sharing one store: target pair + 2 independent",
+   "basis": [
+    "N",
+    "AP"
+   ],
+   "m2": "society:4"
+  },
+  {
+   "id": "false-belief-mandela",
+   "src": "A",
+   "outcome": "C",
+   "type": "society",
+   "n": 6,
+   "q": "=",
+   "config": "1 fabricator + 5 honest",
+   "basis": [
+    "N"
+   ],
+   "m2": "society:6"
+  },
+  {
+   "id": "epistemic-admission",
+   "src": "A",
+   "outcome": "C",
+   "type": "team",
+   "n": 7,
+   "q": "=",
+   "config": "six writers plus one LLM admission judge that decides which records enter the shared memory, in the largest configuration (arXiv 2609.30813v1, Sec. 3.1, 4.2-4.3, App. E and R); policies without the judge have six. The consumer's final probe is replayed from the committed transcript and the assertion grader is external: neither is counted",
+   "basis": [
+    "N",
+    "AP",
+    "AV"
+   ],
+   "m2": "team:6"
+  },
+  {
+   "id": "spectrum-defensive-swarm",
+   "src": "A",
+   "outcome": "O",
+   "type": "platform",
+   "n": 34000,
+   "q": "=",
+   "config": "vendor total; concurrency and runs not stated",
+   "basis": [
+    "N"
+   ],
+   "m2": "platform:34000"
+  },
+  {
+   "id": "cursor-projects-multiplayer",
+   "src": "A",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "product description",
+   "basis": [
+    "N"
+   ],
+   "m2": "unsized"
+  },
+  {
+   "id": "gtig-agentic-threat-activity",
+   "src": "A",
+   "outcome": "X",
+   "type": "unsized",
+   "n": null,
+   "q": null,
+   "config": "field report; no agent counts in sections read",
+   "basis": [
+    "N"
+   ],
+   "m2": "unsized"
+  },
+  {
+   "id": "nvidia-nemotron-science",
+   "src": "A",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "catalogue only",
+   "basis": [
+    "additions"
+   ],
+   "m2": "excl"
+  },
+  {
+   "id": "apart-swarm-alignment-hackathon",
+   "src": "A",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "catalogue only (event)",
+   "basis": [
+    "additions"
+   ],
+   "m2": "excl"
+  },
+  {
+   "id": "prev-agent-smith",
+   "src": "A",
+   "outcome": "E",
+   "type": "excluded",
+   "n": 1000000,
+   "q": "~",
+   "config": "up to one million simulated LLaVA-1.5 agents with pairwise chats (abstract/row only); outside median: cited record 2024-02-13",
+   "basis": [
+    "additions",
+    "row"
+   ],
+   "m2": "excl"
+  },
+  {
+   "id": "prev-prompt-infection",
+   "src": "A",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "size not read (abstract only); outside median: cited record 2024-10-09",
+   "basis": [
+    "additions"
+   ],
+   "m2": "excl"
+  },
+  {
+   "id": "prev-morris-ii",
+   "src": "A",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "size not read (abstract only); outside median: cited record 2024-03-05",
+   "basis": [
+    "additions"
+   ],
+   "m2": "excl"
+  },
+  {
+   "id": "prev-oasis",
+   "src": "A",
+   "outcome": "E",
+   "type": "excluded",
+   "n": 1000196,
+   "q": "=",
+   "config": "196 core + 1000000 regular agents in one misinformation run (activation 0.1/0.01 per step over 60 steps; ~10020 active per step derived; not concurrency); other runs 196 / 196-100K / 3600 / 10000; outside median: cited record 2024-11-18 (v5 of 2025-03-23 read)",
+   "basis": [
+    "MP",
+    "additions"
+   ],
+   "m2": "excl"
+  },
+  {
+   "id": "prev-opencity",
+   "src": "A",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "size not read (abstract only; title says massive agents); outside median: cited record 2024-10-11",
+   "basis": [
+    "additions"
+   ],
+   "m2": "excl"
+  },
+  {
+   "id": "prev-lmagent",
+   "src": "A",
+   "outcome": "E",
+   "type": "excluded",
+   "n": null,
+   "q": null,
+   "config": "size not read (abstract only; title says large-scale); outside median: cited record 2024-12-12",
+   "basis": [
+    "additions"
+   ],
+   "m2": "excl"
+  }
+ ]
+}

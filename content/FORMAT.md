@@ -1,14 +1,28 @@
 # Content format
 
-The detailed survey is one continuous page per language, `site/ru/survey-2026-10-19.html` and `site/en/survey-2026-10-19.html`
-(until 19 October 2026 it was `index.html`; since 12 November 2026 `index.html` is the Field edition, built from `field/` by
-`scripts/build_field.py`, see the README). Its text comes from one
-Markdown file per former page in `content/ru/` and the same file name in `content/en/`. The two languages are parallel:
-the same blocks, cards, figures, tables and links in the same order. `scripts/build_site.py` renders them in the order set by
-`scripts/longread.py`; `scripts/check_content.py` checks syntax, RU/EN parity and preservation; `scripts/check_coverage.py`
-checks that every card, figure, link, heading and block of the sources (and of a former multipage build, with `--old`) is on the
-single page. The prologue's topology scene and the Agensh scene come from `scripts/site_story.py`; the other native scenes from
-`scripts/scenes.py` and `scripts/scenes_mech.py`, not from these files.
+`content/ru/` and `content/en/` hold the survey's text: one Markdown file per chapter, the same file name in both
+languages. The two languages are parallel: the same blocks, cards, figures, tables and links in the same order.
+`scripts/check_content.py` checks syntax and RU/EN parity.
+
+This text is current and goes on changing. It feeds the research blocks of the Field page (`site/<lang>/index.html`,
+`delivery/Swarm-Field-*.html`): `scripts/field_research.py` takes a card by its id, shows its `lead:` line as the result
+and its body as what opens, with its figures. Which cards a block shows, and its connecting text, are in
+`field/{ru,en}.json` under `"research"`. Every card of these files stands in exactly one block of that page
+(`scripts/check_field.py` fails otherwise), so a link between cards stays on the page. The page also takes: the
+`:::timeline` of `ch02.md` (the chronicle in the scale block), the `!fig dash_*` lines of `ch01.md` (the six charts of the
+3 October snapshot, shown as dated history), each chapter's `:::related` table (the list at the end of a block), the table
+that `ch05.md` keeps after its related-work list (physical swarms), and a figure that a chapter shows outside any card
+(it joins the card of the work that `data/figures.json` names). A reference to a chapter in a card (`гл. 4`, `Chapter 5`)
+becomes a link to the block that holds that chapter's works (`"chapters"` in `field/ru.json`). A card of a work added after
+19 October stands in the section of the argument it belongs to, like any other card; its date is in its tag. `COVERAGE.md`
+(`scripts/coverage_map.py`) lists where every earlier card, figure and added record is on the page.
+
+The detailed survey of 19 October 2026 (`site/<lang>/survey-2026-10-19.html`) is no longer rendered from these files.
+Its pages are frozen in `archive/survey-2026-10-19/` together with the Markdown they were rendered from, and
+`scripts/build_site.py` copies them from there; see that folder's README. `scripts/check_coverage.py` and
+`scripts/check_scenes.py` check the frozen pages against the frozen Markdown. What this file says below about parts,
+plates, native scenes and addresses of "the single page" describes that survey's renderer (`scripts/build_site.py`,
+`scripts/longread.py`, `scripts/scenes.py`, `scripts/site_story.py`), which reads the frozen copy.
 
 ## Files
 
@@ -51,9 +65,10 @@ A block opens with `:::kind args` on its own line and closes with `:::` on its o
 | `:::cover` | `index.md` only: `kicker:`, `title:`, `subtitle:`, `lede:`, `meta:` lines. On the site it becomes the intro under the topology scene, followed by the route through the parts; large counts are read from `data/stats.json`; parts of `meta` separated by ` · ` that contain `{{stat:…}}` are omitted to avoid repeating those counts. |
 | `:::corpus`, `:::sources` | Placeholders filled by the builder. |
 
-`<work-id>` is the canonical ID from the current catalogue: `data/works.json` (the registry as of 3 October 2026, see
-`data/interface.md`) with the dated supplements applied by `scripts/catalogue.py` (`updates/2026-10-19/catalogue.json`,
-checked against the registry's bytes). Never invent or rename IDs. Cards of works a supplement added are tagged with its
+`<work-id>` is the canonical ID from the current catalogue (`scripts/catalogue.py`, `current()`): `data/works.json` (the
+registry as of 3 October 2026, see `data/interface.md`), the supplement of 19 October (`updates/2026-10-19/catalogue.json`,
+checked against the registry's bytes) and the records added since (`updates/2026-11-12/map-catalogue.json`,
+`updates/2026-11-17/additions.json`). Never invent or rename IDs; a new work gets its record first. Cards of works a supplement added are tagged with its
 date instead of an evidence class and topics: those works are outside the analytic corpus, so they carry no class, topic
 or scale. Their display fields (titles, authors, organizations, status, the dated note) are in
 `data/i18n/passports_2026-10-19.json`.
@@ -61,6 +76,8 @@ or scale. Their display fields (titles, authors, organizations, status, the date
 ## Figures
 
 `!fig <file> | caption | credit` on its own line (inside or outside a card). `<file>` is a file name in `assets/figures/` (or `assets/charts/` for the review's own charts, names starting with `dash_`). Captions and credits are translated; file names are not.
+
+A file in `assets/figures/` is the original as its source serves it and is never replaced: the frozen survey shows the 46 files it had on 19 October, pinned by hash in its manifest. A figure of a newly added work is a new file there, with its record (source address, rights, hash) in `data/figures-2026-11.json`. The Field page shows a derivative of each figure it uses, made by `scripts/build_field_figures.py` into `assets/field/figures/`.
 
 ## Links
 

@@ -3,7 +3,8 @@
 
   python scripts/qa_field.py [OUTDIR]          # default qa/field; writes OUTDIR/qa_field.json, QA_FIELD.md, shots/, sheets/
   python scripts/qa_field.py OUTDIR --fast     # fewer frames per sweep
-  python scripts/qa_field.py OUTDIR --groups=map,site   # only some groups (sweep widths nojs rm resize map schemes focus site)
+  python scripts/qa_field.py OUTDIR --groups=map,site   # only some groups (sweep widths nojs rm resize bar map schemes focus contents place site)
+  python scripts/qa_field.py OUTDIR --built=DIR         # the files in DIR/delivery and DIR/site (build_site.py --out, build_field.py --out)
 
 Each delivery file is copied alone into an empty folder (OUTDIR/isolated/<lang>/) and opened from there. Network is
 refused: any request other than file: / data: / about: is recorded as a failure (and aborted). Checks:
@@ -23,15 +24,26 @@ refused: any request other than file: / data: / about: is recorded as a failure 
              source link is the element under the pointer, and a click on each link of the first screen opens its source
   rm         reduced motion: static frames, no continuous animation loop, hover still answers
   resize     desktop → phone → desktop on one page without reloading: layout switches, nothing overflows, no errors
+  bar        a phone's browser hides its bar while a finger scrolls the page down and brings it back on the way up: the text follows
+             the finger all the time, in a browser whose page keeps its height (Safari, Chrome) and in one that makes the page itself
+             taller and shorter (browsers inside apps); after that the canvas and a pinned card take the window there is (Chromium)
   map        hover shows a work's title, lab, date and theme; click opens its source in a new tab; touch tap pins a tooltip
              with a link (on a phone titles appear only on a tap); the idle tour shows notable works on a desktop; hovering or
              focusing the legend highlights a theme; on a phone held sideways (844x390, 932x430, 667x375) every dot and the
              three labels are drawn below the header and a tap reaches the topmost dot
+  contents   the contents in the header open over the page and move nothing; every row is big enough for its pointer and lies in
+             the window or in the list's own scroll; a chosen row lands under the header and closes the list; Escape closes it
+             and gives the focus back; without JavaScript the list opens and its rows lead to their places
+  place      an address of a block or of a source in a closed list leads to it; the reader who has read on from there stays where he
+             was after a reload, after Back from another page and after a move that sends no event of its own (the scroll bar); a
+             link that opens a card or a list above the reader leads there and Back returns to the pressed link
   keyboard   Tab reaches the scheme tabs with a visible focus ring; arrow keys change the scheme
   schemes    the first screen switches schemes by itself; a click on a tab selects that scheme
   site       repository layout: the language link carries the current scene and step and the other language opens there;
              on a phone, arriving that way at a card whose text moves inside its box starts at its first line;
-             an address of the 19 October single page (index.html#ch04) lands on the dated survey; the survey link works
+             an address of the 19 October single page (index.html#ch04) lands on the dated survey; the survey link works;
+             site/index.html is the English article at once, sends a Russian browser on to ru/ with the same #address, and
+             keeps to the language chosen by the link; /en/ and /ru/ stay what they are for every browser
 """
 import json
 import math
@@ -50,6 +62,7 @@ ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
 OUT = os.path.abspath(ARGS[0] if ARGS else os.path.join(ROOT, "qa", "field"))
 FAST = "--fast" in sys.argv
 GROUPS = next((a.split("=", 1)[1].split(",") for a in sys.argv[1:] if a.startswith("--groups=")), None)   # e.g. --groups=map,site
+BUILT = next((os.path.abspath(a.split("=", 1)[1]) for a in sys.argv[1:] if a.startswith("--built=")), ROOT)
 SHOTS = os.path.join(OUT, "shots")
 ENGINES = ("chromium", "webkit")
 DESK = dict(viewport={"width": 1100, "height": 750}, device_scale_factor=1)
@@ -71,7 +84,7 @@ def isolate():
         d = os.path.join(OUT, "isolated", lang)
         shutil.rmtree(d, ignore_errors=True)
         os.makedirs(d)
-        src = os.path.join(ROOT, "delivery", F.DELIVERY[lang])
+        src = os.path.join(BUILT, "delivery", F.DELIVERY[lang])
         shutil.copy2(src, d)
         paths[lang] = os.path.join(d, F.DELIVERY[lang])
         assert os.listdir(d) == [F.DELIVERY[lang]]
@@ -148,6 +161,7 @@ def scroll_to(pg, y, settle):
 HSCROLL = "document.documentElement.scrollWidth > document.documentElement.clientWidth + 1"
 # In a window too short for the first screen (intro, figure, tabs and caption) its sheet is taller than the window by --hx px and
 # moves with the page first: the first screen's later states (the panel, the pull-out) begin that much further down.
+HERO_TOP = "(document.getElementById('s0').getBoundingClientRect().top + scrollY)"
 HX = "(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hx')) || 0)"
 
 
@@ -156,9 +170,11 @@ def sweep(b, eng, lang, vname, opts, path, fast=False):
     pg.wait_for_timeout(1500)
     H = pg.evaluate("innerHeight")
     frames, bad_active, empty = [], [], []
+    frames.append(shot(pg, f"sweep-{eng}-{lang}-{vname}-entry"))
+    scroll_to(pg, pg.evaluate(HERO_TOP), 600)
     p0 = shot(pg, f"sweep-{eng}-{lang}-{vname}-h0")
     frames.append(p0)
-    hx = pg.evaluate(HX)
+    hx = pg.evaluate(HERO_TOP + "+" + HX)
     for k, y in (("h1", round(hx + H)), ("h2", round(hx + H * 2.6))):
         scroll_to(pg, y, 1400)
         frames.append(shot(pg, f"sweep-{eng}-{lang}-{vname}-{k}"))
@@ -190,7 +206,9 @@ def widths(b, eng, paths):
         for w, h in sizes:
             ctx, pg, errors, net = open_page(b, dict(viewport={"width": w, "height": h}, device_scale_factor=1), paths[lang])
             pg.wait_for_timeout(1200)
-            names = [shot(pg, f"width-{eng}-{lang}-{w}x{h}-h0")]
+            names = [shot(pg, f"width-{eng}-{lang}-{w}x{h}-entry")]
+            scroll_to(pg, pg.evaluate(HERO_TOP), 600)
+            names.append(shot(pg, f"width-{eng}-{lang}-{w}x{h}-h0"))
             st = dict(steps(pg))
             for k in (("2-2", "6-0") if eng == "chromium" else ("6-0",)):
                 scroll_to(pg, st[k], 1300)
@@ -235,6 +253,8 @@ def phone_fit(b, eng, lang, w, h, path):
     pg.on("pageerror", lambda e: errors.append("pageerror: " + str(e)[:200]))
     pg.goto("file://" + path, wait_until="load")
     pg.wait_for_timeout(1200)
+    shot(pg, f"width-{eng}-{lang}-{w}x{h}-entry")
+    scroll_to(pg, pg.evaluate(HERO_TOP), 600)
     shot(pg, f"width-{eng}-{lang}-{w}x{h}-h0")
     cut, dots = [], None
     for k, *_ in steps(pg):
@@ -268,7 +288,8 @@ READ = """async ([k, stride]) => {
   const kids = [...ci.children].filter(x => x.offsetHeight > 0), first = kids[0], last = kids[kids.length - 1];
   const vis = (e, lo, hi) => { const r = e.getBoundingClientRect(); return r.top >= lo - 0.5 && r.bottom <= hi + 0.5; };
   const hx = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hx')) || 0;
-  const a = hero ? 0 : el.getBoundingClientRect().top + scrollY - H, b = hero ? hx + 1.6 * H : el.getBoundingClientRect().bottom + scrollY;
+  const heroTop = document.getElementById('s0').getBoundingClientRect().top + scrollY;
+  const a = hero ? heroTop : el.getBoundingClientRect().top + scrollY - H, b = hero ? heroTop + hx + 1.6 * H : el.getBoundingClientRect().bottom + scrollY;
   const ov = card.classList.contains('ov');
   let active = 0, f = false, l = false, outside = null, yOn = null;
   for (let y = Math.max(0, Math.round(a)); y <= b; y += stride) {
@@ -302,6 +323,8 @@ def phone_read(b, eng, lang, w, h, path):
     pg.on("pageerror", lambda e: errors.append("pageerror: " + str(e)[:200]))
     pg.goto("file://" + path, wait_until="load")
     pg.wait_for_timeout(1200)
+    shot(pg, f"land-{eng}-{lang}-{w}x{h}-entry")
+    scroll_to(pg, pg.evaluate(HERO_TOP), 600)
     shot(pg, f"land-{eng}-{lang}-{w}x{h}-h0")
     bad, dots, keys = [], None, ["hA"] + [k for k, _ in steps(pg)]
     for k in keys:
@@ -309,7 +332,7 @@ def phone_read(b, eng, lang, w, h, path):
         if not (r["active"] and r["first"] and r["last"] and not r["outside"]):
             bad.append(r)
         if r["yOn"] is not None and k in ("hA", "1-4", "2-5", "3-6", "5-4", "6-0"):
-            scroll_to(pg, round(pg.evaluate(HX)) + h if k == "hA" else r["yOn"] + 48, 1500 if k in ("3-6", "6-0") else 700)
+            scroll_to(pg, round(pg.evaluate(HERO_TOP + "+" + HX)) + h if k == "hA" else r["yOn"] + 48, 1500 if k in ("3-6", "6-0") else 700)
             if k == "3-6" and pg.evaluate("(s => s ? s.dataset.sc + '-' + s.dataset.st : null)(document.querySelector('.step.on'))") == "3-6":
                 dots = pg.evaluate("window.__dots.last")
             shot(pg, f"land-{eng}-{lang}-{w}x{h}-s{k}")
@@ -328,7 +351,7 @@ def nojs(b, eng, paths):
             import html as _h, re as _re
             pl = lambda s: _re.sub(r"\s+", " ", _h.unescape(_re.sub(r"<[^>]+>", "", s))).strip()
             norm = _re.sub(r"\s+", " ", text)
-            need = [pl(C["hero"]["h1"]), pl(C["hero"]["modes"][3]["mech"]), pl(C["hero"]["aside"]["p"][1])] + \
+            need = [pl(C["intro"]["h1"])] + [pl(t) for t in C["intro"]["p"]] + [pl(C["hero"]["h2"]), pl(C["hero"]["modes"][3]["mech"]), pl(C["hero"]["aside"]["p"][1])] + \
                    [pl(s["p"][0]) for sc in C["scenes"] for s in sc["steps"] if s.get("p")] + [pl(C["scenes"][-1]["steps"][0]["qs"][3])]
             missing = [x[:60] for x in need if x not in norm]
             canvas = pg.evaluate("getComputedStyle(document.getElementById('field')).display")
@@ -348,6 +371,12 @@ def nojs(b, eng, paths):
                 if not hero:
                     continue
                 loc = pg.locator('.src a').nth(i)
+                if (loc.get_attribute("href") or "").startswith("#"):
+                    loc.click(timeout=6000)
+                    pg.wait_for_timeout(300)
+                    y = pg.evaluate("id => document.getElementById(id).getBoundingClientRect().top", href.split("#")[1])
+                    (opened if 0 <= y < 120 else failed).append([href, round(y)])
+                    continue
                 before = len(net)
                 try:
                     with ctx.expect_page(timeout=6000) as pop:
@@ -358,7 +387,7 @@ def nojs(b, eng, paths):
                     pop.value.close()
                 except Exception as e:
                     failed.append([href, str(e).splitlines()[0][:120]])
-            rec("nojs", eng, f"{lang} {vname}: without JavaScript all {len(hits)} source links can be clicked; the {len(opened) + len(failed)} links of the first screen open their sources",
+            rec("nojs", eng, f"{lang} {vname}: without JavaScript all {len(hits)} source links can be clicked; the {len(opened) + len(failed)} links of the first screen open their sources or lead to their place on the page",
                 hits and not blocked and opened and not failed, dict(blocked=blocked[:5], failed=failed[:5], opened=len(opened)))
             ctx.close()
 
@@ -371,6 +400,7 @@ def reduced(b, eng, paths):
         for vname, opts in (("desktop", DESK), ("phone", PHONE)):
             ctx, pg, errors, net = open_page(b, opts, paths[lang], rm=True)
             pg.wait_for_timeout(600)
+            scroll_to(pg, pg.evaluate(HERO_TOP), 300)
             rm = pg.evaluate("document.documentElement.classList.contains('rm')")
             pg.evaluate(COUNT_RAF)
             pg.wait_for_timeout(1500)
@@ -521,6 +551,7 @@ def schemes_and_keys(b, eng, paths):
         ctx, pg, errors, net = open_page(b, DESK, paths[lang])
         sel = "[...document.querySelectorAll('.tab')].findIndex(t => t.getAttribute('aria-selected') === 'true')"
         on = "[...document.querySelectorAll('.mode')].findIndex(m => m.classList.contains('on'))"
+        pg.evaluate("scrollTo(0, " + HERO_TOP + ")")
         pg.wait_for_timeout(500)
         a0 = pg.evaluate(sel)
         pg.wait_for_timeout(8000)
@@ -534,7 +565,10 @@ def schemes_and_keys(b, eng, paths):
         rec("schemes", eng, f"{lang}: a click on scheme 4 selects it", a2 == 3 and m2 == 3, dict(selected=a2, mode=m2))
         if eng == "chromium":
             pg.reload(); pg.wait_for_timeout(600)
-            pg.keyboard.press("Tab")
+            for _ in range(24):       # the header, the entry's links and its schemes come first
+                pg.keyboard.press("Tab")
+                if pg.evaluate("document.activeElement.classList.contains('tab')"):
+                    break
             f = pg.evaluate("(() => { const e = document.activeElement; return [e.className, getComputedStyle(e).outlineStyle, getComputedStyle(e).outlineWidth]; })()")
             pg.keyboard.press("ArrowRight"); pg.wait_for_timeout(500)
             k1 = pg.evaluate(sel)
@@ -548,16 +582,18 @@ def schemes_and_keys(b, eng, paths):
 
 
 # What a reader sees of the focused element: its opacity with all its ancestors', visibility, focus ring, whether it lies on
-# screen below the header (inside its box when text moves inside one) and is the element under the pointer there.
-FOCUS_INFO = """(el) => {
+# screen below the header or in it (inside its box when text moves inside one) and is the element under the pointer there.
+FOCUS_INFO = """(of) => {
+  /* a switch drawn by its label is an input nobody sees: the reader looks at the label and its ring */
+  const lab = of.matches('input') && +getComputedStyle(of).opacity === 0 && of.labels && of.labels[0], el = lab || of;
   const W = innerWidth, H = innerHeight, hdr = W < 760 ? 48 : 56, r = el.getClientRects()[0] || el.getBoundingClientRect();
   let op = 1; for (let e = el; e && e.nodeType === 1; e = e.parentElement) op *= +getComputedStyle(e).opacity;
   const box = el.closest('.card.ov, .h-a.ov'), br = box && box.getBoundingClientRect();
-  const lo = Math.max(hdr, br ? br.top : -1e9), hi = Math.min(H, br ? br.bottom : 1e9);
+  const lo = el.closest('.top') ? 0 : Math.max(hdr, br ? br.top : -1e9), hi = Math.min(H, br ? br.bottom : 1e9);
   const x = Math.min(Math.max(r.left + Math.min(r.width / 2, 24), 1), W - 1), hit = document.elementFromPoint(x, r.top + r.height / 2);
   const on = document.querySelector('.step.on'), st = el.closest('.step'), c = st && st.querySelector('.card'), key = e => e ? e.dataset.sc + '-' + e.dataset.st : null;
   return { what: (el.getAttribute('href') || el.className || el.tagName).slice(0, 70), text: (el.textContent || '').trim().replace(/\\s+/g, ' ').slice(0, 40),
-           op: Math.round(op * 100) / 100, vis: getComputedStyle(el).visibility, fv: el.matches(':focus-visible'),
+           op: Math.round(op * 100) / 100, vis: getComputedStyle(el).visibility, fv: of.matches(':focus-visible') && getComputedStyle(el).outlineStyle !== 'none',
            inside: r.top >= lo - 0.5 && r.bottom <= hi + 0.5 && r.left >= -0.5 && r.right <= W + 0.5, hit: !!hit && (hit === el || el.contains(hit)),
            r: [r.left, r.top, r.right, r.bottom].map(Math.round), step: key(st), active: key(on), sy: Math.round(scrollY),
            pinned: c ? Math.abs(c.getBoundingClientRect().top - parseFloat(getComputedStyle(c).top)) < 1 : null };
@@ -570,15 +606,20 @@ def focus_info(pg):
     return pg.evaluate("(" + FOCUS_INFO + ")(document.activeElement)")
 
 
-def tab_walk(pg, eng, limit=300, wait=650):
-    """Press Tab until focus leaves the page or comes back: every stop must be visible where it is."""
+def tab_walk(pg, eng, back=False, limit=5000):
+    """Press Tab until focus leaves the page or comes back (back: Shift+Tab from the end of the page): every stop must be visible
+    where it is. The first screen and the scenes move with the scroll and get time to settle; the text between them stands still,
+    a frame is enough there."""
     stops, bad = 0, []
+    if back:
+        pg.evaluate("scrollTo(0, document.documentElement.scrollHeight)")
+        pg.wait_for_timeout(900)
     for _ in range(limit):
-        pg.keyboard.press(NEXT_KEY(eng))
-        pg.wait_for_timeout(wait)
-        tag = pg.evaluate("(() => { const e = document.activeElement; if (!e || e === document.body || e === document.documentElement) return null; if (e.dataset.qaStop) return 'seen'; e.dataset.qaStop = String(window.__qaStops = (window.__qaStops || 0) + 1); return e.dataset.qaStop; })()")
+        pg.keyboard.press(("Shift+" if back else "") + NEXT_KEY(eng))
+        tag = pg.evaluate("(() => { const e = document.activeElement; if (!e || e === document.body || e === document.documentElement) return null; if (e.dataset.qaStop) return 'seen'; e.dataset.qaStop = '1'; return e.closest('.step, #s0, .top') ? 'moving' : 'still'; })()")
         if tag in (None, "seen"):
             break
+        pg.wait_for_timeout(650 if tag == "moving" else 16)
         stops += 1
         i = focus_info(pg)
         if not STOP_OK(i):
@@ -591,15 +632,15 @@ def focus_checks(b, eng, paths):
     # 1. the first screen's panel (the reviewers' case): on this phone its text moves inside a clipped box. From the top of the page,
     #    Tab through the first screen must land only on visible stops: the panel's source link, clipped beyond the box while the
     #    panel is hidden, is not a stop then. Once the panel is shown with its text at the first line, Tab reaches that link
-    #    (Worse Together) and the page brings it inside the box.
+    #    and the page brings it inside the box.
     ctx, pg, errors, net = open_page(b, ph, paths["en"])
     pg.wait_for_timeout(1200)
     H = pg.evaluate("innerHeight")
     hero_stops, bad, reached = 0, [], False
-    for _ in range(14):
+    for _ in range(30):
         pg.keyboard.press(NEXT_KEY(eng))
         pg.wait_for_timeout(650)
-        where = pg.evaluate("(() => { const e = document.activeElement; return !e || e === document.body ? 'none' : e.closest('#hA') ? 'panel' : e.closest('#s0, header') ? 'hero' : 'out'; })()")
+        where = pg.evaluate("(() => { const e = document.activeElement; return !e || e === document.body ? 'none' : e.closest('#hA') ? 'panel' : e.closest('#s0, header, .intro') ? 'hero' : 'out'; })()")
         if where in ("none", "out"):
             break
         hero_stops += 1
@@ -615,11 +656,11 @@ def focus_checks(b, eng, paths):
     ctx.close()
     ctx, pg, errors, net = open_page(b, ph, paths["en"])   # a reader scrolls to the panel, then presses Tab
     pg.wait_for_timeout(1200)
-    scroll_to(pg, round(pg.evaluate(HX) + 0.45 * H), 900)   # the panel is shown and its text is at its first line: the link lies beyond the box
+    scroll_to(pg, round(pg.evaluate(HERO_TOP + "+" + HX) + 0.45 * H), 900)   # the panel is shown and its text is at its first line: the link lies beyond the box
     link = "document.querySelector('#hA .src a')"
-    hidden = not pg.evaluate("(" + FOCUS_INFO + f")({link})")["inside"]
+    hidden, want = not pg.evaluate("(" + FOCUS_INFO + f")({link})")["inside"], pg.evaluate(link + ".textContent.trim().slice(0, 40)")
     got = None
-    for _ in range(14):
+    for _ in range(30):
         pg.keyboard.press(NEXT_KEY(eng))
         pg.wait_for_timeout(150)
         if pg.evaluate("!!(document.activeElement.closest && document.activeElement.closest('#hA'))"):
@@ -629,8 +670,8 @@ def focus_checks(b, eng, paths):
     i = focus_info(pg)
     panel = pg.evaluate("(() => { const a = document.getElementById('hA'); return [a.classList.contains('ov'), +getComputedStyle(a).opacity]; })()")
     shot(pg, f"focus-{eng}-en-390x664-panel-link")
-    rec("focus", eng, "en 390x664: with the panel shown and its text at the first line, Tab reaches the panel's source link (Worse Together), clipped beyond the box, and shows it inside the box",
-        hidden and bool(got) and got.startswith("Worse Together") and panel[0] and panel[1] > 0.9 and STOP_OK(i), dict(hidden_before=hidden, focused=got, panel_ov_opacity=panel, info=i))
+    rec("focus", eng, "en 390x664: with the panel shown and its text at the first line, Tab reaches the panel's source link, clipped beyond the box, and shows it inside the box",
+        hidden and bool(want) and got == want and panel[0] and panel[1] > 0.9 and STOP_OK(i), dict(hidden_before=hidden, focused=got, panel_ov_opacity=panel, info=i))
     ctx.close()
     # 2. step 1-4 on the same phone: its text moves inside the pinned card; Tab and a tap on its last source link
     k = "1-4"
@@ -689,10 +730,187 @@ def focus_checks(b, eng, paths):
                 continue
             ctx, pg, errors, net = open_page(b, opts, paths[lang])
             pg.wait_for_timeout(1200)
-            n, bad = tab_walk(pg, eng)
-            rec("focus", eng, f"{lang} {vname}: all {n} Tab stops are visible where they land (opaque, on screen, focus ring, under the pointer)",
-                n >= 40 and not bad and not errors, dict(stops=n, invisible=bad[:6], errors=errors[:3]))
+            for back in (False, True) if lang == "ru" and eng == "chromium" else (False,):
+                n, bad = tab_walk(pg, eng, back)
+                rec("focus", eng, f"{lang} {vname}{', backwards' if back else ''}: all {n} Tab stops are visible where they land (opaque, on screen, focus ring, under the pointer)",
+                    n >= 40 and not bad and not errors, dict(stops=n, invisible=bad[:6], errors=errors[:3]))
+                pg.reload(wait_until="load"); pg.wait_for_timeout(1200)
             ctx.close()
+
+
+TOC_ROWS = """() => { const n = document.querySelector('#toc nav'), f = n.getBoundingClientRect(), H = innerHeight, W = innerWidth;
+  return { frame: [f.left, f.top, f.right, f.bottom].map(Math.round), inside: f.left >= -0.5 && f.top >= 0 && f.right <= W + 0.5 && f.bottom <= H + 0.5,
+           reach: Math.round(n.scrollHeight - n.clientHeight), scrolls: getComputedStyle(n).overflowY,
+           rows: [...n.querySelectorAll('a')].map(a => { const r = a.getBoundingClientRect(); return [a.getAttribute('href'), Math.round(r.height), r.left >= f.left - 0.5 && r.right <= f.right + 0.5]; }) }; }"""
+UNDER = "id => Math.round(document.getElementById(id).getBoundingClientRect().top - document.querySelector('.top').offsetHeight)"
+
+
+def contents_checks(b, eng, paths):
+    views = (("desktop", DESK), ("phone", PHONE), ("phone sideways", dict(PHONE, viewport={"width": 844, "height": 390})))
+    for lang in F.LANGS:
+        for vname, opts in views:
+            ctx, pg, errors, net = open_page(b, opts, paths[lang])
+            pg.wait_for_timeout(700)
+            page_is = "[scrollY, document.documentElement.scrollHeight, document.querySelector('#intro-title').getBoundingClientRect().top]"
+            before = pg.evaluate(page_is)
+            pg.locator("#toc > summary").click()
+            pg.wait_for_timeout(300)
+            t = pg.evaluate(TOC_ROWS)
+            after = pg.evaluate(page_is)
+            shot(pg, f"contents-{eng}-{lang}-{vname.replace(' ', '-')}")
+            least = 44 if opts.get("has_touch") else 24
+            small = [r for r in t["rows"] if r[1] < least or not r[2]]
+            rec("contents", eng, f"{lang} {vname}: the contents open over the page, move nothing, and their {len(t['rows'])} rows are at least {least} px high and within reach",
+                before == after and t["inside"] and len(t["rows"]) >= 24 and not small and (t["reach"] <= 1 or t["scrolls"] in ("auto", "scroll")) and not errors,
+                dict(before=before, after=after, frame=t["frame"], small=small[:6], errors=errors[:3]))
+            landed = {}
+            for frag in ("r-consensus", "december", "s3"):
+                if not pg.evaluate("document.getElementById('toc').open"):
+                    pg.locator("#toc > summary").click()
+                pg.locator(f'#toc nav a[href="#{frag}"]').first.click()
+                pg.wait_for_timeout(900)
+                landed[frag] = [pg.evaluate("document.getElementById('toc').open"), pg.evaluate("location.hash"), pg.evaluate(UNDER, frag),
+                                pg.evaluate("(document.querySelector('.step.on') || {}).id")]
+            ok = all(not v[0] and v[1] == "#" + k and (v[3] == "s3-0" if k == "s3" else abs(v[2] - 20) <= 4) for k, v in landed.items())
+            pg.locator("#toc > summary").click()
+            pg.wait_for_timeout(150)
+            pg.keyboard.press("Escape")
+            pg.wait_for_timeout(150)
+            closed = pg.evaluate("[document.getElementById('toc').open, document.activeElement === document.querySelector('#toc > summary')]")
+            rec("contents", eng, f"{lang} {vname}: a chosen row closes the contents and lands under the header; Escape closes them and gives the focus back",
+                ok and closed == [False, True] and not errors and not net, dict(landed=landed, after_escape=closed, errors=errors[:3]))
+            ctx.close()
+        ctx, pg, errors, net = open_page(b, DESK, paths[lang], js=False)
+        pg.locator("#toc > summary").click()
+        pg.locator('#toc nav a[href="#r-consensus"]').first.click()
+        pg.wait_for_timeout(400)
+        rec("contents", eng, f"{lang}: without JavaScript the contents open and a row leads to its place", abs(pg.evaluate(UNDER, "r-consensus") - 20) <= 40, pg.evaluate(UNDER, "r-consensus"))
+        ctx.close()
+
+
+# the first text under the header that can be read, and where it lies
+READING = """() => {
+  const lo = document.querySelector('.top').offsetHeight;
+  for (const e of document.querySelectorAll('.rs :is(h2,h3,h4,p,li), .step :is(h2,h3,p)')) {
+    const r = e.getBoundingClientRect();
+    if (r.height && r.bottom > lo + 8 && e.checkVisibility() && !e.closest('details:not([open])')) return [e.textContent.trim().slice(0, 48), Math.round(r.top)];
+  }
+  return null; }"""
+# the links that lead up into a closed card or list, one from each section: [index among the page's links, section, address]
+UPWARD = """() => { const out = [], seen = new Set();
+  [...document.querySelectorAll('main a[href^="#"]')].forEach((a, i) => {
+    const t = document.getElementById(a.hash.slice(1)), d = t && t.closest('details'), sec = (a.closest('section[id]') || {}).id;
+    if (!d || d.open || seen.has(sec) || !a.checkVisibility() || a.closest('details:not([open])') || !(a.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_PRECEDING)) return;
+    seen.add(sec); out.push([i, sec, a.hash]); });
+  return out; }"""
+LINK_AT = "i => { const r = [...document.querySelectorAll('main a[href^=\"#\"]')][i].getClientRects()[0]; return [r.left + r.width / 2, r.top + r.height / 2]; }"
+
+
+def place_checks(b, eng, paths):
+    same = lambda x, y: bool(x and y) and x[0] == y[0] and abs(x[1] - y[1]) <= 4
+    for lang in F.LANGS:
+        for vname, opts in (("desktop", DESK), ("phone", PHONE)):
+            ctx, pg, errors, net = open_page(b, opts, paths[lang])
+            source, upward = pg.evaluate("document.querySelector('[id^=dec-source-]').id"), pg.evaluate(UPWARD)
+            pg.wait_for_timeout(2700)          # the page has settled: an address from now on is typed into the bar
+            pg.evaluate("h => { location.hash = h; }", source)
+            pg.wait_for_timeout(500)
+            typed = pg.evaluate(UNDER, source)
+            ctx.close()
+            kept = {}
+            for frag in ("r-memory", source):
+                ctx, pg, errors, net = open_page(b, opts, paths[lang], frag="#" + frag)
+                pg.wait_for_timeout(700)
+                came = pg.evaluate(UNDER, frag)
+                for _ in range(5):
+                    pg.mouse.wheel(0, 600)
+                    pg.wait_for_timeout(60)
+                pg.wait_for_timeout(600)
+                was = pg.evaluate(READING)
+                pg.reload()
+                pg.wait_for_timeout(1200)
+                again = pg.evaluate(READING)
+                pg.goto("about:blank")
+                pg.go_back()
+                pg.wait_for_timeout(1200)
+                kept[frag] = dict(came=came, was=was, after_reload=again, after_back=pg.evaluate(READING), errors=errors[:3])
+                ctx.close()
+            ctx, pg, errors, net = open_page(b, opts, paths[lang], frag="#r-memory")
+            pg.wait_for_timeout(300)
+            moved = [pg.evaluate("() => { scrollTo(0, scrollY + 5000); return Math.round(scrollY); }")]
+            pg.wait_for_timeout(2600)
+            moved.append(pg.evaluate("Math.round(scrollY)"))
+            ctx.close()
+            rec("place", eng, f"{lang} {vname}: an address leads to its block or source, and a reload, Back and the scroll bar keep the place of a reader who has read on",
+                abs(typed - 20) <= 4 and abs(moved[0] - moved[1]) <= 2 and
+                all(abs(v["came"] - 20) <= 4 and same(v["was"], v["after_reload"]) and same(v["was"], v["after_back"]) and not v["errors"] for v in kept.values()),
+                dict(typed=typed, kept=kept, scroll_bar=moved))
+            back = []
+            for i, sec, frag in upward:
+                ctx, pg, errors, net = open_page(b, opts, paths[lang])
+                pg.wait_for_timeout(600)
+                pg.evaluate("i => { const a = [...document.querySelectorAll('main a[href^=\"#\"]')][i]; scrollTo(0, scrollY + a.getBoundingClientRect().top - innerHeight * 0.5); }", i)
+                pg.wait_for_timeout(450)
+                at = pg.evaluate(LINK_AT, i)
+                pg.mouse.click(*at)
+                pg.wait_for_timeout(500)
+                there = [pg.evaluate("location.hash"), pg.evaluate(UNDER, frag[1:])]
+                pg.go_back()
+                pg.wait_for_timeout(700)
+                back.append(dict(section=sec, to=frag, landed=there, link_was=round(at[1]), link_is=round(pg.evaluate(LINK_AT, i)[1]), errors=errors[:3]))
+                ctx.close()
+            rec("place", eng, f"{lang} {vname}: a link up into a closed card or list opens it, and Back returns to the pressed link ({len(back)} sections)",
+                len(back) >= 3 and all(r["landed"][0] == r["to"] and abs(r["landed"][1] - 20) <= 4 and abs(r["link_was"] - r["link_is"]) <= 4 and not r["errors"] for r in back), back)
+
+
+# A phone's bar as the page meets it: BAR_ONLY changes the height the page is told and nothing else; FOLLOW notes where an element is in every frame.
+BAR_ONLY = """h => { if (!window.__real) { const d = Object.getOwnPropertyDescriptor(window, 'innerHeight'); window.__real = true;
+    Object.defineProperty(window, 'innerHeight', { configurable: true, get() { return window.__h || d.get.call(window); } }); }
+  window.__h = h; dispatchEvent(new Event('resize')); }"""
+FOLLOW = """s => { const e = document.querySelector(s), t = window.__at = []; (function f() { t.push(Math.round(e.getBoundingClientRect().top)); if (t.length < 400) requestAnimationFrame(f); })(); }"""
+FITS = """() => { const c = document.querySelector('.step.on .card'), r = c && c.getBoundingClientRect(), pinned = c && Math.abs(r.top - parseFloat(getComputedStyle(c).top)) < 1;
+  return [innerHeight, document.getElementById('field').clientHeight, pinned ? Math.round(r.bottom) : null]; }"""
+
+
+def bar_checks(b, eng, paths):
+    if eng != "chromium":
+        return          # the finger is Chromium's own protocol
+    low, high = 660, 744
+    places = [("first screen", "#s0", 420), ("its animation", "#s0", 1500), ("scene", '.step[data-sc="3"][data-st="2"]', 60), ("text", "#r-memory", 1200)]
+    for kind, lang in (("the page keeps its height", "ru"), ("the page changes its height with the window", "en")):
+        rows = []
+        for name, sel, off in places:
+            for up in (True, False):          # the finger goes up: the bar hides; down: it comes back
+                ctx, pg, errors, net = open_page(b, dict(PHONE, viewport={"width": 390, "height": low}), paths[lang])
+                if kind.startswith("the page keeps"):
+                    height = lambda h: pg.evaluate(BAR_ONLY, h)
+                else:
+                    pg.add_style_tag(content="html,body{overflow-anchor:none}")      # as in the engine of iPhones
+                    height = lambda h: pg.set_viewport_size({"width": 390, "height": h})
+                pg.wait_for_timeout(500)
+                if not up:
+                    height(high)
+                    pg.wait_for_timeout(300)
+                pg.evaluate("([s, off]) => scrollTo(0, document.querySelector(s).getBoundingClientRect().top + scrollY + off)", [sel, off])
+                pg.wait_for_timeout(700)
+                hand, y, way = ctx.new_cdp_session(pg), 600 if up else 60, -1 if up else 1
+                pg.evaluate(FOLLOW, sel)
+                hand.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": 200, "y": y}]})
+                for k in range(34):
+                    y += way * 15
+                    hand.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": 200, "y": y}]})
+                    pg.wait_for_timeout(12)
+                    if k == 10:
+                        height(high if up else low)
+                hand.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+                pg.wait_for_timeout(600)
+                at, fits = pg.evaluate("__at"), pg.evaluate(FITS)
+                moves = [way * (q - p) for p, q in zip(at, at[1:])]
+                rows.append(dict(place=name, bar="hides" if up else "comes back", moved=way * (at[-1] - at[0]), against=-min(0, min(moves)), leap=max(moves), window_canvas_card=fits, errors=errors[:3]))
+                ctx.close()
+        rec("bar", eng, f"{lang} 390 px, {kind}: the text follows the finger while the bar hides and comes back ({len(rows)} times), and the canvas and a pinned card take the window",
+            all(r["moved"] >= 440 and r["against"] <= 2 and r["leap"] <= 80 and r["window_canvas_card"][0] == r["window_canvas_card"][1] and
+                (r["window_canvas_card"][2] or 0) <= r["window_canvas_card"][0] + 1 and not r["errors"] for r in rows), rows)
 
 
 def resize(b, eng, paths):
@@ -725,8 +943,42 @@ ARRIVE = """(k) => { const s = document.getElementById('s' + k), c = s.querySele
            pinned_inside: Math.abs(cr.top - parseFloat(getComputedStyle(c).top)) < 1 && cr.top >= 47.5 && cr.bottom <= H + 0.5, card: [Math.round(cr.top), Math.round(cr.bottom)] }; }"""
 
 
+def root_checks(b, eng, base):
+    """The address without a language. A reader starts reading at once; a Russian browser goes on to the same place in ru/."""
+    at = lambda pg: pg.url.split("/site/")[-1]
+    scene = "(document.querySelector('.step.on') || {}).id"
+    root = os.path.join(base, "index.html")
+    for locale, frag, want in (("en-US", "", "index.html"), ("de-DE", "#s3-2", "index.html#s3-2"), ("ru-RU", "", "ru/index.html"), ("ru-RU", "#s3-2", "ru/index.html#s3-2")):
+        ctx, pg, errors, net = open_page(b, dict(DESK, locale=locale), root, frag=frag)
+        pg.wait_for_timeout(1300)
+        h1 = pg.evaluate("[document.querySelectorAll('#intro-title').length, document.documentElement.lang, getComputedStyle(document.documentElement).visibility]")
+        shot(pg, f"root-{eng}-{locale}{frag.replace('#', '-')}")
+        rec("site", eng, f"site/index.html{frag} in a {locale} browser opens the article at {want}",
+            at(pg) == want and h1 == [1, "ru" if locale == "ru-RU" else "en", "visible"] and (not frag or pg.evaluate(scene) == frag[1:]) and not errors,
+            dict(landed=at(pg), page=h1, scene=pg.evaluate(scene), errors=errors[:3]))
+        ctx.close()
+    ctx, pg, errors, net = open_page(b, dict(DESK, locale="ru-RU"), os.path.join(base, "en", "index.html"))
+    pg.wait_for_timeout(500)
+    stays = at(pg)
+    pg.locator("#lang").click(); pg.wait_for_load_state("load"); pg.wait_for_timeout(500)
+    pg.locator("#lang").click(); pg.wait_for_load_state("load"); pg.wait_for_timeout(500)        # Russian, then English again: the choice is English
+    pg.goto("file://" + root); pg.wait_for_timeout(1300)
+    rec("site", eng, "a Russian browser that asked for /en/ gets it, and one that chose English gets the root in English", stays == "en/index.html" and at(pg) == "index.html" and not errors,
+        dict(asked_for_en=stays, root_after_choice=at(pg), errors=errors[:3]))
+    pg.goto("about:blank"); pg.goto("file://" + root + "#ch04"); pg.wait_for_timeout(1300)
+    rec("site", eng, "site/index.html#ch04 (address of the 19 October single page) lands on the dated survey", at(pg) == f"en/{F.SURVEY_PAGE}#ch04", at(pg))
+    ctx.close()
+    ctx, pg, errors, net = open_page(b, dict(DESK, locale="ru-RU"), root, js=False)
+    link = pg.locator("#lang")
+    text = len(pg.locator("main").inner_text())
+    rec("site", eng, "site/index.html without JavaScript is the article itself, with a plain link to the other language", text > 40000 and link.get_attribute("href") == "ru/index.html" and link.is_visible(),
+        dict(characters=text, link=link.get_attribute("href")))
+    ctx.close()
+
+
 def site_checks(b, eng):
-    base = os.path.join(ROOT, "site")
+    base = os.path.join(BUILT, "site")
+    root_checks(b, eng, base)
     for lang, other in (("ru", "en"), ("en", "ru")):
         ctx, pg, errors, net = open_page(b, DESK, os.path.join(base, lang, "index.html"))
         st = dict(steps(pg))
@@ -743,14 +995,15 @@ def site_checks(b, eng):
         # the hero's second state
         pg.goto("file://" + os.path.join(base, lang, "index.html")); pg.wait_for_timeout(800)
         H = pg.evaluate("innerHeight")
-        scroll_to(pg, H, 1200)
+        scroll_to(pg, pg.evaluate(HERO_TOP + "+" + HX) + H, 1200)
         href2 = pg.evaluate("document.getElementById('lang').getAttribute('href')")
         pg.locator("#lang").click(); pg.wait_for_load_state("load"); pg.wait_for_timeout(1500)
-        y = pg.evaluate("scrollY")
-        op = pg.evaluate("parseFloat(getComputedStyle(document.getElementById('hA')).opacity)")
+        panel = pg.evaluate("""(() => { const a = document.getElementById('hA'), f = a.querySelector('h2').getBoundingClientRect(), r = a.getBoundingClientRect();
+          return { opacity: +getComputedStyle(a).opacity, first_line: [f.top, f.bottom].map(Math.round), box: [r.top, r.bottom].map(Math.round), hash: location.hash }; })()""")
         shot(pg, f"site-{eng}-{lang}-to-{other}-s0-1")
         rec("site", eng, f"{lang} → {other}: from the delivered-vs-read panel the other language opens on the same panel",
-            href2.endswith("#s0-1") and abs(y - H) < 40 and op > 0.5, dict(href=href2, scrollY=y, H=H, panel_opacity=op))
+            href2.endswith("#s0-1") and panel["hash"] == "#s0-1" and panel["opacity"] > 0.9 and max(56, panel["box"][0]) - 1 <= panel["first_line"][0] and panel["first_line"][1] <= panel["box"][1],
+            dict(href=href2, panel=panel))
         # an address of the 19 October single page
         pg.goto("file://" + os.path.join(base, lang, "index.html") + "#ch04"); pg.wait_for_timeout(1500)
         landed = pg.url.split("/site/")[-1]
@@ -783,11 +1036,6 @@ def site_checks(b, eng):
             rec("site", eng, f"{lang} → {other}, {w}x{h} phone: arriving at step {k}, whose text moves inside its card, the step is active and its text starts at the first line",
                 href.endswith(f"#s{k}") and r["landed"] == f"#s{k}" and r["active"] == f"s{k}" and r["ov"] and r["first"] and r["pinned_inside"], dict(href=href, **r))
             ctx.close()
-    ctx, pg, errors, net = open_page(b, DESK, os.path.join(base, "index.html"))
-    pg.locator(".choose a[data-lang='en']").click(); pg.wait_for_load_state("load")
-    landed = pg.url.split("/site/")[-1]
-    rec("site", eng, "site/index.html: the English choice opens the Field page", landed == "en/index.html", landed)
-    ctx.close()
 
 
 def main():
@@ -808,9 +1056,12 @@ def main():
             if run("nojs"): nojs(b, eng, paths)
             if run("rm"): reduced(b, eng, paths)
             if run("resize"): resize(b, eng, paths)
+            if run("bar"): bar_checks(b, eng, paths)
             if run("map"): map_checks(b, eng, paths)
             if run("schemes"): schemes_and_keys(b, eng, paths)
             if run("focus"): focus_checks(b, eng, paths)
+            if run("contents"): contents_checks(b, eng, paths)
+            if run("place"): place_checks(b, eng, paths)
             if run("site"): site_checks(b, eng)
             R.append(dict(group="meta", engine=eng, check="browser version", ok=True, detail=b.version))
             b.close()

@@ -1,0 +1,831 @@
+{
+ "version": "additions-2026-11-17",
+ "base_catalogue": "updates/2026-10-19/catalogue.json with updates/2026-11-12/map-catalogue.json",
+ "checked_at": "2026-11-17",
+ "coverage": "Records added while the November edition was brought up to date on 16-17 November 2026: eleven research papers found by the search of 16 November (four of them are earlier works the catalogue had missed: those of 30 May, 1 June and 25 September 2026 predate the cut-off of 3 October, and that of 11 October the supplement of 19 October), three industry and field reports of 10-17 November, two records kept for the catalogue only (catalogue_only: no result is quoted from them), and six works of 2024 that the report of September 2026 cited (prehistory: read in their abstracts only, for OASIS also the description of the experiment its row states; shown as one-line rows). Each record states in `read` what was read and when: the papers and reports in their primary sources, the six works of 2024 in their abstracts only, and the press release not for this file; no experiment was repeated. Targeted additions, not a systematic re-screening; none of them enters the 153-work analytic corpus of 3 October 2026. Their cards are in content/ and on the Field page; the map of sources, the catalogue files and the counts in the README include them.",
+ "added": [
+  {
+   "id": "shared-item-level-error",
+   "kind": "preprint",
+   "title": "Shared Item-Level Error Limits the Aggregation of Small Language Models in Fermi Estimation",
+   "authors": [
+    "Carolina Fortuna",
+    "Blaž Bertalanič"
+   ],
+   "orgs": [
+    "Jožef Stefan Institute"
+   ],
+   "date_first_public": "2026-11-12",
+   "identifiers": {
+    "arxiv": "2611.16315",
+    "doi": null
+   },
+   "urls": {
+    "primary": "https://arxiv.org/abs/2611.16315"
+   },
+   "status": {
+    "ru": "препринт arXiv",
+    "en": "arXiv preprint"
+   },
+   "theme": "ch08",
+   "added": "2026-11-17",
+   "licence": "CC BY 4.0",
+   "org_source": "title block of the arXiv HTML, version 1",
+   "read": {
+    "what": "arXiv HTML of version 1: sections 1–8, Tables 1–4, Appendix E; the abstract page for the date, the version history and the licence",
+    "url": "https://arxiv.org/html/2611.16315v1",
+    "retrieved": "2026-11-16T22:52:08Z",
+    "sha256": "aa31fa28586e1720e833ae6ddae763795fdfb502296ef220523dad4ca6612e43"
+   }
+  },
+  {
+   "id": "decarena",
+   "kind": "preprint",
+   "title": "DecArena: Evaluating Large-Scale Decentralized Multi-Agent Collaboration",
+   "authors": [
+    "Jiali Cheng",
+    "Oleg Rokhlenko",
+    "Joo-Kyung Kim",
+    "Hadi Amiri",
+    "Xingzhi Guo"
+   ],
+   "orgs": [
+    "University of Massachusetts Lowell",
+    "Amazon Alexa AI"
+   ],
+   "date_first_public": "2026-11-11",
+   "identifiers": {
+    "arxiv": "2611.15521",
+    "doi": null
+   },
+   "urls": {
+    "primary": "https://arxiv.org/abs/2611.15521"
+   },
+   "status": {
+    "ru": "препринт arXiv",
+    "en": "arXiv preprint"
+   },
+   "theme": "ch05",
+   "licence": "CC BY 4.0",
+   "org_source": "title block of the arXiv HTML, version 1",
+   "read": {
+    "what": "arXiv HTML of version 1: abstract, sections 3-5, Table 1, the network configurations of the appendix; the abstract page for the date and the licence",
+    "url": "https://arxiv.org/html/2611.15521v1",
+    "retrieved": "2026-11-17T02:35:52Z",
+    "sha256": "3546bcc992c3c5529fd79d99af539a8d8843ab79e1b1a00f30696c66a9d56a3e"
+   },
+   "added": "2026-11-17"
+  },
+  {
+   "id": "pace-baseline-ladder",
+   "kind": "preprint",
+   "title": "More Agents, More Samples, or More Thinking? Untangling Coordination, Ensembling, and Test-Time Compute in Multi-Agent LLMs",
+   "authors": [
+    "Seyed Mahmoud Sajjadi Mohammadabadi"
+   ],
+   "orgs": [
+    "University of Nevada, Reno"
+   ],
+   "date_first_public": "2026-11-13",
+   "identifiers": {
+    "arxiv": "2611.17610",
+    "doi": null
+   },
+   "urls": {
+    "primary": "https://arxiv.org/abs/2611.17610"
+   },
+   "status": {
+    "ru": "препринт arXiv",
+    "en": "arXiv preprint"
+   },
+   "theme": "ch04",
+   "licence": "CC BY 4.0",
+   "org_source": "title block of the arXiv HTML, version 1",
+   "read": {
+    "what": "arXiv HTML of version 1: abstract, the summary of contributions, the synthesis section with Table 2, the screening note; the abstract page for the date and the licence",
+    "url": "https://arxiv.org/html/2611.17610v1",
+    "retrieved": "2026-11-17T02:35:58Z",
+    "sha256": "f086a76d5252e895020963b6616a5e1a3f591fa3e0fd55409974e3b011b50db4"
+   },
+   "added": "2026-11-17"
+  },
+  {
+   "id": "lead-rl",
+   "kind": "preprint",
+   "title": "From Delegation to Coordination: Learning Efficient Multi-Agent Deep Research",
+   "authors": [
+    "Yuyang Wu",
+    "Yang Liu",
+    "Zequn Xie"
+   ],
+   "et_al": true,
+   "orgs": [
+    "Ant Group",
+    "University of Electronic Science and Technology of China",
+    "Zhejiang University",
+    "Southeast University"
+   ],
+   "date_first_public": "2026-11-12",
+   "identifiers": {
+    "arxiv": "2611.17041",
+    "doi": null
+   },
+   "urls": {
+    "primary": "https://arxiv.org/abs/2611.17041"
+   },
+   "status": {
+    "ru": "препринт arXiv",
+    "en": "arXiv preprint"
+   },
+   "theme": "ch05",
+   "licence": "arXiv non-exclusive licence",
+   "org_source": "title page of the PDF, version 1 (the arXiv HTML shows no affiliations)",
+   "read": {
+    "what": "arXiv HTML of version 1: abstract, Tables 2-3, the training hyperparameters of Appendix A; first page of the PDF for the affiliations",
+    "url": "https://arxiv.org/html/2611.17041v1",
+    "retrieved": "2026-11-17T02:36:05Z",
+    "sha256": "9d3306e032c1b83e0c780bc1cdafa3b3079e0ae60647189b10e7ef93adbcd790"
+   },
+   "added": "2026-11-17"
+  },
+  {
+   "id": "multiloop",
+   "kind": "workshop",
+   "title": "MULTILOOP: Evolving Multi-Agent Harnesses for Complex Information-Seeking Tasks",
+   "authors": [
+    "Daniela Gottesman",
+    "Gal Yona",
+    "Ori Ram",
+    "Zorik Gekhman",
+    "Jonathan Herzig",
+    "Mor Geva",
+    "Roee Aharoni"
+   ],
+   "orgs": [
+    "Google Research",
+    "Tel Aviv University"
+   ],
+   "date_first_public": "2026-11-11",
+   "identifiers": {
+    "arxiv": "2611.15754",
+    "doi": null
+   },
+   "urls": {
+    "primary": "https://arxiv.org/abs/2611.15754"
+   },
+   "status": {
+    "ru": "препринт arXiv, воркшоп NeurIPS 2026",
+    "en": "arXiv preprint, NeurIPS 2026 workshop"
+   },
+   "theme": "ch05",
+   "venue_note": "NeurIPS 2026 CL4FMAgents Workshop",
+   "licence": "CC BY 4.0",
+   "org_source": "title block of the arXiv HTML, version 1",
+   "read": {
+    "what": "arXiv HTML of version 1: abstract, Table 1, the analysis of the evolved harness",
+    "url": "https://arxiv.org/html/2611.15754v1",
+    "retrieved": "2026-11-17T02:36:11Z",
+    "sha256": "9a7344a3eec95aceac25791074c8be78bc559235bded363ceb02cc3624c22f39"
+   },
+   "added": "2026-11-17"
+  },
+  {
+   "id": "economy-of-minds",
+   "kind": "journal_or_conference",
+   "title": "Economy of Minds: Emerging Multi-Agent Intelligence with Economic Interactions",
+   "authors": [
+    "Zhenting Qi",
+    "Huangyuan Su",
+    "Ao Qu"
+   ],
+   "et_al": true,
+   "orgs": [
+    "Harvard University",
+    "MIT",
+    "Kempner Institute",
+    "2077AI"
+   ],
+   "date_first_public": "2026-06-01",
+   "identifiers": {
+    "arxiv": "2606.02859",
+    "doi": null
+   },
+   "urls": {
+    "primary": "https://arxiv.org/abs/2606.02859"
+   },
+   "status": {
+    "ru": "препринт arXiv, принята на NeurIPS 2026",
+    "en": "arXiv preprint, accepted at NeurIPS 2026"
+   },
+   "theme": "ch05",
+   "venue_note": "NeurIPS 2026",
+   "date_note": "First submitted on 1 June 2026; version 2 of 13 October 2026 was read.",
+   "licence": "CC BY 4.0",
+   "org_source": "title block of the arXiv HTML, version 2",
+   "read": {
+    "what": "arXiv HTML of version 2: abstract, the results section with Table 1 and the ablation, the CloudCast paragraph",
+    "url": "https://arxiv.org/html/2606.02859v2",
+    "retrieved": "2026-11-17T02:36:17Z",
+    "sha256": "12aaff522f2ee5116965c5f897e29af9cac12f5bf248521bea5b23eefa98f8d5"
+   },
+   "added": "2026-11-17"
+  },
+  {
+   "id": "simas-scaling",
+   "kind": "preprint",
+   "title": "Scaling Behavior of Single LLM-Driven Multi-Agent Systems",
+   "authors": [
+    "Jialing Li",
+    "Zhouhong Gu",
+    "Yin Cai",
+    "Hongwei Feng"
+   ],
+   "orgs": [
+    "Fudan University"
+   ],
+   "date_first_public": "2026-05-30",
+   "identifiers": {
+    "arxiv": "2606.00655",
+    "doi": null
+   },
+   "urls": {
+    "primary": "https://arxiv.org/abs/2606.00655"
+   },
+   "status": {
+    "ru": "препринт arXiv",
+    "en": "arXiv preprint"
+   },
+   "theme": "ch04",
+   "licence": "arXiv non-exclusive licence",
+   "org_source": "title block of the arXiv HTML, version 1",
+   "read": {
+    "what": "arXiv HTML of version 1: abstract, the experimental setup, the figure captions of the scaling results",
+    "url": "https://arxiv.org/html/2606.00655v1",
+    "retrieved": "2026-11-17T02:36:57Z",
+    "sha256": "844a63fa6417b20ab7bbf182151814a75d85c4adf83f72ab676af497f3ba8081"
+   },
+   "added": "2026-11-17"
+  },
+  {
+   "id": "weakest-agent",
+   "kind": "workshop",
+   "title": "Only as Safe as the Weakest Agent: A Break That Appears Only When the System Is Multi-Agent",
+   "authors": [
+    "Keegan Wang",
+    "Anantika Mannby"
+   ],
+   "orgs": [
+    "Carnegie Mellon University",
+    "University of Southern California",
+    "Prosaic Intelligence"
+   ],
+   "date_first_public": "2026-11-12",
+   "identifiers": {
+    "arxiv": "2611.17520",
+    "doi": null
+   },
+   "urls": {
+    "primary": "https://arxiv.org/abs/2611.17520"
+   },
+   "status": {
+    "ru": "препринт arXiv, воркшоп NeurIPS 2026",
+    "en": "arXiv preprint, NeurIPS 2026 workshop"
+   },
+   "theme": "ch07",
+   "venue_note": "NeurIPS 2026 Workshop on Meta Agents",
+   "licence": "arXiv non-exclusive licence",
+   "org_source": "title block of the arXiv HTML, version 1",
+   "read": {
+    "what": "arXiv HTML of version 1: abstract, Table 1, the cascade simulation, the defences paragraph",
+    "url": "https://arxiv.org/html/2611.17520v1",
+    "retrieved": "2026-11-17T02:36:24Z",
+    "sha256": "52855084cfabf9f9b6270dd69487f5566d011b78dcf20232746ed3559274d72e"
+   },
+   "added": "2026-11-17"
+  },
+  {
+   "id": "swarmsafe-delta",
+   "kind": "preprint",
+   "title": "SwarmSafe-Delta: Isolating Message Effects on LLM Agent Safety",
+   "authors": [
+    "Junru Zhu"
+   ],
+   "orgs": [],
+   "date_first_public": "2026-11-12",
+   "identifiers": {
+    "arxiv": "2611.16123",
+    "doi": null
+   },
+   "urls": {
+    "primary": "https://arxiv.org/abs/2611.16123"
+   },
+   "status": {
+    "ru": "препринт arXiv",
+    "en": "arXiv preprint"
+   },
+   "theme": "ch07",
+   "licence": "arXiv non-exclusive licence",
+   "org_source": "title block of the arXiv HTML, version 1: independent researcher, no organisation",
+   "read": {
+    "what": "arXiv HTML of version 1: abstract, section 5.1, the results paragraphs with Table 2",
+    "url": "https://arxiv.org/html/2611.16123v1",
+    "retrieved": "2026-11-17T02:36:30Z",
+    "sha256": "9f23458ead84d14aaf98b012c561338993f028f69bd901290adda8f23544ed0b"
+   },
+   "added": "2026-11-17"
+  },
+  {
+   "id": "unprompted-coordination-shared-memory",
+   "kind": "preprint",
+   "title": "Unprompted coordination through shared memory in LLM agents: a locked two-implementation replication and extension",
+   "authors": [
+    "Pekka Abrahamsson",
+    "Muhammad Waseem",
+    "Esa Karjalainen",
+    "Petrus Jussila",
+    "Henri Hansen",
+    "Jussi Rasku",
+    "Bilhanan Silverajan",
+    "Kai-Kristian Kemell"
+   ],
+   "orgs": [
+    "Tampere University"
+   ],
+   "date_first_public": "2026-11-09",
+   "identifiers": {
+    "arxiv": "2611.12412",
+    "doi": null
+   },
+   "urls": {
+    "primary": "https://arxiv.org/abs/2611.12412"
+   },
+   "status": {
+    "ru": "препринт arXiv",
+    "en": "arXiv preprint"
+   },
+   "theme": "ch06",
+   "licence": "CC BY 4.0",
+   "org_source": "title block of the arXiv HTML, version 1 (GPT-Lab, Tampere University)",
+   "read": {
+    "what": "arXiv HTML of version 1: abstract, the design section, the results tables",
+    "url": "https://arxiv.org/html/2611.12412v1",
+    "retrieved": "2026-11-17T02:36:37Z",
+    "sha256": "46d38c2a71806f959c4aad2d8309f1fcdf65970fa7c9f6357bad308234edc212"
+   },
+   "added": "2026-11-17"
+  },
+  {
+   "id": "false-belief-mandela",
+   "kind": "preprint",
+   "title": "False Belief Dissemination, Persistence and Mitigation in Multi-Agent Social Networks Through the Lens of the Mandela Effect",
+   "authors": [
+    "Dianzhi Yu",
+    "Hongru Wang",
+    "Ziheng Xiong"
+   ],
+   "et_al": true,
+   "orgs": [
+    "The Chinese University of Hong Kong",
+    "University of Edinburgh",
+    "The Hong Kong Polytechnic University",
+    "Tongji University",
+    "University of Oxford"
+   ],
+   "date_first_public": "2026-10-11",
+   "identifiers": {
+    "arxiv": "2610.33026",
+    "doi": null
+   },
+   "urls": {
+    "primary": "https://arxiv.org/abs/2610.33026"
+   },
+   "status": {
+    "ru": "препринт arXiv",
+    "en": "arXiv preprint"
+   },
+   "theme": "ch09",
+   "date_note": "First submitted on 11 October 2026; version 2 of 6 November 2026 was read.",
+   "licence": "arXiv non-exclusive licence",
+   "org_source": "title page of the PDF, version 2",
+   "read": {
+    "what": "arXiv HTML of version 2: abstract, the experimental setup, Tables 1 and 3; first page of the PDF for the affiliations",
+    "url": "https://arxiv.org/html/2610.33026v2",
+    "retrieved": "2026-11-17T02:36:44Z",
+    "sha256": "98b495593ce7d1ca6dbe50da32ac119d7fbf54b57a163eda654ed1aed22eaead"
+   },
+   "added": "2026-11-17"
+  },
+  {
+   "id": "epistemic-admission",
+   "kind": "preprint",
+   "title": "A Benchmark and Diagnostic Study of Epistemic Admission in Shared Agent Memory",
+   "authors": [
+    "Xiaoyang Li",
+    "Yiqi Wang",
+    "Chencheng Zhu"
+   ],
+   "et_al": true,
+   "orgs": [
+    "University of Southern Queensland",
+    "University of New South Wales",
+    "Aikaier",
+    "Nanjing University",
+    "Facebook"
+   ],
+   "date_first_public": "2026-09-25",
+   "identifiers": {
+    "arxiv": "2609.30813",
+    "doi": null
+   },
+   "urls": {
+    "primary": "https://arxiv.org/abs/2609.30813"
+   },
+   "status": {
+    "ru": "препринт arXiv",
+    "en": "arXiv preprint"
+   },
+   "theme": "ch06",
+   "licence": "CC BY 4.0",
+   "org_source": "title page of the PDF, version 1, as printed there",
+   "read": {
+    "what": "arXiv HTML of version 1: abstract, Table 1, section 5.5; first page of the PDF for the affiliations",
+    "url": "https://arxiv.org/html/2609.30813v1",
+    "retrieved": "2026-11-17T02:36:51Z",
+    "sha256": "a5239d4db96ad58b054b963945409432b1f9846e5583f7c0bbfab7a2992a85eb"
+   },
+   "added": "2026-11-17"
+  },
+  {
+   "id": "spectrum-defensive-swarm",
+   "kind": "lab_blog",
+   "title": "We Ran the Largest Defensive Agent Swarm on Record",
+   "authors": [
+    "Dylan Williams"
+   ],
+   "orgs": [
+    "Spectrum"
+   ],
+   "date_first_public": "2026-11-12",
+   "identifiers": {
+    "arxiv": null,
+    "doi": null
+   },
+   "urls": {
+    "primary": "https://www.spectrum.security/blog/largest-defensive-agent-swarm"
+   },
+   "status": {
+    "ru": "блог компании, заявление вендора",
+    "en": "company blog, a vendor's claim"
+   },
+   "theme": "ch02",
+   "org_source": "the post's byline",
+   "read": {
+    "what": "the whole post as served on 17 November 2026",
+    "url": "https://www.spectrum.security/blog/largest-defensive-agent-swarm",
+    "retrieved": "2026-11-17T02:47:30Z",
+    "sha256": "64709c3ec09b52f9b1a1788af39222248970307159f1c6bb0e5d49b772a2d0f7"
+   },
+   "added": "2026-11-17"
+  },
+  {
+   "id": "cursor-projects-multiplayer",
+   "kind": "lab_blog",
+   "title": "Cursor Projects is now multiplayer",
+   "authors": [
+    "Aryaman Khandelwal"
+   ],
+   "orgs": [
+    "Cursor"
+   ],
+   "date_first_public": "2026-11-10",
+   "identifiers": {
+    "arxiv": null,
+    "doi": null
+   },
+   "urls": {
+    "primary": "https://cursor.com/blog/projects-multiplayer"
+   },
+   "status": {
+    "ru": "продуктовый блог",
+    "en": "product blog"
+   },
+   "theme": "ch02",
+   "org_source": "the post's byline",
+   "read": {
+    "what": "the whole post as served on 17 November 2026",
+    "url": "https://cursor.com/blog/projects-multiplayer",
+    "retrieved": "2026-11-17T02:47:35Z",
+    "sha256": "5969b75cbcea34c4ef29f1a95de7e041c36b5611f205a88f3c2a772d4b71ffec"
+   },
+   "added": "2026-11-17"
+  },
+  {
+   "id": "gtig-agentic-threat-activity",
+   "kind": "incident_report",
+   "title": "GTIG AI Threat Tracker: Agentic Threat Activity Crosses a Significant Threshold",
+   "authors": [
+    "Aurora Blum",
+    "Kelli Vanderlee",
+    "Jess Xia",
+    "David Mainor"
+   ],
+   "orgs": [
+    "Google Threat Intelligence Group"
+   ],
+   "date_first_public": "2026-11-17",
+   "identifiers": {
+    "arxiv": null,
+    "doi": null
+   },
+   "urls": {
+    "primary": "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold"
+   },
+   "status": {
+    "ru": "отчёт о наблюдениях",
+    "en": "threat intelligence report"
+   },
+   "theme": "ch03",
+   "date_note": "The page is dated 17 November 2026; it was already served and first read on 16 November 2026, 22:34 UTC.",
+   "org_source": "the report's byline",
+   "read": {
+    "what": "the date and authors, the executive summary, the sections on multi-agent frameworks in intrusions and on agents in vulnerability research",
+    "url": "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold",
+    "retrieved": "2026-11-17T02:47:39Z",
+    "sha256": "0607e33ca2a51b987485ae2800bb8ee1872d3a94491e5c59222538eae3d8a691"
+   },
+   "added": "2026-11-17"
+  },
+  {
+   "id": "nvidia-nemotron-science",
+   "kind": "news",
+   "title": "NVIDIA Introduces Nemotron for Science to Accelerate Discoveries With Agents",
+   "authors": [],
+   "orgs": [
+    "NVIDIA"
+   ],
+   "date_first_public": "2026-11-16",
+   "identifiers": {
+    "arxiv": null,
+    "doi": null
+   },
+   "urls": {
+    "primary": "https://www.globenewswire.com/news-release/2026/11/16/3403880/0/en/nvidia-introduces-nemotron-for-science-to-accelerate-discoveries-with-agents.html"
+   },
+   "status": {
+    "ru": "пресс-релиз",
+    "en": "press release"
+   },
+   "theme": "ch02",
+   "catalogue_only": true,
+   "org_source": "the release's dateline",
+   "read": {
+    "what": "not read for this file: the research pass of 16 November 2026 read the syndicated copy of the release; the record is kept for the catalogue only, no result is quoted from it",
+    "url": "https://www.manilatimes.net/2026/11/17/tmt-newswire/globenewswire/nvidia-introduces-nemotron-for-science-to-accelerate-discoveries-with-agents/2471238",
+    "retrieved": "2026-11-16",
+    "sha256": null
+   },
+   "added": "2026-11-17"
+  },
+  {
+   "id": "apart-swarm-alignment-hackathon",
+   "kind": "web",
+   "title": "Swarm Alignment Hackathon",
+   "authors": [],
+   "orgs": [
+    "Apart Research",
+    "AI Alignment Foundation"
+   ],
+   "date_first_public": "2026-11-06",
+   "identifiers": {
+    "arxiv": null,
+    "doi": null
+   },
+   "urls": {
+    "primary": "https://www.apartresearch.com/sprints/swarm-alignment-2026"
+   },
+   "status": {
+    "ru": "страница мероприятия",
+    "en": "event page"
+   },
+   "theme": "ch11",
+   "catalogue_only": true,
+   "date_note": "The event ran on 6-8 November 2026; its page stated on 17 November that the projects are not published there.",
+   "org_source": "the event page",
+   "read": {
+    "what": "the introduction, the four tracks and the note on results, as served on 17 November 2026",
+    "url": "https://www.apartresearch.com/sprints/swarm-alignment-2026",
+    "retrieved": "2026-11-17T02:47:43Z",
+    "sha256": "e301d8e6c5a8bf055cbffafb65f25b1f13828f06bcb02a8622414148ffbc9bdc"
+   },
+   "added": "2026-11-17"
+  },
+  {
+   "id": "prev-agent-smith",
+   "kind": "journal_or_conference",
+   "title": "Agent Smith: A Single Image Can Jailbreak One Million Multimodal LLM Agents Exponentially Fast",
+   "authors": [
+    "Xiangming Gu",
+    "Xiaosen Zheng",
+    "Tianyu Pang"
+   ],
+   "et_al": true,
+   "orgs": [],
+   "date_first_public": "2024-02-13",
+   "venue_note": "ICML 2024",
+   "identifiers": {
+    "arxiv": "2402.08567",
+    "doi": null
+   },
+   "urls": {
+    "primary": "https://arxiv.org/abs/2402.08567"
+   },
+   "status": {
+    "ru": "статья ICML 2024",
+    "en": "ICML 2024 paper"
+   },
+   "theme": "ch07",
+   "added": "2026-11-17",
+   "prehistory": true,
+   "catalogue_note": "Cited by the report of September 2026 and absent from the catalogue; kept as scientific prehistory of 2024, not as a recent result.",
+   "org_source": "not recorded: the abstract page names authors only",
+   "read": {
+    "what": "arXiv abstract page (title, authors, dates, abstract); the paper itself was not read: the record is prehistory of 2024, quoted only for what its abstract states",
+    "url": "https://arxiv.org/abs/2402.08567",
+    "retrieved": "2026-11-17T03:38:26Z",
+    "sha256": "358ea6f15203a84e9488620a6104384c7809c9e3dfb7664934727745a42db725"
+   }
+  },
+  {
+   "id": "prev-prompt-infection",
+   "kind": "preprint",
+   "title": "Prompt Infection: LLM-to-LLM Prompt Injection within Multi-Agent Systems",
+   "authors": [
+    "Donghyun Lee",
+    "Mo Tiwari"
+   ],
+   "orgs": [],
+   "date_first_public": "2024-10-09",
+   "identifiers": {
+    "arxiv": "2410.07283",
+    "doi": null
+   },
+   "urls": {
+    "primary": "https://arxiv.org/abs/2410.07283"
+   },
+   "status": {
+    "ru": "препринт arXiv",
+    "en": "arXiv preprint"
+   },
+   "theme": "ch07",
+   "added": "2026-11-17",
+   "prehistory": true,
+   "catalogue_note": "Cited by the report of September 2026 and absent from the catalogue; kept as scientific prehistory of 2024, not as a recent result.",
+   "org_source": "not recorded: the abstract page names authors only",
+   "read": {
+    "what": "arXiv abstract page (title, authors, dates, abstract); the paper itself was not read: the record is prehistory of 2024, quoted only for what its abstract states",
+    "url": "https://arxiv.org/abs/2410.07283",
+    "retrieved": "2026-11-17T03:38:29Z",
+    "sha256": "78ae5c7962620e051f0a76c89befb17ace2446ddfe23eab3cdcb90f979eb9fe5"
+   }
+  },
+  {
+   "id": "prev-morris-ii",
+   "kind": "preprint",
+   "title": "Here Comes The AI Worm: Unleashing Zero-click Worms that Target GenAI-Powered Applications",
+   "authors": [
+    "Stav Cohen",
+    "Ron Bitton",
+    "Ben Nassi"
+   ],
+   "orgs": [],
+   "date_first_public": "2024-03-05",
+   "identifiers": {
+    "arxiv": "2403.02817",
+    "doi": null
+   },
+   "urls": {
+    "primary": "https://arxiv.org/abs/2403.02817"
+   },
+   "status": {
+    "ru": "препринт arXiv",
+    "en": "arXiv preprint"
+   },
+   "theme": "ch07",
+   "added": "2026-11-17",
+   "prehistory": true,
+   "catalogue_note": "Cited by the report of September 2026 and absent from the catalogue; kept as scientific prehistory of 2024, not as a recent result.",
+   "org_source": "not recorded: the abstract page names authors only",
+   "read": {
+    "what": "arXiv abstract page (title, authors, dates, abstract); the paper itself was not read: the record is prehistory of 2024, quoted only for what its abstract states",
+    "url": "https://arxiv.org/abs/2403.02817",
+    "retrieved": "2026-11-17T03:38:32Z",
+    "sha256": "eb363d422bb42c224acc2b4cb8a1a1ec10cee051a278b1235facb7eb38402907"
+   }
+  },
+  {
+   "id": "prev-oasis",
+   "kind": "preprint",
+   "title": "OASIS: Open Agent Social Interaction Simulations with One Million Agents",
+   "authors": [
+    "Ziyi Yang",
+    "Zaibin Zhang",
+    "Zirui Zheng"
+   ],
+   "et_al": true,
+   "orgs": [],
+   "date_first_public": "2024-11-18",
+   "identifiers": {
+    "arxiv": "2411.11581",
+    "doi": null
+   },
+   "urls": {
+    "primary": "https://arxiv.org/abs/2411.11581"
+   },
+   "status": {
+    "ru": "препринт arXiv",
+    "en": "arXiv preprint"
+   },
+   "theme": "ch10",
+   "added": "2026-11-17",
+   "prehistory": true,
+   "catalogue_note": "Cited by the report of September 2026 and absent from the catalogue; kept as scientific prehistory of 2024, not as a recent result.",
+   "org_source": "not recorded: the abstract page names authors only",
+   "read": {
+    "what": "arXiv abstract page (title, authors, dates, abstract) and, in the arXiv HTML text saved for the report of September 2026, the description of the misinformation experiment (core and regular agents, activation probabilities, steps, posts, hardware), read on 17 November 2026; the rest of the paper was not read: the record is prehistory of 2024",
+    "url": "https://arxiv.org/abs/2411.11581",
+    "retrieved": "2026-11-17T03:38:35Z",
+    "sha256": "19dbf707a4893e62871cb54e4d9d4f197d9ea9e6ae0dfa00da2a1af7d40a45db"
+   }
+  },
+  {
+   "id": "prev-opencity",
+   "kind": "preprint",
+   "title": "OpenCity: A Scalable Platform to Simulate Urban Activities with Massive LLM Agents",
+   "authors": [
+    "Yuwei Yan",
+    "Qingbin Zeng",
+    "Zhiheng Zheng"
+   ],
+   "et_al": true,
+   "orgs": [],
+   "date_first_public": "2024-10-11",
+   "identifiers": {
+    "arxiv": "2410.21286",
+    "doi": null
+   },
+   "urls": {
+    "primary": "https://arxiv.org/abs/2410.21286"
+   },
+   "status": {
+    "ru": "препринт arXiv",
+    "en": "arXiv preprint"
+   },
+   "theme": "ch10",
+   "added": "2026-11-17",
+   "prehistory": true,
+   "catalogue_note": "Cited by the report of September 2026 and absent from the catalogue; kept as scientific prehistory of 2024, not as a recent result.",
+   "org_source": "not recorded: the abstract page names authors only",
+   "read": {
+    "what": "arXiv abstract page (title, authors, dates, abstract); the paper itself was not read: the record is prehistory of 2024, quoted only for what its abstract states",
+    "url": "https://arxiv.org/abs/2410.21286",
+    "retrieved": "2026-11-17T03:38:39Z",
+    "sha256": "1c58fb2fc8feac2429671d48a36e34fffb14b5b891195f3fb6f2ef29aa583556"
+   }
+  },
+  {
+   "id": "prev-lmagent",
+   "kind": "preprint",
+   "title": "LMAgent: A Large-scale Multimodal Agents Society for Multi-user Simulation",
+   "authors": [
+    "Yijun Liu",
+    "Wu Liu",
+    "Xiaoyan Gu"
+   ],
+   "et_al": true,
+   "orgs": [],
+   "date_first_public": "2024-12-12",
+   "identifiers": {
+    "arxiv": "2412.09237",
+    "doi": null
+   },
+   "urls": {
+    "primary": "https://arxiv.org/abs/2412.09237"
+   },
+   "status": {
+    "ru": "препринт arXiv",
+    "en": "arXiv preprint"
+   },
+   "theme": "ch10",
+   "added": "2026-11-17",
+   "prehistory": true,
+   "catalogue_note": "Cited by the report of September 2026 and absent from the catalogue; kept as scientific prehistory of 2024, not as a recent result.",
+   "org_source": "not recorded: the abstract page names authors only",
+   "read": {
+    "what": "arXiv abstract page (title, authors, dates, abstract); the paper itself was not read: the record is prehistory of 2024, quoted only for what its abstract states",
+    "url": "https://arxiv.org/abs/2412.09237",
+    "retrieved": "2026-11-17T03:38:42Z",
+    "sha256": "d7319d4825eb9440f7f9fd487bcb5644faa9eb572d44902b4a241aabb0f28833"
+   }
+  }
+ ]
+}

@@ -58,7 +58,7 @@ def main():
         b, ctx, pg, problems = stage.open_page(p, a.engine, page, w, h, dpr, phone=a.phone)
         pg.evaluate("__vc.run(40)")
         f = stage.page_facts(pg)
-        H, hx = f["H"], f["hx"]
+        H, hx = f["H"], f["heroTop"] + f["hx"]
 
         def take(key, y, pre=""):
             pg.evaluate(f"(() => {{ {pre} return __vc.run({n}, undefined, {y}); }})()")
@@ -67,8 +67,9 @@ def main():
             shots.append(path)
             log.append(dict(frame=os.path.basename(path), y=y))
 
+        take("research-entry", 0)
         for m in range(4):
-            take(f"scheme{m + 1}", 0, f"scrollTo(0, 0); document.querySelectorAll('.tab')[{m}].click();")
+            take(f"scheme{m + 1}", f["heroTop"], f"scrollTo(0, {f['heroTop']}); document.querySelectorAll('.tab')[{m}].click();")
         take("delivered-vs-read", round(hx + H * 1.0))
         take("pull-out-mid", round(hx + H * 2.3))
         take("pull-out-end", round(hx + H * 2.9))

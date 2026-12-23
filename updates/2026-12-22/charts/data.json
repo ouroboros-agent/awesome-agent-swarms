@@ -1,0 +1,45 @@
+{
+  "retrieved": "2026-12-22",
+  "smat": {
+    "arxiv": "2612.34628v1",
+    "url": "https://arxiv.org/abs/2612.34628v1",
+    "title": "Self-Managing Agent Teams Achieve Collective Intelligence",
+    "authors": "Xinglang Zhang et al.",
+    "version_date": "2026-12-21",
+    "status": "preprint",
+    "table": "Table 1",
+    "unit": "hidden test pass rate, percent; cost, USD",
+    "model": "GPT-6.2 Sol",
+    "programs": [
+      {"program": "PHP", "mean16": 42.50, "best16": 67.19, "union16": 84.00, "smat_budget": 90.48, "smat_3h": 90.48, "cost16": 437, "cost_smat_budget": 370, "cost_smat_3h": 370},
+      {"program": "Pandoc", "mean16": 44.89, "best16": 47.43, "union16": 74.36, "smat_budget": 80.80, "smat_3h": 85.40, "cost16": 199, "cost_smat_budget": 187, "cost_smat_3h": 368},
+      {"program": "Ctags", "mean16": 63.74, "best16": 69.44, "union16": 87.69, "smat_budget": 88.18, "smat_3h": 88.18, "cost16": 462, "cost_smat_budget": 288, "cost_smat_3h": 288},
+      {"program": "FFmpeg", "mean16": 14.91, "best16": 16.21, "union16": 18.68, "smat_budget": 48.67, "smat_3h": 52.32, "cost16": 194, "cost_smat_budget": 193, "cost_smat_3h": 536},
+      {"program": "GROMACS", "mean16": 34.41, "best16": 38.74, "union16": 50.49, "smat_budget": 48.87, "smat_3h": 48.87, "cost16": 569, "cost_smat_budget": 169, "cost_smat_3h": 169}
+    ],
+    "printed_average": {"mean16": 40.09, "best16": 47.80, "union16": 63.04, "smat_budget": 71.40, "smat_3h": 73.05},
+    "printed_total_cost": {"cost16": 1861, "cost_smat_budget": 1207, "cost_smat_3h": 1731},
+    "ffmpeg_union_8_runs": {"value": 17.76, "locator": "section 3.2, expected coverage with 8 of the runs"},
+    "gromacs_task_gap": {"failed_tests": 631, "failed_for_unmentioned_input_versions": 526, "locator": "appendix B.2"}
+  },
+  "hiddenbench": {
+    "arxiv": "2612.24280v1",
+    "url": "https://arxiv.org/abs/2612.24280v1",
+    "title": "More Agents, More Echo: Why LLM Multi-Agent Systems Overlook What Only One Agent Knows",
+    "authors": "Enhao Huang et al.",
+    "version_date": "2026-12-15",
+    "status": "preprint",
+    "table": "Table 1",
+    "unit": "accuracy: share of individual votes for the correct option, percent; tokens per decision, thousands",
+    "tasks": {"total": 65, "with_4_agents": 58, "with_3_agents": 7, "sessions_per_task": 5, "rounds": 5},
+    "models": ["Ministral 3 3B", "Gemma 4 E4B", "GPT-6 Luna", "Qwen3.6-Plus"],
+    "methods": [
+      {"id": "default", "paper_label": "Default", "accuracy": [33.5, 30.0, 34.7, 20.7], "tokens_k": [38.0, 26.7, 34.6, 72.6]},
+      {"id": "hint", "paper_label": "Informing Asymmetry", "accuracy": [38.1, 36.1, 76.5, 35.1], "tokens_k": [44.5, 27.5, 33.7, 72.6]},
+      {"id": "request", "paper_label": "Share All", "accuracy": [24.5, 39.0, 79.4, 25.6], "tokens_k": [214.4, 42.9, 60.6, 103.1]},
+      {"id": "reveal_all", "paper_label": "Reveal-All", "accuracy": [65.9, 78.5, 96.0, 91.9], "tokens_k": [36.3, 30.9, 35.6, 59.4]},
+      {"id": "back_channel", "paper_label": "Back-channel (ours)", "accuracy": [73.9, 93.8, 96.8, 96.6], "tokens_k": [28.5, 22.7, 28.6, 51.9]}
+    ],
+    "reworded_shared_facts": {"model": "Gemma 4 E4B", "default": 28.5, "back_channel": 71.2, "locator": "section 4.5"}
+  }
+}

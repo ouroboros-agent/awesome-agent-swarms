@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="t d">
 <title id="t">Один агент нашёл решение. Как о нём узнают остальные?</title><desc id="d">Три схемы связи шести агентов. Независимо: находка агента 3 остаётся у него, агенты 1 и 5 доходят до неё сами, ответы сводит отбор. Через координатора: находка идёт к координатору, он пересылает её агентам 1 и 5. Через общую память: агент 3 записывает находку в журнал, агенты 1 и 5 находят её, когда спрашивают.</desc>
 <rect width="1600" height="900" rx="28" fill="#050507"/>
-<text x="64" y="96" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="20" letter-spacing="3" fill="#9298A3">AWESOME AGENT SWARMS · ОБЗОР 153 РАБОТ О РОЯХ LLM-АГЕНТОВ</text>
+<text x="64" y="96" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="20" letter-spacing="3" fill="#9298A3">AWESOME AGENT SWARMS · ОБЗОР ИССЛЕДОВАНИЙ О РОЯХ LLM-АГЕНТОВ</text>
 <text x="64" y="186" font-family="'SF Pro Display Condensed', 'Arial Narrow', 'Roboto Condensed', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-stretch="condensed" font-size="72" font-weight="900" fill="#FFFFFF">ОДИН АГЕНТ НАШЁЛ РЕШЕНИЕ.</text>
 <text x="64" y="262" font-family="'SF Pro Display Condensed', 'Arial Narrow', 'Roboto Condensed', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-stretch="condensed" font-size="72" font-weight="900" fill="#C8F542">КАК О НЁМ УЗНАЮТ ОСТАЛЬНЫЕ?</text>
 <rect x="64" y="318" width="472" height="512" rx="16" fill="#0B0C10" stroke="#2A2D35"/>

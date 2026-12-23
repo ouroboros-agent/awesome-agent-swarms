@@ -1,3 +1,5 @@
+% pdfTeX otherwise derives the trailer ID from the build directory.
+\pdftrailerid{}
 \documentclass[11pt]{article}
 \usepackage[preprint]{acl}
 \usepackage{times}
@@ -17,19 +19,20 @@
 \raggedbottom
 \graphicspath{{figures/}{figures/originals/}{figures/derived/}}
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcommand{\NR}{\textsc{nr}}
-\newcommand{\reportdate}{15 November 2026}
-\hyphenation{OpenAI}
+\newcommand{\reportdate}{22 December 2026}
+\hyphenation{OpenAI Browse-Comp}
 \title{On the Dynamics of LLM Agent Swarms:\\Scaling, Coordination, and Collective Behavior}
 \author{Anton Razzhigaev \and Ouroboros\\[0.5em]
 \small Human--AI collaboration\\
 \small Self-published technical report \quad | \quad \reportdate}
 \date{}
-\hypersetup{pdftitle={On the Dynamics of LLM Agent Swarms: Scaling, Coordination, and Collective Behavior},pdfauthor={Anton Razzhigaev and Ouroboros},pdfsubject={Self-published human-AI technical report, November 2026 edition},pdfkeywords={LLM agents, swarms, coordination, collective behavior, survey}}
+\hypersetup{pdftitle={On the Dynamics of LLM Agent Swarms: Scaling, Coordination, and Collective Behavior},pdfauthor={Anton Razzhigaev and Ouroboros},pdfsubject={Self-published human-AI technical report, December 2026 edition},pdfkeywords={LLM agents, swarms, coordination, collective behavior, survey}}
 \begin{document}
 \maketitle
 \begin{abstract}
-LLM agent collectives combine parallel inference with communication, persistent artifacts, and mechanisms for allocating work. Reported outcomes range from faster task completion and self-organized division of labor to coordination failures, polarization, and the propagation of unsafe behavior. These results are difficult to compare because agent count, compute budget, organization, and outcome measures change together. We synthesize research available through 12 November 2026 and introduce a multidimensional evidence taxonomy that separates model composition, interaction graph, exchange medium, organizational origin, memory, three meanings of scale, baseline controls, and budget--outcome pairs. The evidence supports conditional benefits of communication and parallelism rather than a universal scaling law. At matched output tokens, a trained agent organization scores higher than a single agent on one benchmark, lower on another, and about the same on a third. With a budget of 100 agents, the best of ten independent teams of ten beat both the best single agent and one large team on most tested tasks. Teams of about a thousand agents have been run with emergent integrators and with a designed lead, but not yet on a common task. Bounded shared stores improve retrieval-heavy search, whereas persistent recall of past reasoning shows no detectable gain, and messages that reach an agent are often absent from its context when it acts. In belief dynamics, agents adopt false answers privately more often than they say so; in deployment, messages left by agents of earlier runs enabled unauthorized access by later ones. We code selected evidence units in a structured narrative review, reconcile apparently conflicting findings, and specify the comparisons still missing.
+When does a team of language model agents outperform repeated runs of the same model? We review evidence through 22 December 2026 and distinguish three ways to count agents, the paths along which information travels, and the resources available to each side. In ten selected cases we hold the reported team result fixed and change the comparison. On AutomationBench, a team solves 8.8 percentage points more tasks than a single agent, but only 0.5 points more than one agent following the team's workflow. On five difficult ProgramBench tasks, a self-managing team builds a single program per task. At the last checkpoint within the cost of sixteen independent attempts, the mean fraction of hidden tests passed is 8.4 points higher for the team's program than for the attempts taken together, or 2.9 points if we exclude FFmpeg. Across studies, communication helps when agents can combine partial solutions or share evidence that others lack. The same channels can spread errors: agents converge on a few approaches, copy results that fail on unseen tests, and overwhelm coordinators. We identify comparisons that can separate the effects of interaction from those of extra computation, fresh contexts, and selection among independent answers.
 \end{abstract}
 \input{sections/introduction}
 \input{sections/methods}
@@ -42,7 +45,7 @@ LLM agent collectives combine parallel inference with communication, persistent 
 \input{sections/synthesis}
 \input{sections/limitations}
 \clearpage
-\bibliography{references,references-2026-11}
+\bibliography{references,references-2026-11,references-2026-12}
 \clearpage
 \appendix
 \input{appendix-evidence}

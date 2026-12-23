@@ -1,50 +1,58 @@
 #!/usr/bin/env python3
-"""Write paper/swarm-dynamics-source.zip deterministically (Python standard library only).
-
-The archive holds everything needed to rebuild and check the report offline:
-the top-level license files, every file under paper/ except regenerable build
-and QA output, and the paper scripts. Entries are sorted, carry one fixed
-timestamp (SOURCE_DATE_EPOCH, default 15 November 2026 00:00 UTC) and fixed
-permissions, so the same inputs give the same bytes. A SHA-256 manifest of the
-packed files is added as SOURCE-MANIFEST.sha256.
-
-Extract the archive into an empty directory and run ./scripts/build_paper.sh
-from it; see paper/BUILD.md.
-"""
+"""Package the report's TeX inputs, build instructions and licenses with a checksum manifest."""
 from pathlib import Path
 import argparse
 import hashlib
 import os
+import re
 import time
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'paper' / 'swarm-dynamics-source.zip'
-TOP_LEVEL = ['LICENSE', 'LICENSE-CONTENT.md']
-SCRIPTS = ['scripts/build_paper.sh', 'scripts/build_paper_bibliography.py', 'scripts/build_paper_evidence.py',
-           'scripts/build_paper_figures.py', 'scripts/build_paper_package.py', 'scripts/build_paper_qa.py']
-# Regenerable output (also ignored by .gitignore) and the archive itself.
-EXCLUDED_DIRS = ('paper/build', 'paper/qa', 'paper/figures/qa')
-EXCLUDED_FILES = {'paper/swarm-dynamics-source.zip'}
-EXECUTABLE = {'scripts/build_paper.sh', 'scripts/build_paper_qa.py'}
-DEFAULT_EPOCH = 1794700800  # 2026-11-15T00:00:00Z
+SUPPORT_FILES = {
+    'LICENSE', 'LICENSE-CONTENT.md', 'paper/BUILD.md', 'paper/RIGHTS.md',
+    'paper/vendor/acl.sty', 'paper/vendor/acl_natbib.bst',
+    'paper/vendor/LICENSE-NOTES.md', 'paper/vendor/LPPL-1.3c.txt',
+    'scripts/build_paper.sh',
+}
+EXECUTABLE = {'scripts/build_paper.sh'}
+DEFAULT_EPOCH = 1797897600  # 2026-12-22T00:00:00Z
+
+# The article uses literal paths relative to paper/ for these three commands.
+INPUT = re.compile(r'\\(input|includegraphics|bibliography)(?:\[[^\]]*\])?\{([^}]+)\}')
 
 
 def packed_files():
-    files = list(TOP_LEVEL) + list(SCRIPTS)
-    for path in (ROOT / 'paper').rglob('*'):
-        rel = path.relative_to(ROOT).as_posix()
-        if not path.is_file() or rel in EXCLUDED_FILES:
+    paper = ROOT / 'paper'
+    files = set(SUPPORT_FILES)
+    pending = [Path('main.tex')]
+    while pending:
+        name = pending.pop()
+        source = paper / name
+        member = source.relative_to(ROOT).as_posix()
+        if member in files:
             continue
-        if any(rel == d or rel.startswith(d + '/') for d in EXCLUDED_DIRS):
-            continue
-        if any(part.startswith('.') or part == '__pycache__' for part in path.relative_to(ROOT).parts):
-            continue
-        files.append(rel)
-    missing = [rel for rel in files if not (ROOT / rel).is_file()]
-    if missing:
-        raise SystemExit('Missing files for the package: ' + ', '.join(missing))
-    return sorted(set(files))
+        if source.resolve() != source:
+            raise ValueError(f'Non-local TeX input: {member}')
+        files.add(member)
+        tex = re.sub(r'(?<!\\)%[^\n]*', '', source.read_text())
+        for command, argument in INPUT.findall(tex):
+            for literal in argument.split(','):
+                path = Path(literal.strip())
+                if path.is_absolute() or '..' in path.parts:
+                    raise ValueError(f'Non-local {command} in {name}: {literal}')
+                if command == 'input':
+                    pending.append(path if path.suffix else path.with_suffix('.tex'))
+                else:
+                    if command == 'bibliography':
+                        path = path.with_suffix('.bib')
+                    files.add((paper / path).relative_to(ROOT).as_posix())
+    for name in files:
+        path = ROOT / name
+        if not path.is_file() or path.resolve() != path:
+            raise ValueError(f'Missing or non-local package input: {name}')
+    return sorted(files)
 
 
 def main():

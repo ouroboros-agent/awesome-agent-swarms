@@ -141,7 +141,7 @@ T = {
     li_rows=["1{nb}агент", "8", "32", "128", "1{nb}024"], pct="{nb}%",
     # poster
     po_t1="Один агент нашёл решение.", po_t2="Как о нём узнают остальные?",
-    po_brand="Awesome Agent Swarms", po_brand2="· обзор {corpus} работ о роях LLM-агентов",
+    po_brand="Awesome Agent Swarms", po_brand2="· обзор исследований о роях LLM-агентов",
     po_leg=["знает о находке агента 3", "дошёл до неё сам, заново"],
     po_panels=[("ind", "01", "Независимо", "канала нет", "Находка остаётся у автора. Остальные доходят до неё сами; ответы сводит отбор."),
                ("coord", "02", "Через координатора", "всё через один узел", "Координатор решает, кому переслать, и держит всю картину в своём контексте."),
@@ -252,7 +252,7 @@ T = {
     li_pts=["1 agent", "8 agents", "32 agents", "128 agents", "1,024 agents"],
     li_rows=["1{nb}agent", "8", "32", "128", "1,024"], pct="%",
     po_t1="One agent found the answer.", po_t2="How do the others find out?",
-    po_brand="Awesome Agent Swarms", po_brand2="· a survey of {corpus} works on LLM agent swarms",
+    po_brand="Awesome Agent Swarms", po_brand2="· a survey of research on LLM agent swarms",
     po_leg=["knows agent 3's finding", "reached it again on its own"],
     po_panels=[("ind", "01", "Independent", "no channel", "The finding stays with its author. The others reach it on their own; selection combines the answers."),
                ("coord", "02", "Through a coordinator", "everything via one node", "The coordinator decides whom to tell and holds the whole picture in its context."),

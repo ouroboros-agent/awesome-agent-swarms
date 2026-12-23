@@ -4,7 +4,9 @@
   python scripts/check_scenes.py              # static checks (seconds)
   python scripts/check_scenes.py --browser    # also: the consensus readout in Chromium equals the Python numbers
 
-Each scene in scripts/scenes_mech.py quotes numbers from a card in content/{en,ru}/*.md and draws the rest. This
+The scenes belong to the dated survey of 19 October 2026, frozen in archive/survey-2026-10-19/ with the Markdown it was
+rendered from (scripts/archive.py); the cards are read from that frozen Markdown, not from the current content/.
+Each scene in scripts/scenes_mech.py quotes numbers from a card in the archive's content/{en,ru}/*.md and draws the rest. This
 script fails when a quoted number is missing from its card, when the arithmetic of a scene is off, or when the
 consensus toy (curves, finite runs, the exact outcome bar) disagrees with an independent computation: a Newton
 solve for the infinite group, the closed-form fold point, and an agent-level Monte Carlo of the finite group.
@@ -13,6 +15,7 @@ import math, os, random, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import archive
 import build_site   # noqa: F401  (binds the helpers the scenes need)
 import scenes, scenes_mech as M
 import longread
@@ -26,7 +29,7 @@ def ok(cond, what):
 
 
 def card(lang, ch, cid):
-    t = open(os.path.join(ROOT, "content", lang, f"{ch}.md"), encoding="utf-8").read()
+    t = open(os.path.join(archive.CONTENT, lang, f"{ch}.md"), encoding="utf-8").read()
     m = re.search(r":::(?:card|short) " + re.escape(cid) + r"\n(.*?)\n:::", t, re.S)
     return m.group(1) if m else ""
 

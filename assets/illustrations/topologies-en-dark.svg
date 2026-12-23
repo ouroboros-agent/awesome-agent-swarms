@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-labelledby="t d">
 <title id="t">One agent found the answer. How do the others find out?</title><desc id="d">Three ways to connect six agents. Independent: agent 3&#x27;s finding stays with it, agents 1 and 5 reach it on their own, and selection merges the answers. Through a coordinator: the finding goes to the coordinator, which forwards it to agents 1 and 5. Through shared memory: agent 3 writes the finding to a log, and agents 1 and 5 find it when they ask.</desc>
 <rect width="1600" height="900" rx="28" fill="#050507"/>
-<text x="64" y="96" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="20" letter-spacing="3" fill="#9298A3">AWESOME AGENT SWARMS · A SURVEY OF 153 WORKS ON LLM AGENT SWARMS</text>
+<text x="64" y="96" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="20" letter-spacing="3" fill="#9298A3">AWESOME AGENT SWARMS · A SURVEY OF RESEARCH ON LLM AGENT SWARMS</text>
 <text x="64" y="186" font-family="'SF Pro Display Condensed', 'Arial Narrow', 'Roboto Condensed', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-stretch="condensed" font-size="72" font-weight="900" fill="#FFFFFF">ONE AGENT FOUND THE ANSWER.</text>
 <text x="64" y="262" font-family="'SF Pro Display Condensed', 'Arial Narrow', 'Roboto Condensed', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-stretch="condensed" font-size="72" font-weight="900" fill="#C8F542">HOW DO THE OTHERS FIND OUT?</text>
 <rect x="64" y="318" width="472" height="512" rx="16" fill="#0B0C10" stroke="#2A2D35"/>

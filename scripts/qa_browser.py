@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Real-browser QA of the built site (site/): Chromium (installed Google Chrome if present, else Playwright's) and WebKit.
+"""Real-browser QA of the built site (site/): Playwright's own Chromium and WebKit (never the installed Google Chrome).
 
   python scripts/qa_browser.py [OUTDIR] [--shots]      # default qa/
 
@@ -9,6 +9,9 @@ For each engine × viewport (phone 390×844, desktop 1240×722, wide 1600×900) 
   * no page-level horizontal overflow; no visible element sticks out of the viewport
   * no Cyrillic text on the English page (outside elements marked lang="ru")
   * every former page (ch01 … full) forwards to the single page with its fragment
+On desktop, both engines, over file://:
+  * the address without a language (site/index.html) opens the article in an English and in a Russian browser; #lang switches it
+  * 404.html offers the article in both languages at their absolute addresses
 With JavaScript DISABLED (phone, both engines):
   * the theme checkbox switches the background; a figure opens in the :target lightbox
   * an atlas filter hides non-matching rows; the scale dashboard tabs switch layers
@@ -60,6 +63,38 @@ PROBE = """async () => {
            cyr_in_en: document.documentElement.lang === 'en' ? (c.textContent.match(/[А-Яа-яЁё]/g) || []).length : null };
 }"""
 
+def root_checks(b, name):
+    """The address without a language and the 404 page, each in a context of its own (no remembered language)."""
+    rows = []
+    def landed(pg): return pg.url.split("/site/")[-1]
+    def arrive(pg, path):     # the root may send the reader on while still loading: wait for the address, then its load
+        pg.wait_for_url(lambda u: u.split("#")[0].endswith("/site/" + path), wait_until="load", timeout=15000)
+        pg.wait_for_timeout(500)
+    def article(pg, lang):
+        return pg.evaluate("[document.querySelectorAll('#intro-title').length, document.documentElement.lang, getComputedStyle(document.documentElement).visibility]") == [1, lang, "visible"]
+    for label, locale in (("index.html en-US", "en-US"), ("index.html ru-RU", "ru-RU"), ("404.html", "en-US")):
+        ctx = b.new_context(locale=locale, **VIEWS["desktop"]); pg = ctx.new_page(); errs = []
+        pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        ok, seen = False, []
+        try:
+            if label == "404.html":
+                pg.goto(url("404.html"), wait_until="load")
+                links = {l: [a.get_attribute("href") for a in pg.locator(f"a[hreflang='{l}']").all()] for l in ("en", "ru")}
+                seen.append(landed(pg))
+                ok = links == {l: [f"https://awesome-agent-swarms.ai/{l}/"] for l in ("en", "ru")}
+            else:
+                lang, other = ("ru", "en") if locale == "ru-RU" else ("en", "ru")
+                first = "ru/index.html" if lang == "ru" else "index.html"
+                pg.goto(url("index.html"), wait_until="commit"); arrive(pg, first)
+                seen.append(landed(pg)); opened = article(pg, lang)
+                pg.locator("#lang").click(); arrive(pg, f"{other}/index.html")
+                seen.append(landed(pg)); ok = opened and article(pg, other)
+        except Exception as e: errs.append(str(e)[:300])
+        rows.append({"engine": name, "lang": "-", "page": label, "landed": " -> ".join(seen), "ok": ok and not errs, "errors": errs[:3]})
+        ctx.close()
+    return rows
+
 def nojs_checks(b, lang):
     res = {}
     ctx = b.new_context(java_script_enabled=False, **VIEWS["phone"]); pg = ctx.new_page()
@@ -102,11 +137,8 @@ def main():
     os.makedirs(os.path.join(OUT, "screens"), exist_ok=True)
     report = {"generated": time.strftime("%Y-%m-%d %H:%M:%S"), "runs": [], "stubs": [], "nojs": []}
     with sync_playwright() as p:
-        def chrome():
-            try: return p.chromium.launch(channel="chrome"), "chromium (Google Chrome)"
-            except Exception: return p.chromium.launch(), "chromium (Playwright)"
-        for launch in (chrome, lambda: (p.webkit.launch(), "webkit")):
-            b, name = launch(); ver = b.version
+        for engine, name in ((p.chromium, "chromium (Playwright)"), (p.webkit, "webkit")):
+            b = engine.launch(); ver = b.version
             for vname, vopt in VIEWS.items():
                 ctx = b.new_context(**vopt); pg = ctx.new_page(); errors = []
                 pg.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
@@ -127,13 +159,8 @@ def main():
                 for s in STUBS:
                     pg.goto(url(f"{lang}/{s}.html")); pg.wait_for_timeout(250)
                     report["stubs"].append({"engine": name, "lang": lang, "page": s, "landed": pg.url.split("/site/")[-1], "ok": pg.url.split("/site/")[-1].startswith(f"{lang}/{PAGE}#")})
-            for root_page in ("index.html", "404.html"):
-                errs = []
-                pg.on("pageerror", lambda e: errs.append(str(e)))
-                pg.goto(url(root_page)); pg.wait_for_timeout(200)
-                report["stubs"].append({"engine": name, "lang": "-", "page": root_page, "landed": pg.url.split("/site/")[-1],
-                                        "ok": pg.locator(".choose a").count() == 2 and not errs})
             ctx.close()
+            report["stubs"] += root_checks(b, name)
             for lang in ("ru", "en"):
                 try: r = nojs_checks(b, lang)
                 except Exception as e: r = {"error": str(e)[:300]}
@@ -152,7 +179,7 @@ def main():
              f"- Engines: {', '.join(report['summary']['engines'])}", f"- Single-page loads: {len(runs)} (RU/EN × phone 390×844 / desktop 1240×722 / wide 1600×900 × 2 engines)",
              f"- Images checked for successful decode: {report['summary']['images_checked']}",
              f"- Loads with a failure (broken image, horizontal overflow, element outside the viewport, console error, Cyrillic on EN page, missing controls): **{len(fails)}**",
-             f"- Former pages forwarding to the single page (+ root and 404): {len(report['stubs'])}, failing: **{len(stub_fail)}**",
+             f"- Former pages forwarding to the single page (+ root in an English and a Russian browser, and 404): {len(report['stubs'])}, failing: **{len(stub_fail)}**",
              f"- No-JS interaction runs (phone): {len(report['nojs'])}, failing: **{len(nojs_fail)}**", "",
              "| Engine | View | Lang | Images | Bad | H-overflow px | Outside viewport | Scenes | Figures | Cards | Height px | Console errors | Load s |", "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in runs:

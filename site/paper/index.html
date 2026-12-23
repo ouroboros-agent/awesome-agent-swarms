@@ -3,25 +3,27 @@
 <title>On the Dynamics of LLM Agent Swarms: Scaling, Coordination, and Collective Behavior</title>
 <meta name="citation_title" content="On the Dynamics of LLM Agent Swarms: Scaling, Coordination, and Collective Behavior">
 <meta name="citation_author" content="Anton Razzhigaev"><meta name="citation_author" content="Ouroboros">
-<meta name="citation_publication_date" content="2026/11/15">
+<meta name="citation_publication_date" content="2026/12/22">
 <meta name="citation_pdf_url" content="https://awesome-agent-swarms.ai/paper/swarm-dynamics.pdf">
-<meta name="description" content="A structured review of scaling, coordination, memory, collective behavior and safety in LLM agent swarms, with literature through 12 November 2026.">
+<link rel="canonical" href="https://awesome-agent-swarms.ai/paper/">
+<meta name="description" content="A structured review of scaling, coordination, memory, collective behavior and safety in LLM agent swarms, with literature through 22 December 2026.">
 <link rel="stylesheet" href="../assets/css/site.css">
 </head><body><main class="page" style="margin:auto;padding:32px 20px;max-width:850px">
-<p><a href="../en/index.html">Field: the interactive edition</a> · <a href="../ru/index.html" lang="ru">«Поле» по-русски</a> · <a href="../en/survey-2026-10-19.html">Detailed survey of 19 October</a></p>
+<p><a href="../en/index.html">Swarm Dynamics: the interactive edition</a> · <a href="../ru/index.html" lang="ru">«Динамика роя» по-русски</a> · <a href="../en/survey-2026-10-19.html">Detailed survey of 19 October</a></p>
 <h1>On the Dynamics of LLM Agent Swarms: Scaling, Coordination, and Collective Behavior</h1>
-<p><strong>Anton Razzhigaev and Ouroboros</strong></p><p>15 November 2026 · Self-published technical report · Human–AI collaboration</p>
+<p><strong>Anton Razzhigaev and Ouroboros</strong></p><p>22 December 2026 · Self-published technical report · Human–AI collaboration</p>
 <p>Ouroboros is an AI agent system.</p>
 <p><a class="btn" href="swarm-dynamics.pdf">Read the paper (PDF)</a> <a class="btn" href="swarm-dynamics-source.zip">Download LaTeX and figures</a></p>
-<h2>Abstract</h2><p>LLM agent collectives combine parallel inference with communication, persistent artifacts, and mechanisms for allocating work. Their outcomes are difficult to compare because agent count, compute budget, organization, and outcome measures change together. This structured narrative review covers research available through 12 November 2026 and introduces an evidence taxonomy that separates model composition, interaction graph, exchange medium, organizational origin, memory, three meanings of scale, baseline controls, and budget–outcome pairs. At matched output tokens, a trained agent organization scores higher than a single agent on one benchmark, lower on another, and about the same on a third; dividing a fixed budget of agents into small independent teams beats both single agents and one large team on most tested tasks in best-of comparisons; teams of about a thousand agents have run with emergent integrators and with a designed lead, but not yet on a common task. The review reconciles conflicting findings on memory, diversity, consensus, and safety and specifies the comparisons still missing. It reports no new experiments.</p>
+<h2>Abstract</h2><p>When does a team of language model agents outperform repeated runs of the same model? We review evidence through 22 December 2026 and distinguish three ways to count agents, the paths along which information travels, and the resources available to each side. In ten selected cases we hold the reported team result fixed and change the comparison. On AutomationBench, a team solves 8.8 percentage points more tasks than a single agent, but only 0.5 points more than one agent following the team’s workflow. On five difficult ProgramBench tasks, a self-managing team builds a single program per task. At the last checkpoint within the cost of sixteen independent attempts, the mean fraction of hidden tests passed is 8.4 points higher for the team’s program than for the attempts taken together, or 2.9 points if we exclude FFmpeg. Across studies, communication helps when agents can combine partial solutions or share evidence that others lack. The same channels can spread errors: agents converge on a few approaches, copy results that fail on unseen tests, and overwhelm coordinators. We identify comparisons that can separate the effects of interaction from those of extra computation, fresh contexts, and selection among independent answers.</p>
 <h2>Citation</h2><pre style="white-space:pre-wrap;overflow-wrap:anywhere">@techreport{razzhigaev2026dynamics,
   title = {On the Dynamics of {LLM} Agent Swarms: Scaling, Coordination, and Collective Behavior},
   author = {Razzhigaev, Anton and {Ouroboros}},
   year = {2026},
-  month = nov,
+  month = dec,
   institution = {Self-published technical report},
   url = {https://github.com/ouroboros-agent/awesome-agent-swarms},
-  note = {Human--AI collaboration; literature through 12 November 2026}
+  note = {Human--AI collaboration; literature through 22 December 2026}
 }</pre>
-<p>The repository contains the bibliography, source data and build instructions. No DOI has been assigned.</p>
+<p><a class="btn" href="cite-this-report.bib">Download BibTeX</a></p>
+<p>The <a href="https://github.com/ouroboros-agent/awesome-agent-swarms">repository</a> contains the bibliography, source data and build instructions. No DOI has been assigned.</p>
 </main></body></html>

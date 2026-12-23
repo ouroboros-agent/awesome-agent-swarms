@@ -1,0 +1,21 @@
+model,method,paper_label,accuracy_pct,tokens_per_decision_thousands,minus_default_pp,minus_reveal_all_pp
+Ministral 3 3B,default,Default,33.5,38.0,0.0,-32.4
+Ministral 3 3B,hint,Informing Asymmetry,38.1,44.5,4.6,-27.8
+Ministral 3 3B,request,Share All,24.5,214.4,-9.0,-41.4
+Ministral 3 3B,reveal_all,Reveal-All,65.9,36.3,32.4,0.0
+Ministral 3 3B,back_channel,Back-channel (ours),73.9,28.5,40.4,8.0
+Gemma 4 E4B,default,Default,30.0,26.7,0.0,-48.5
+Gemma 4 E4B,hint,Informing Asymmetry,36.1,27.5,6.1,-42.4
+Gemma 4 E4B,request,Share All,39.0,42.9,9.0,-39.5
+Gemma 4 E4B,reveal_all,Reveal-All,78.5,30.9,48.5,0.0
+Gemma 4 E4B,back_channel,Back-channel (ours),93.8,22.7,63.8,15.3
+GPT-6 Luna,default,Default,34.7,34.6,0.0,-61.3
+GPT-6 Luna,hint,Informing Asymmetry,76.5,33.7,41.8,-19.5
+GPT-6 Luna,request,Share All,79.4,60.6,44.7,-16.6
+GPT-6 Luna,reveal_all,Reveal-All,96.0,35.6,61.3,0.0
+GPT-6 Luna,back_channel,Back-channel (ours),96.8,28.6,62.1,0.8
+Qwen3.6-Plus,default,Default,20.7,72.6,0.0,-71.2
+Qwen3.6-Plus,hint,Informing Asymmetry,35.1,72.6,14.4,-56.8
+Qwen3.6-Plus,request,Share All,25.6,103.1,4.9,-66.3
+Qwen3.6-Plus,reveal_all,Reveal-All,91.9,59.4,71.2,0.0
+Qwen3.6-Plus,back_channel,Back-channel (ours),96.6,51.9,75.9,4.7

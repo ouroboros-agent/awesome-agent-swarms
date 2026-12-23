@@ -1,0 +1,7 @@
+program,mean16_pct,best16_pct,union16_pct,smat_within_budget_pct,smat_3h_pct,cost_16_runs_usd,cost_smat_within_budget_usd,cost_smat_3h_usd,union_minus_best_pp,lead_over_best_pp,lead_over_union_pp,mean_lead_over_best_without_it_pp,mean_lead_over_union_without_it_pp,share_of_summed_lead_over_best_pct,share_of_summed_lead_over_union_pct
+PHP,42.50,67.19,84.00,90.48,90.48,437,370,370,16.81,23.29,6.48,23.6750,8.8250,19.74,15.51
+Pandoc,44.89,47.43,74.36,80.80,85.40,199,187,368,26.93,33.37,6.44,21.1550,8.8350,28.28,15.41
+Ctags,63.74,69.44,87.69,88.18,88.18,462,288,288,18.25,18.74,0.49,24.8125,10.3225,15.88,1.17
+FFmpeg,14.91,16.21,18.68,48.67,52.32,194,193,536,2.47,32.46,29.99,21.3825,2.9475,27.51,71.78
+GROMACS,34.41,38.74,50.49,48.87,48.87,569,169,169,11.75,10.13,-1.62,26.9650,10.8500,8.59,-3.88
+all five (means; costs are totals),40.090,47.802,63.044,71.400,73.050,1861,1207,1731,15.242,23.598,8.356,,,,

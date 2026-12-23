@@ -1,19 +1,31 @@
 #!/usr/bin/env python3
-"""Build the static bilingual site: content/{ru,en}/*.md + data/*.json + assets/ -> site/.
+"""Build the static bilingual site: the frozen survey of 19 October 2026 + the Field edition + the report -> site/.
 
-  python scripts/build_site.py            # build site/
-  python scripts/build_site.py --check    # build, then fail on broken links, missing images or duplicate ids
+  python scripts/build_site.py                      # build site/
+  python scripts/build_site.py --check              # build, then fail on broken links, missing images or duplicate ids
+  python scripts/build_site.py --out DIR            # the same build into DIR/site, to look at it before site/ changes
+  python scripts/build_site.py --dated-survey DIR   # render the dated survey again from its frozen content into DIR (never into site/)
 
-Since the Field edition of 12 November 2026, site/{ru,en}/index.html is the Field page (scripts/build_field.py, called at
-the end of the build). This detailed survey stays whole at its dated address, site/{ru,en}/survey-2026-10-19.html
-(longread.PAGE). Each language is one continuous page: the topology prologue, the survey's intro,
-four parts with chapters 1–11, the findings, the atlas and the reference appendix (glossary, cards and
-labels, sources, about). scripts/longread.py holds the order of parts and their bridge copy; scripts/scenes.py
-and scripts/site_story.py build the native scenes. The former page addresses (ch01.html … full.html) stay as
-small pages that forward every old fragment to its place on the survey page and, without JavaScript, list
-those places as links.
+site/{ru,en}/index.html is the Field page and site/index.html, the address without a language, is its English page with
+the way to the Russian one (scripts/build_field.py, called at the end of the build). site/404.html and site/CNAME, the
+site's domain, are written here.
 
-Reading needs no JavaScript: the theme switch, the contents sheet, the figure lightbox (:target), the
+The detailed survey of 19 October 2026 stays whole at its dated address, site/{ru,en}/survey-2026-10-19.html
+(longread.PAGE), together with the former page addresses (ch01.html … full.html) and every file those pages load. Since
+17 November 2026 these are frozen: the build copies them, byte for byte, from archive/survey-2026-10-19/site/
+(scripts/archive.py, which checks each file against the archive's manifest) and renders nothing of them from the current
+content/. The current content/ feeds the new surfaces; a figure derivative or recomputed chart gets a new path, so the
+archived page never changes.
+
+The renderer of the dated survey is kept below. It reads the archive's own copy of the Markdown
+(archive/survey-2026-10-19/content/), and `--dated-survey DIR` writes its pages to DIR, where
+`python scripts/archive.py --reproduce DIR` compares them with the frozen ones. Each language is one continuous page:
+the topology prologue, the survey's intro, four parts with chapters 1–11, the findings, the atlas and the reference
+appendix (glossary, cards and labels, sources, about). scripts/longread.py holds the order of parts and their bridge
+copy; scripts/scenes.py and scripts/site_story.py build the native scenes. The former page addresses are small pages
+that forward every old fragment to its place on the survey page and, without JavaScript, list those places as links.
+
+Reading the dated survey needs no JavaScript: the theme switch, the contents sheet, the figure lightbox (:target), the
 prologue's scheme switch and the atlas filters (:has) are HTML and CSS, and every scene has a complete static
 state. assets/js/site.js adds the remembered theme, progress and place-keeping, the figure viewer and atlas
 search; assets/js/story.js plays the prologue and the Agensh scene; assets/js/scenes.js plays the others.
@@ -24,6 +36,7 @@ from collections import OrderedDict, defaultdict
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import markdown  # pinned in requirements.txt
+import archive
 import catalogue
 import site_story
 import longread
@@ -31,10 +44,12 @@ import scenes
 import build_field
 PAGE = longread.PAGE   # the detailed survey's page in site/<lang>/
 
-CONTENT, DATA, ASSETS, OUT = (os.path.join(ROOT, d) for d in ("content", "data", "assets", "site"))
+DATA, ASSETS, OUT = (os.path.join(ROOT, d) for d in ("data", "assets", "site"))
+CONTENT = archive.CONTENT   # the dated survey's own Markdown, frozen with its pages; the current content/ is not read here
 LANGS = ("ru", "en")
 CHAPTERS = [f"ch{n:02d}" for n in range(1, 12)]
 PAGE_ORDER = ["index"] + CHAPTERS + ["atlas", "glossary", "sources", "about"]
+# The dated survey keeps the title it was published under; the current pages take theirs from field/{ru,en}.json.
 SITE_TITLE = {"ru": "Динамика роёв LLM-агентов", "en": "On the Dynamics of LLM Agent Swarms"}
 SITE_SHORT = {"ru": "Динамика роёв", "en": "Swarm Dynamics"}
 SITE_SUB = {"ru": "Масштабирование, координация и коллективное поведение", "en": "Scaling, Coordination, and Collective Behavior"}
@@ -1157,24 +1172,59 @@ def stub(lang, page):
 <p class="cta"><a class="btn primary" href="{PAGE}#{esc(default)}">{ui["stub_go"]} →</a><a class="btn" href="../{other}/{page}.html" hreflang="{other}">{ui["stub_lang"]}</a></p>
 <details class="stub-list" open><summary>{ui["stub_more"]}</summary><ol>{lis}</ol></details>{extra}</main></body></html>"""
 
-def root_page():
-    """site/index.html: the Field edition in English and Russian, then the dated detailed survey and the report."""
-    poster = ('<figure class="rootposter" aria-hidden="true">'
-              '<img class="theme-dark-only" src="assets/illustrations/topologies-en-dark.svg" alt="" width="1600" height="900">'
-              '<img class="theme-light-only" src="assets/illustrations/topologies-en-light.svg" alt="" width="1600" height="900"></figure>') \
-        if os.path.isdir(os.path.join(ASSETS, "illustrations")) else ""
-    return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{SITE_TITLE['en']} · {SITE_TITLE['ru']}</title><meta name="description" content="{esc(SITE_SUB['en'])}. {AUTHORS}.">
-<meta name="color-scheme" content="dark light"><meta name="theme-color" content="#050507">{HEAD_JS}
-<link rel="stylesheet" href="assets/css/site.css"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="alternate" hreflang="en" href="en/index.html"><link rel="alternate" hreflang="ru" href="ru/index.html"></head>
-<body class="root"><main class="rootmain">
-<header>{RING.replace('<svg ', '<svg class="ring" ', 1)}<h1>{SITE_TITLE['en']}</h1><p class="subtitle">{SITE_SUB['en']}</p><p class="byline">{AUTHORS} · November 2026</p></header>
-<nav class="choose" aria-label="Language"><a href="en/index.html" hreflang="en" data-lang="en"><b>English</b><span>How communication, scale, memory and collective errors change LLM swarms: eight scenes on one page and a map of about 300 sources, November 2026.</span></a>
-<a href="ru/index.html" hreflang="ru" lang="ru" data-lang="ru"><b>Русский</b><span>Как связь, масштаб, память и коллективные ошибки меняют рои LLM-агентов: восемь сцен на одной странице и карта около 300 источников, ноябрь 2026.</span></a></nav>
-<p class="rootmore">The detailed survey, {UI['en']['edition']}: <a href="en/{PAGE}" hreflang="en">English</a> · <a href="ru/{PAGE}" hreflang="ru" lang="ru">Русский</a> · <a href="paper/index.html">technical report (PDF, 15 November 2026)</a></p>
-{poster}
-</main><script>(function(){{try{{var l=(navigator.language||'').slice(0,2)==='ru'?'ru':'en';var a=document.querySelector('.choose a[data-lang="'+l+'"]');if(a)a.classList.add('pref');}}catch(e){{}}}})();</script></body></html>"""
+def not_found_page():
+    """site/404.html: what the host shows at an address that does not exist. It can be asked for at any depth, so its
+    links name the whole address; such an address may not say which language was meant, so both are here."""
+    F = build_field
+    with open(os.path.join(F.FIELD, "field.css"), encoding="utf-8") as f:
+        tokens = re.search(r"^:root\{.*?^\}", f.read(), re.M | re.S).group(0)
+    brand = {l: F.read_json("field", f"{l}.json")["brand"] for l in LANGS}
+    # the first screen's picture in small: a finding on its way through the field, here to a place where nobody is
+    way, gone = [(0, 1), (1, 1), (1, 0), (2, 0), (3, 0), (3, 1), (4, 1), (5, 1)], (6, 1)
+    at = lambda c: (12 + 24 * c[0], 12 + 24 * c[1])
+    dots = "".join('<circle cx="%d" cy="%d" r="3" fill="%s"/>' % (*at((x, y)), "#5fe3b3" if (x, y) in way else "#39413e")
+                   for y in range(3) for x in range(7) if (x, y) != gone)
+    field = (f'<svg class="way" viewBox="0 0 168 72" width="168" height="72" aria-hidden="true"><path d="M{" L".join("%d %d" % at(c) for c in way + [gone])}" '
+             'fill="none" stroke="#5fe3b3" stroke-opacity=".55" stroke-width="1.5"/>'
+             f'{dots}<circle cx="{at(gone)[0]}" cy="{at(gone)[1]}" r="6" fill="#090b0c" stroke="#858e8a" stroke-width="1.5" stroke-dasharray="2.6 2.1"/>'
+             f'<path d="M{at(way[0])[0]} {at(way[0])[1] - 8}l8 8-8 8-8-8z" fill="#e2fff3"/></svg>')
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page not found · {brand["en"]}</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#090b0c">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="{F.ICON}">
+<style>
+{tokens}
+*{{box-sizing:border-box}}
+body{{margin:0;min-height:100vh;min-height:100dvh;display:grid;align-content:center;padding:40px 24px;background:var(--bg);color:var(--ink2);font:17px/1.55 var(--sans);-webkit-font-smoothing:antialiased}}
+main{{width:100%;max-width:760px;margin:0 auto}}
+a{{color:inherit;text-decoration:none}}
+:focus-visible{{outline:2px solid var(--em);outline-offset:3px;border-radius:6px}}
+.way{{display:block;margin:0 0 34px}}
+.both{{display:grid;grid-template-columns:1fr 1fr;gap:36px 56px}}
+h1,h2{{margin:0 0 12px;font:600 26px/1.2 var(--display);letter-spacing:-.018em;color:var(--ink);text-wrap:balance}}
+p{{margin:0}}
+p a{{display:inline-flex;align-items:center;min-height:44px;color:var(--em);text-decoration:underline;text-decoration-color:rgba(95,227,179,.4);text-underline-offset:4px}}
+p a:hover{{text-decoration-color:currentColor}}
+@media (max-width:599px){{.both{{grid-template-columns:1fr}}}}
+</style>
+</head>
+<body>
+<main>
+{field}
+<div class="both">
+<section><h1>There is no page at&nbsp;this address</h1><p><a href="{F.BASE}en/" hreflang="en">Read “{brand["en"]}”</a></p></section>
+<section lang="ru"><h2>По&nbsp;этому адресу страницы нет</h2><p><a href="{F.BASE}ru/" hreflang="ru">Читать «{brand["ru"]}»</a></p></section>
+</div>
+</main>
+</body>
+</html>
+"""
 
 def current_bib():
     """BibTeX of the current catalogue (19 October 2026), one entry per record. data/bib/works.bib stays the registry of
@@ -1207,56 +1257,51 @@ def current_bib():
     return "\n".join(head + notes + ["% Key = canonical work id.", "", ""]) + "\n".join(out)
 
 # ---------------------------------------------------------------- build
-def build():
-    if os.path.exists(OUT): shutil.rmtree(OUT)
-    os.makedirs(OUT)
-    # Downloadable scholarly candidate; paper/ is owned and built separately.
-    for name in ("swarm-dynamics.pdf", "swarm-dynamics-source.zip", "index.html", "cite-this-report.bib"):
-        source = os.path.join(ROOT, "paper", name)
-        if os.path.isfile(source):
-            os.makedirs(os.path.join(OUT, "paper"), exist_ok=True)
-            shutil.copy2(source, os.path.join(OUT, "paper", name))
-    os.makedirs(os.path.join(OUT, "data"), exist_ok=True)
-    for src, name in (("data/works.json", "works.json"), ("data/bib/works.bib", "works.bib"),            # the registry as of 3 October
-                      ("updates/2026-10-19/catalogue.json", "catalogue-2026-10-19.json")):                  # with the 19 October supplement
-        if os.path.isfile(os.path.join(ROOT, src)): shutil.copy2(os.path.join(ROOT, src), os.path.join(OUT, "data", name))
-    open(os.path.join(OUT, "data", "references-2026-10-19.bib"), "w", encoding="utf-8").write(current_bib())
-    for sub in ("css", "js"):
-        shutil.copytree(os.path.join(ASSETS, sub), os.path.join(OUT, "assets", sub))
-    shutil.copy(os.path.join(ASSETS, "favicon.svg"), os.path.join(OUT, "assets", "favicon.svg"))
-    site_story.write_illustrations()   # README posters and charts; the root page shows the poster too
-    shutil.copytree(os.path.join(ASSETS, "illustrations"), os.path.join(OUT, "assets", "illustrations"))
-    from PIL import Image
-    for sub in ("figures", "charts"):
-        src = os.path.join(ASSETS, sub); dst = os.path.join(OUT, "assets", sub); os.makedirs(os.path.join(dst, "web"), exist_ok=True)
-        for f in sorted(os.listdir(src)):
-            if not f.lower().endswith(".png"): continue
-            shutil.copy(os.path.join(src, f), os.path.join(dst, f))
-            im = Image.open(os.path.join(src, f))
-            if im.width > 1600:
-                im2 = im.resize((1600, round(im.height * 1600 / im.width)), Image.LANCZOS)
-                im2.save(os.path.join(dst, "web", f), optimize=True)
+def render_dated_survey(out_dir):
+    """Render the survey of 19 October 2026 and its former page addresses from the frozen content into out_dir/<lang>/.
+    Not part of the site build (the site takes the frozen pages from the archive): this is the renderer kept runnable,
+    so that `python scripts/archive.py --reproduce DIR` can show it still gives the frozen pages."""
+    assert os.path.abspath(out_dir) != os.path.abspath(OUT), "the dated survey is not rendered into site/"
     for lang in LANGS: collect_row_text(lang)
     built = []
     for lang in LANGS:
-        os.makedirs(os.path.join(OUT, lang), exist_ok=True)
+        os.makedirs(os.path.join(out_dir, lang), exist_ok=True)
         # a first pass fills card leads (atlas summaries), section lists and the about page's citation anchor
         for p in CHAPTERS + ["glossary", "sources", "about", "atlas"]:
             page_flow(lang, p)
         hit = next((a for a, t in HEADS[lang].get("about", []) if re.search(r"цитир|cite", t, re.I)), None)
         if hit: CITE_ANCHOR[lang] = "#" + hit
         for d in (ANCHORS, HEADS, MOVED, SCENE_N): d[lang].clear()
-        open(os.path.join(OUT, lang, PAGE), "w", encoding="utf-8").write(longread_page(lang)); built.append(f"{lang}/{PAGE}")
+        open(os.path.join(out_dir, lang, PAGE), "w", encoding="utf-8").write(longread_page(lang)); built.append(f"{lang}/{PAGE}")
         for p in longread.STUB_PAGES:
-            open(os.path.join(OUT, lang, p + ".html"), "w", encoding="utf-8").write(stub(lang, p)); built.append(f"{lang}/{p}.html")
-    built += build_field.build(site_dir=OUT)   # site/<lang>/index.html: the Field edition
-    root = root_page()
-    open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(root)
-    open(os.path.join(OUT, ".nojekyll"), "w").write("")
-    # site/ is recreated above; retain the custom domain in every Pages build.
-    open(os.path.join(OUT, "CNAME"), "w", encoding="ascii").write("awesome-agent-swarms.ai\n")
-    open(os.path.join(OUT, "404.html"), "w", encoding="utf-8").write(root.replace('<main class="rootmain">', '<main class="rootmain"><p class="eyebrow">404</p>', 1))
+            open(os.path.join(out_dir, lang, p + ".html"), "w", encoding="utf-8").write(stub(lang, p)); built.append(f"{lang}/{p}.html")
+    os.makedirs(os.path.join(out_dir, "data"), exist_ok=True)
+    open(os.path.join(out_dir, "data", "references-2026-10-19.bib"), "w", encoding="utf-8").write(current_bib()); built.append("data/references-2026-10-19.bib")
     return built
+
+def build():
+    # --out may name any folder: there only an empty one or a former build is ever replaced.
+    if OUT != os.path.join(ROOT, "site") and os.path.isdir(OUT) and os.listdir(OUT) and not os.path.isfile(os.path.join(OUT, ".nojekyll")):
+        sys.exit(f"{OUT} is not a former build of this site, so it is not replaced")
+    if os.path.exists(OUT): shutil.rmtree(OUT)
+    os.makedirs(OUT)
+    open(os.path.join(OUT, ".nojekyll"), "w").close()
+    # Downloadable scholarly candidate; paper/ is owned and built separately.
+    for name in ("swarm-dynamics.pdf", "swarm-dynamics-source.zip", "index.html", "cite-this-report.bib"):
+        source = os.path.join(ROOT, "paper", name)
+        if os.path.isfile(source):
+            os.makedirs(os.path.join(OUT, "paper"), exist_ok=True)
+            shutil.copy2(source, os.path.join(OUT, "paper", name))
+    # The survey of 19 October 2026: its pages, former addresses, style, scripts, figures, charts and dated data files,
+    # byte for byte from the archive (each file checked against the manifest). Nothing of it is rendered here.
+    built = [p for p in archive.install(OUT) if p.endswith(".html")]
+    site_story.write_illustrations()   # README posters and charts; the site keeps them at the addresses they have had
+    shutil.copytree(os.path.join(ASSETS, "illustrations"), os.path.join(OUT, "assets", "illustrations"))
+    built += build_field.build(site_dir=OUT)   # site/<lang>/index.html and site/index.html: the Field edition
+    for name, text in (("404.html", not_found_page()), ("CNAME", build_field.DOMAIN + "\n")):
+        with open(os.path.join(OUT, name), "w", encoding="utf-8", newline="\n") as f:
+            f.write(text)
+    return built + ["404.html"]
 
 def check():
     errs = []
@@ -1288,7 +1333,16 @@ def check():
                     if frag and tp.endswith(".html") and frag not in ids_of(tp): errs.append(f"{rel}: missing anchor {href}")
                 elif frag and frag not in ids:
                     errs.append(f"{rel}: missing local anchor #{frag}")
+            # what a page says about its own address (canonical, translations, preview card, the links of 404.html) is a file here
+            for url in sorted(set(re.findall(re.escape(build_field.BASE) + r"[^\"\s<>]*", t))):
+                target, _, frag = url[len(build_field.BASE):].partition("#")
+                tp = os.path.join(OUT, target, "index.html") if target.endswith("/") or not target else os.path.join(OUT, target)
+                if not os.path.isfile(tp): errs.append(f"{rel}: missing {url}")
+                elif frag and frag not in ids_of(tp): errs.append(f"{rel}: missing anchor {url}")
             if re.search(r"\{\{|%%ATLAS%%|%%SOURCES%%|%%SCENE", t): errs.append(f"{rel}: unfilled template mark")
+    # the address without a language opens the article itself, and the domain is the one the pages name
+    if ids_of(os.path.join(OUT, "index.html")) != ids_of(os.path.join(OUT, "en", "index.html")): errs.append("index.html: not the English article")
+    if open(os.path.join(OUT, "CNAME"), encoding="utf-8").read().split() != [build_field.DOMAIN]: errs.append(f"CNAME: not {build_field.DOMAIN}")
     # every forwarding target of the former pages exists on the single page
     for lang in LANGS:
         page_ids = ids_of(os.path.join(OUT, lang, PAGE))
@@ -1308,10 +1362,16 @@ def check():
     return errs
 
 if __name__ == "__main__":
+    if "--dated-survey" in sys.argv:
+        out = sys.argv[sys.argv.index("--dated-survey") + 1]
+        print("rendered", len(render_dated_survey(out)), "pages of the dated survey into", out)
+        sys.exit(0)
+    if "--out" in sys.argv:
+        OUT = os.path.join(os.path.abspath(sys.argv[sys.argv.index("--out") + 1]), "site")
     built = build()
-    print("built", len(built), "pages")
+    print("built", sum(p.endswith(".html") for p in built), "pages into", OUT)
     if "--check" in sys.argv:
-        e = check()
+        e = check() + ["archive: " + x for x in archive.verify(OUT)]
         for x in e[:80]: print("LINK", x)
         print("link errors:", len(e))
         sys.exit(1 if e else 0)

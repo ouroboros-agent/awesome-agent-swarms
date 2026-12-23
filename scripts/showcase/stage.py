@@ -64,6 +64,7 @@ ARRIVE = ("Object.fromEntries([...document.querySelectorAll('.step')].map(e => {
 def page_facts(pg):
     """Where things are on this page at this window size: the steps, the window, the first screen's excess."""
     f = pg.evaluate("({W: innerWidth, H: innerHeight, dpr: devicePixelRatio, doc: document.documentElement.scrollHeight,"
+                    " heroTop: document.getElementById('s0').getBoundingClientRect().top + scrollY,"
                     " hx: parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hx')) || 0,"
                     " steps: " + STEPS + ", arrive: " + ARRIVE + "})")
     f["step"] = {k: (top, hh) for k, top, hh in f["steps"]}
