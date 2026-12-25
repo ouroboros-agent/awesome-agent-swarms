@@ -14,7 +14,7 @@ The six archived dashboards use **153 metadata records**, not a verified count o
 
 - `figures/taxonomy.pdf` and `.tex`: the report's eight-dimensional taxonomy, including concurrent, cumulative, and configured-capacity scale.
 - `figures/coordination-layers.pdf` and `.tex`: graph, exchange medium, and organization origin as distinct descriptors. Direct messaging and shared artifacts are conceptual examples, not measurements.
-- `figures/control-ladder.pdf` and `.tex` (December 2026): the lead of ten teams over a first comparator and over one with an added control, in points of each source’s own metric. The leads are differences of published values; the list `COMPARATORS` in `scripts/build_paper_figures.py` gives each subtraction. The rows are not pooled.
+- `figures/control-ladder.pdf` and `.tex` (December 2026): the lead of ten teams over a first comparator and over one with an added control, in points of each source’s own metric. The leads are differences of published values; the list `COMPARATORS` in `scripts/build_paper_figures.py` gives each subtraction. The rows are not pooled. `figures/control-ladder.png` is the same chart at 300 dpi for the paper’s web page, exported from that PDF by the same script.
 
 The first two are original conceptual syntheses and the third is an original chart, all by Anton Razzhigaev and Ouroboros, licensed CC BY 4.0. Their light-background vector PDFs were compiled with `pdflatex` and rasterized with `pdftoppm` for visual inspection. No clipping, overlaps, or missing labels were observed in those previews. The PNG previews are convenience copies; the manuscript should embed the vector PDFs.
 
@@ -25,7 +25,7 @@ python3 scripts/build_paper_figures.py                        # all three
 python3 scripts/build_paper_figures.py --only control-ladder  # one of them
 ```
 
-The script needs Python 3.9+ and `pdflatex` (`/opt/homebrew/bin/pdflatex` is used as a fallback). To regenerate the archive-preservation step, supply `--source` with the read-only archive path. The normal repository build does not need that archive; all referenced image assets are already included.
+The script needs Python 3.9+, `pdflatex` and, for the PNG, `pdftocairo` (their copies in `/opt/homebrew/bin` are used as a fallback). To regenerate the archive-preservation step, supply `--source` with the read-only archive path. The normal repository build does not need that archive; all referenced image assets are already included.
 
 ## Source distinctions to retain
 

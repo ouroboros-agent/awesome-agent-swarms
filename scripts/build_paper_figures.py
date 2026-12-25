@@ -4,7 +4,8 @@
 No downloads. --source reads the preserved Oct 4 research tree; it never writes it.
 Without --source, only original diagrams are rebuilt from this script.
 --only NAME rebuilds one original figure and leaves the others untouched.
-Requires Python 3 and pdflatex on PATH (or /opt/homebrew/bin/pdflatex).
+control-ladder is also exported as control-ladder.png, the copy shown on the paper's web page.
+Requires Python 3, and pdflatex and pdftocairo (Poppler) on PATH or in /opt/homebrew/bin.
 """
 import argparse
 import hashlib
@@ -318,6 +319,10 @@ def diagrams(only=None):
         print('Built paper/figures/'+name+'.pdf')
         for suffix in ['.aux','.log']:
             (FIG/(name+suffix)).unlink(missing_ok=True)
+        if name == 'control-ladder':
+            cairo = shutil.which('pdftocairo') or '/opt/homebrew/bin/pdftocairo'
+            subprocess.run([cairo,'-png','-r','300','-singlefile',name+'.pdf',name],cwd=FIG,check=True)
+            print('Built paper/figures/'+name+'.png')
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)

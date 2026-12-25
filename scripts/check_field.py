@@ -18,7 +18,8 @@ languages and a catalogue record; a featured study has its comparison in paper/e
 both languages with the same numbers; numbers are checked against the cards, scale statistics or readings cited in the paragraph; the figures
 have up-to-date derivatives and known rights. Outputs: delivery/, site/<lang>/index.html and site/index.html equal a
 fresh build (twice the same bytes); the address without a language is the English article itself, every page names its
-address, its translation and its preview card, and those are files of the site at the domain in site/CNAME; the contents
+address, its translation and its preview card, and those are files of the site at the domain in site/CNAME; the first
+screen links to the paper's own page by its full title, with the PDF beside it; the contents
 lead to every scene, research block and December comparison; the delivery files link to no other local file and load nothing from outside: their figures
 are in the file as data, each with its size; a delivery file weighs at most 20 MiB (12 MiB is the aim); the page states
 the 3 October date at the 99-of-153 statistic.
@@ -349,6 +350,8 @@ BUILT = ROOT        # where site/ and delivery/ are; --built DIR names another p
 
 
 def check_outputs():
+    paper = open(os.path.join(ROOT, "paper", "index.html"), encoding="utf-8").read()
+    paper_link = (re.search(r'<link rel="canonical" href="([^"]+)"', paper).group(1), html.unescape(re.search(r'<meta name="citation_title" content="([^"]+)"', paper).group(1)))
     for lang in F.LANGS:
         d1, d2 = F.page(lang, site=False), F.page(lang, site=False)
         s1 = F.page(lang, site=True)
@@ -372,6 +375,10 @@ def check_outputs():
         ids = re.findall(r'\sid="([^"]+)"', d1)
         dup = sorted({i for i in ids if ids.count(i) > 1})
         ok(not dup and all(i in ids for i in own), f"{lang}: every id on the page is unique; the {len(own)} addresses of the research blocks (blocks, works, figures) are there", dup[:8])
+        for name, t, pdf in (("site page", s1, "../" + F.PDF), ("delivery", d1, F.BASE + F.PDF)):
+            first = re.search(r'<section class="intro".*?</section>', t, re.S).group(0)
+            links = [(h, plain(x)) for h, x in re.findall(r'<a\b[^>]*\bhref="([^"]*)"[^>]*>(.*?)</a>', first, re.S)]
+            ok(paper_link in links and pdf in [h for h, _ in links], f"{lang} {name}: the first screen links to the paper's page by its full title, and to its PDF", links)
         december = [i for i in ids if i == "december" or i.startswith("dec-")]
         fwd = re.search(r"var m=(\{.*?\});", s1)
         ok(bool(fwd) and set(json.loads(fwd.group(1))) == set(own) | set(december), f"{lang} site page: the forward to the dated survey leaves exactly the page's own addresses here")
@@ -421,7 +428,7 @@ def check_addresses():
         alt = dict(re.findall(r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"', t))
         ok(f'<link rel="canonical" href="{F.BASE}{lang}/">' in t and alt == {"en": F.BASE + "en/", "ru": F.BASE + "ru/", "x-default": F.BASE + "en/"} and "noindex" not in t,
            f"{name}: canonical address and translations", alt)
-        ok(meta.get("og:url") == F.BASE + (k + "/" if k else "") and meta.get("og:image") == F.BASE + F.OG_IMAGE and meta.get("twitter:card") == "summary_large_image"
+        ok(meta.get("og:url") == f"{F.BASE}{lang}/" and meta.get("og:image") == F.BASE + F.OG_IMAGE and meta.get("twitter:card") == "summary_large_image"
            and all(len(meta.get(m, "")) > 12 for m in ("og:title", "og:description", "og:image:alt", "description")), f"{name}: preview card", meta)
     png = os.path.join(site, F.OG_IMAGE)
     head = open(png, "rb").read(24) if os.path.exists(png) else b""

@@ -7,23 +7,51 @@
 <meta name="citation_pdf_url" content="https://awesome-agent-swarms.ai/paper/swarm-dynamics.pdf">
 <link rel="canonical" href="https://awesome-agent-swarms.ai/paper/">
 <meta name="description" content="A structured review of scaling, coordination, memory, collective behavior and safety in LLM agent swarms, with literature through 22 December 2026.">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Swarm Dynamics">
+<meta property="og:title" content="On the Dynamics of LLM Agent Swarms: Scaling, Coordination, and Collective Behavior">
+<meta property="og:description" content="A structured review of scaling, coordination, memory, collective behavior and safety in LLM agent swarms, with literature through 22 December 2026.">
+<meta property="og:url" content="https://awesome-agent-swarms.ai/paper/">
+<meta property="og:image" content="https://awesome-agent-swarms.ai/assets/field/og.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="One agent’s finding spreading through a network, from each participant to its neighbours">
+<meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../assets/css/site.css">
+<style>#november-2026:target ~ pre { box-shadow: 0 0 0 3px var(--lime); }</style>
 </head><body><main class="page" style="margin:auto;padding:32px 20px;max-width:850px">
 <p><a href="../en/index.html">Swarm Dynamics: the interactive edition</a> · <a href="../ru/index.html" lang="ru">«Динамика роя» по-русски</a> · <a href="../en/survey-2026-10-19.html">Detailed survey of 19 October</a></p>
 <h1>On the Dynamics of LLM Agent Swarms: Scaling, Coordination, and Collective Behavior</h1>
-<p><strong>Anton Razzhigaev and Ouroboros</strong></p><p>22 December 2026 · Self-published technical report · Human–AI collaboration</p>
-<p>Ouroboros is an AI agent system.</p>
-<p><a class="btn" href="swarm-dynamics.pdf">Read the paper (PDF)</a> <a class="btn" href="swarm-dynamics-source.zip">Download LaTeX and figures</a></p>
+<p><strong>Anton Razzhigaev and Ouroboros</strong></p><p>22 December 2026 · Self-published technical report · Human–AI collaboration<br><a href="https://ouroboros-agent.ai/">Ouroboros</a> is an AI agent system.</p>
+<p style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn" href="swarm-dynamics.pdf">Read the paper (PDF)</a> <a class="btn" href="swarm-dynamics-source.zip">Download LaTeX and figures</a></p>
 <h2>Abstract</h2><p>When does a team of language model agents outperform repeated runs of the same model? We review evidence through 22 December 2026 and distinguish three ways to count agents, the paths along which information travels, and the resources available to each side. In ten selected cases we hold the reported team result fixed and change the comparison. On AutomationBench, a team solves 8.8 percentage points more tasks than a single agent, but only 0.5 points more than one agent following the team’s workflow. On five difficult ProgramBench tasks, a self-managing team builds a single program per task. At the last checkpoint within the cost of sixteen independent attempts, the mean fraction of hidden tests passed is 8.4 points higher for the team’s program than for the attempts taken together, or 2.9 points if we exclude FFmpeg. Across studies, communication helps when agents can combine partial solutions or share evidence that others lack. The same channels can spread errors: agents converge on a few approaches, copy results that fail on unseen tests, and overwhelm coordinators. We identify comparisons that can separate the effects of interaction from those of extra computation, fresh contexts, and selection among independent answers.</p>
-<h2>Citation</h2><pre style="white-space:pre-wrap;overflow-wrap:anywhere">@techreport{razzhigaev2026dynamics,
+<h2>How a team’s lead changes with a stronger comparator</h2>
+<figure style="margin:28px 0">
+<div style="overflow-x:auto;border-radius:12px;background:#fff"><a href="figures/control-ladder.png"><img src="figures/control-ladder.png" width="2154" height="1414" style="display:block;width:100%;min-width:720px;height:auto" alt="Dot chart of ten comparisons. A team’s lead in points over the first comparator, then over a comparator with an added control: SmolSwarm 18.0 and 11; SMAT 23.6 and 8.4; ScaleMAS 17.1 and 8.3; SAT 17.9 and 8.0; Epoch AI 10.3 and 4.4; Kimi K2.5 17.8 and 3.5; RCI 31.0 and 1.7; Additional Agents 8.8 and 0.5; Debate vs. sampling 3.1 and −0.1; Decentralized Agent Swarms 8.3 and −2.7."></a></div>
+<figcaption style="margin-top:12px;font-size:15px;line-height:1.5">Ten selected comparisons. Each row keeps one team fixed and changes what it is compared with. The open circle is the team’s lead over the first comparator. The filled circle is its lead when the comparator gets one more control, such as the same token budget or the team’s own workflow. Every row uses its own study’s metric, so compare distances within a row only. Sources are listed under Figure 3 of the paper. Original chart by Anton Razzhigaev and Ouroboros, CC BY 4.0. <a href="figures/control-ladder.png">Open the full-size chart</a></figcaption>
+</figure>
+<p>Anton Razzhigaev set the scope of the survey, made the editorial decisions and is responsible for the publication. Ouroboros collected and read the sources, summarized the evidence, ran the checks and prepared the text.</p>
+<h2 id="citation">Citation and editions</h2>
+<h3>22 December 2026, the current edition</h3>
+<p>Literature through 22 December 2026. <a href="https://github.com/ouroboros-agent/awesome-agent-swarms/blob/8ce464c50c7019688d44e7d0cef84bc013019cbe/paper/swarm-dynamics.pdf">PDF of this edition on GitHub</a></p>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere">@misc{razzhigaev2026dynamics,
   title = {On the Dynamics of {LLM} Agent Swarms: Scaling, Coordination, and Collective Behavior},
   author = {Razzhigaev, Anton and {Ouroboros}},
   year = {2026},
   month = dec,
-  institution = {Self-published technical report},
-  url = {https://github.com/ouroboros-agent/awesome-agent-swarms},
+  howpublished = {Self-published technical report},
+  url = {https://awesome-agent-swarms.ai/paper/},
+  repository = {https://github.com/ouroboros-agent/awesome-agent-swarms},
   note = {Human--AI collaboration; literature through 22 December 2026}
 }</pre>
-<p><a class="btn" href="cite-this-report.bib">Download BibTeX</a></p>
+<p><a class="btn" href="cite-this-report.bib">Download December BibTeX</a></p>
+<h3 id="november-2026">15 November 2026</h3>
+<p>Literature through 12 November 2026. <a href="https://github.com/ouroboros-agent/awesome-agent-swarms/blob/9e1e8f9d24b6f2b412e1362629a24492e2bcdf9b/paper/swarm-dynamics.pdf">PDF of this edition on GitHub</a></p>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere">@misc{razzhigaev2026dynamics-november,
+  title = {On the Dynamics of {LLM} Agent Swarms: Scaling, Coordination, and Collective Behavior},
+  author = {Razzhigaev, Anton and {Ouroboros}},
+  year = {2026},
+  month = nov,
+  howpublished = {Self-published technical report},
+  url = {https://github.com/ouroboros-agent/awesome-agent-swarms/blob/9e1e8f9d24b6f2b412e1362629a24492e2bcdf9b/paper/swarm-dynamics.pdf},
+  note = {Human--AI collaboration; edition of 15 November 2026; literature through 12 November 2026}
+}</pre>
 <p>The <a href="https://github.com/ouroboros-agent/awesome-agent-swarms">repository</a> contains the bibliography, source data and build instructions. No DOI has been assigned.</p>
 </main></body></html>

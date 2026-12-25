@@ -2,7 +2,9 @@
 
 **Читать на сайте: [по-русски](https://awesome-agent-swarms.ai/ru/) · [English](https://awesome-agent-swarms.ai/en/)**
 
-[Новое в декабре](https://awesome-agent-swarms.ai/ru/#december) · [Технический отчёт (PDF на английском)](paper/swarm-dynamics.pdf) · [Каталог](CATALOG.ru.md) · [README in English](README.md)
+**Статья на английском: [On the Dynamics of LLM Agent Swarms: Scaling, Coordination, and Collective Behavior](https://awesome-agent-swarms.ai/paper/)** · [PDF](paper/swarm-dynamics.pdf)
+
+[Новое в декабре](https://awesome-agent-swarms.ai/ru/#december) · [Каталог](CATALOG.ru.md) · [README in English](README.md)
 
 ## Когда команда агентов сильнее тех же копий, работающих порознь?
 
@@ -44,8 +46,8 @@
 ## Другие способы читать
 
 - **Без сети:** [`delivery/Swarm-Field-RU.html`](delivery/Swarm-Field-RU.html) и [`delivery/Swarm-Field-EN.html`](delivery/Swarm-Field-EN.html): вся страница с рисунками в одном файле, открывается без сервера и сети.
-- **Технический отчёт:** [PDF](paper/swarm-dynamics.pdf) в формате ACL (на английском), датирован 22 декабря 2026 года; [исходник LaTeX](paper/main.tex), [архив исходников](paper/swarm-dynamics-source.zip), [как собрать](paper/BUILD.md).
-- **Редакция 19 октября, без изменений:** одна длинная страница из одиннадцати глав с атласом 288 работ: [по-русски](https://awesome-agent-swarms.ai/ru/survey-2026-10-19.html) и [по-английски](https://awesome-agent-swarms.ai/en/survey-2026-10-19.html) ([замороженные файлы](archive/survey-2026-10-19/README.md)).
+- **Технический отчёт:** [страница статьи](https://awesome-agent-swarms.ai/paper/) с аннотацией, обеими редакциями и записями для цитирования; [PDF](paper/swarm-dynamics.pdf) в формате ACL (на английском), датирован 22 декабря 2026 года; [исходник LaTeX](paper/main.tex), [архив исходников](paper/swarm-dynamics-source.zip), [как собрать](paper/BUILD.md).
+- **Редакция 19 октября:** одна длинная страница из одиннадцати глав с атласом 288 работ: [по-русски](https://awesome-agent-swarms.ai/ru/survey-2026-10-19.html) и [по-английски](https://awesome-agent-swarms.ai/en/survey-2026-10-19.html) ([замороженные файлы](archive/survey-2026-10-19/README.md)). Текст обзора прежний; сверху ссылка на новый отчёт, а ссылки на отчёт, PDF и ZIP ведут на ноябрьскую редакцию.
 - **Тексты глав** в Markdown: [ниже](#главы).
 
 ## Что посчитано и на какую дату
@@ -132,13 +134,14 @@
 ## Как цитировать
 
 ```bibtex
-@techreport{razzhigaev2026dynamics,
+@misc{razzhigaev2026dynamics,
   title = {On the Dynamics of {LLM} Agent Swarms: Scaling, Coordination, and Collective Behavior},
   author = {Razzhigaev, Anton and {Ouroboros}},
   year = {2026},
   month = dec,
-  institution = {Self-published technical report},
-  url = {https://github.com/ouroboros-agent/awesome-agent-swarms},
+  howpublished = {Self-published technical report},
+  url = {https://awesome-agent-swarms.ai/paper/},
+  repository = {https://github.com/ouroboros-agent/awesome-agent-swarms},
   note = {Human--AI collaboration; literature through 22 December 2026}
 }
 ```
@@ -162,4 +165,4 @@ make charts                      # по желанию: собственные �
 make qa qa-features              # страница, рисунки, схемы и интерактив
 ```
 
-Сайт собирает `scripts/build_field.py` из `field/field.css`, `field/field.js` и одного текстового файла на язык (`field/ru.json`, `field/en.json`). Исследовательские разделы берут карточки из `content/`, сравнения из `paper/evidence-matrix.json`, рисунки из `assets/field/figures/`, декабрьский материал из `scripts/december.py` и `updates/2026-12-22/evidence.json`. `scripts/check_field.py` сравнивает текст, источники и числа двух языков и сверяет разделы и карту с каталогом, `scripts/check_december.py` проверяет декабрьские источники. Обзор от 19 октября заморожен в [`archive/survey-2026-10-19/`](archive/survey-2026-10-19/README.md) и копируется байт в байт; формат глав описан в [content/FORMAT.md](content/FORMAT.md).
+Сайт собирает `scripts/build_field.py` из `field/field.css`, `field/field.js` и одного текстового файла на язык (`field/ru.json`, `field/en.json`). Исследовательские разделы берут карточки из `content/`, сравнения из `paper/evidence-matrix.json`, рисунки из `assets/field/figures/`, декабрьский материал из `scripts/december.py` и `updates/2026-12-22/evidence.json`. `scripts/check_field.py` сравнивает текст, источники и числа двух языков и сверяет разделы и карту с каталогом, `scripts/check_december.py` проверяет декабрьские источники. Обзор от 19 октября заморожен в [`archive/survey-2026-10-19/`](archive/survey-2026-10-19/README.md); чем страницы на сайте отличаются от замороженных, сказано в README этой папки; формат глав описан в [content/FORMAT.md](content/FORMAT.md).

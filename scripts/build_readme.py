@@ -196,7 +196,9 @@ EN = f"""# Awesome Agent Swarms
 
 **Read online: [English]({SITE}en/) · [Русский]({SITE}ru/)**
 
-[New in December]({SITE}en/#december) · [Technical report (PDF)](paper/swarm-dynamics.pdf) · [Catalogue](CATALOG.md) · [README по-русски](README.ru.md)
+**Paper: [{build_field.PAPER_TITLE}]({build_field.PAPER})** · [PDF](paper/swarm-dynamics.pdf)
+
+[New in December]({SITE}en/#december) · [Catalogue](CATALOG.md) · [README по-русски](README.ru.md)
 
 ## When does a team of agents beat the same copies working apart?
 
@@ -227,8 +229,8 @@ One page per language. It follows one finding through four ways of connecting ag
 ## Other ways to read
 
 - **Offline:** [`delivery/Swarm-Field-EN.html`](delivery/Swarm-Field-EN.html) and [`delivery/Swarm-Field-RU.html`](delivery/Swarm-Field-RU.html) hold the whole page, figures included, in one file each; they open without a server or network.
-- **Technical report:** [PDF](paper/swarm-dynamics.pdf) in ACL format, dated {build_field.date_text(REPORT_DAY, "en")}, with its [LaTeX source](paper/main.tex), [source archive](paper/swarm-dynamics-source.zip) and [build notes](paper/BUILD.md).{REPORT_NOTE['en']}
-- **The 19 October edition, kept unchanged:** one long page with eleven chapters and an atlas of {K['cat']} works, in [English]({SITE}en/survey-2026-10-19.html) and [Russian]({SITE}ru/survey-2026-10-19.html) ([frozen files](archive/survey-2026-10-19/README.md)).
+- **Technical report:** [its page]({build_field.PAPER}) with the abstract, both editions and how to cite them; [PDF](paper/swarm-dynamics.pdf) in ACL format, dated {build_field.date_text(REPORT_DAY, "en")}, with its [LaTeX source](paper/main.tex), [source archive](paper/swarm-dynamics-source.zip) and [build notes](paper/BUILD.md).{REPORT_NOTE['en']}
+- **The 19 October edition:** one long page with eleven chapters and an atlas of {K['cat']} works, in [English]({SITE}en/survey-2026-10-19.html) and [Russian]({SITE}ru/survey-2026-10-19.html) ([frozen files](archive/survey-2026-10-19/README.md)). The text of the survey is as it was; a line at the top leads to the new report, and the links to the report, its PDF and ZIP open the November edition.
 - **Chapter texts** in Markdown: [below](#chapters).
 
 ## What is counted, and as of when
@@ -313,14 +315,16 @@ make charts                      # optional: the survey's own charts and this RE
 make qa qa-features              # page, figures, diagrams and interactions
 ```
 
-`scripts/build_field.py` builds the website from `field/field.css`, `field/field.js` and one text file per language (`field/en.json`, `field/ru.json`). Its research sections take cards from `content/`, comparisons from `paper/evidence-matrix.json`, figures from `assets/field/figures/`, and the December material from `scripts/december.py` and `{D.FOLDER}/evidence.json`. `scripts/check_field.py` compares the two languages' text, sources and numbers and checks the sections and the map against the catalogue; `scripts/check_december.py` checks the December sources. The 19 October survey is frozen in [`archive/survey-2026-10-19/`](archive/survey-2026-10-19/README.md) and copied byte for byte; [content/FORMAT.md](content/FORMAT.md) describes the chapter format.
+`scripts/build_field.py` builds the website from `field/field.css`, `field/field.js` and one text file per language (`field/en.json`, `field/ru.json`). Its research sections take cards from `content/`, comparisons from `paper/evidence-matrix.json`, figures from `assets/field/figures/`, and the December material from `scripts/december.py` and `{D.FOLDER}/evidence.json`. `scripts/check_field.py` compares the two languages' text, sources and numbers and checks the sections and the map against the catalogue; `scripts/check_december.py` checks the December sources. The 19 October survey is frozen in [`archive/survey-2026-10-19/`](archive/survey-2026-10-19/README.md); its README says how the pages on the site differ from the frozen ones; [content/FORMAT.md](content/FORMAT.md) describes the chapter format.
 """
 
 RU = f"""# Awesome Agent Swarms
 
 **Читать на сайте: [по-русски]({SITE}ru/) · [English]({SITE}en/)**
 
-[Новое в декабре]({SITE}ru/#december) · [Технический отчёт (PDF на английском)](paper/swarm-dynamics.pdf) · [Каталог](CATALOG.ru.md) · [README in English](README.md)
+**Статья на английском: [{build_field.PAPER_TITLE}]({build_field.PAPER})** · [PDF](paper/swarm-dynamics.pdf)
+
+[Новое в декабре]({SITE}ru/#december) · [Каталог](CATALOG.ru.md) · [README in English](README.md)
 
 ## Когда команда агентов сильнее тех же копий, работающих порознь?
 
@@ -351,8 +355,8 @@ RU = f"""# Awesome Agent Swarms
 ## Другие способы читать
 
 - **Без сети:** [`delivery/Swarm-Field-RU.html`](delivery/Swarm-Field-RU.html) и [`delivery/Swarm-Field-EN.html`](delivery/Swarm-Field-EN.html): вся страница с рисунками в одном файле, открывается без сервера и сети.
-- **Технический отчёт:** [PDF](paper/swarm-dynamics.pdf) в формате ACL (на английском), датирован {build_field.date_text(REPORT_DAY, "ru")} года; [исходник LaTeX](paper/main.tex), [архив исходников](paper/swarm-dynamics-source.zip), [как собрать](paper/BUILD.md).{REPORT_NOTE['ru']}
-- **Редакция 19 октября, без изменений:** одна длинная страница из одиннадцати глав с атласом {D.ru_count(K['cat'], 'работы', 'работ', 'работ')}: [по-русски]({SITE}ru/survey-2026-10-19.html) и [по-английски]({SITE}en/survey-2026-10-19.html) ([замороженные файлы](archive/survey-2026-10-19/README.md)).
+- **Технический отчёт:** [страница статьи]({build_field.PAPER}) с аннотацией, обеими редакциями и записями для цитирования; [PDF](paper/swarm-dynamics.pdf) в формате ACL (на английском), датирован {build_field.date_text(REPORT_DAY, "ru")} года; [исходник LaTeX](paper/main.tex), [архив исходников](paper/swarm-dynamics-source.zip), [как собрать](paper/BUILD.md).{REPORT_NOTE['ru']}
+- **Редакция 19 октября:** одна длинная страница из одиннадцати глав с атласом {D.ru_count(K['cat'], 'работы', 'работ', 'работ')}: [по-русски]({SITE}ru/survey-2026-10-19.html) и [по-английски]({SITE}en/survey-2026-10-19.html) ([замороженные файлы](archive/survey-2026-10-19/README.md)). Текст обзора прежний; сверху ссылка на новый отчёт, а ссылки на отчёт, PDF и ZIP ведут на ноябрьскую редакцию.
 - **Тексты глав** в Markdown: [ниже](#главы).
 
 ## Что посчитано и на какую дату
@@ -437,7 +441,7 @@ make charts                      # по желанию: собственные �
 make qa qa-features              # страница, рисунки, схемы и интерактив
 ```
 
-Сайт собирает `scripts/build_field.py` из `field/field.css`, `field/field.js` и одного текстового файла на язык (`field/ru.json`, `field/en.json`). Исследовательские разделы берут карточки из `content/`, сравнения из `paper/evidence-matrix.json`, рисунки из `assets/field/figures/`, декабрьский материал из `scripts/december.py` и `{D.FOLDER}/evidence.json`. `scripts/check_field.py` сравнивает текст, источники и числа двух языков и сверяет разделы и карту с каталогом, `scripts/check_december.py` проверяет декабрьские источники. Обзор от 19 октября заморожен в [`archive/survey-2026-10-19/`](archive/survey-2026-10-19/README.md) и копируется байт в байт; формат глав описан в [content/FORMAT.md](content/FORMAT.md).
+Сайт собирает `scripts/build_field.py` из `field/field.css`, `field/field.js` и одного текстового файла на язык (`field/ru.json`, `field/en.json`). Исследовательские разделы берут карточки из `content/`, сравнения из `paper/evidence-matrix.json`, рисунки из `assets/field/figures/`, декабрьский материал из `scripts/december.py` и `{D.FOLDER}/evidence.json`. `scripts/check_field.py` сравнивает текст, источники и числа двух языков и сверяет разделы и карту с каталогом, `scripts/check_december.py` проверяет декабрьские источники. Обзор от 19 октября заморожен в [`archive/survey-2026-10-19/`](archive/survey-2026-10-19/README.md); чем страницы на сайте отличаются от замороженных, сказано в README этой папки; формат глав описан в [content/FORMAT.md](content/FORMAT.md).
 """
 
 

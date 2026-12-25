@@ -10,10 +10,14 @@ dated data files. archive/survey-2026-10-19/content/ holds the Markdown those pa
 manifest.json lists every file with its size and SHA-256. Nothing here is rewritten by a generator: scripts/build_site.py
 installs these bytes into site/ (install) and renders nothing of the dated survey from the current content/.
 
+The two survey pages in site/ differ from the store by the replacements of EDITS and by nothing else: their own title and
+full addresses in the head, a line at the top that leads to the new report, and links to the record, the PDF and the ZIP
+of November, the edition their "How to cite" names. The store keeps the pages as they were.
+
 What the checks say:
   store      every file of the manifest is in the store with the same bytes, and the store has no other file;
   originals  the 46 figure files of assets/figures/ still have the bytes the survey shows (new derivatives get new paths);
-  site       when site/ is built, each archived file there equals the store;
+  site       when site/ is built, each archived file there equals the store, the two survey pages with EDITS applied;
   reproduce  (on request) the current renderer, fed the frozen content, gives the frozen HTML again. This one also
              depends on the renderer's code and data inputs staying as they were; the manifest pins those inputs
              (renderer_inputs) so that a difference can be traced. The archive itself does not depend on it.
@@ -29,6 +33,37 @@ NAME = "survey-2026-10-19"
 DIR = os.path.join(ROOT, "archive", NAME)
 SITE = os.path.join(DIR, "site")            # the frozen output
 CONTENT = os.path.join(DIR, "content")      # the frozen input of its pages
+
+WEB = "https://awesome-agent-swarms.ai/"
+NOVEMBER = "https://github.com/ouroboros-agent/awesome-agent-swarms/{}/9e1e8f9d24b6f2b412e1362629a24492e2bcdf9b/paper/"
+
+
+def _edits(lang, old_title, title, lead, day):
+    """What site/<lang>/survey-2026-10-19.html changes in the stored page: (text there, its replacement, how many times)."""
+    other = "ru" if lang == "en" else "en"
+    return (
+        (f"<title>{old_title}</title>", f"<title>{title}</title>", 1),
+        (f'<link rel="alternate" hreflang="{other}" href="../{other}/{NAME}.html"><link rel="alternate" hreflang="{lang}" href="{NAME}.html">',
+         f'<link rel="canonical" href="{WEB}{lang}/{NAME}.html"><link rel="alternate" hreflang="{other}" href="{WEB}{other}/{NAME}.html">'
+         f'<link rel="alternate" hreflang="{lang}" href="{WEB}{lang}/{NAME}.html"><link rel="alternate" hreflang="x-default" href="{WEB}en/{NAME}.html">', 1),
+        ('<header class="topbar">',      # the style sheet is frozen too, so the line carries its own style
+         '<p style="margin:0;padding:12px var(--gut);background:var(--bg-2);color:var(--ink-2);font-size:15px;line-height:1.45;text-align:center;text-wrap:balance">'
+         f'{lead}: <a href="{WEB}paper/" hreflang="en" lang="en" style="text-decoration:underline;text-underline-offset:3px">'
+         f'On the Dynamics of LLM Agent Swarms: Scaling, Coordination, and Collective Behavior</a>, {day}</p>\n<header class="topbar">', 1),
+        ('href="../paper/index.html"', f'href="{WEB}paper/#november-2026"', 4),
+        ('href="../paper/swarm-dynamics.pdf"', f'href="{NOVEMBER.format("blob")}swarm-dynamics.pdf"', 3),
+        ('href="../paper/swarm-dynamics-source.zip"', f'href="{NOVEMBER.format("raw")}swarm-dynamics-source.zip"', 3),
+    )
+
+
+EDITS = {
+    f"en/{NAME}.html": _edits("en", "On the Dynamics of LLM Agent Swarms: Scaling, Coordination, and Collective Behavior",
+                              "Survey of 19 October 2026 · On the Dynamics of LLM Agent Swarms",
+                              "New edition of the technical report", "22 December 2026"),
+    f"ru/{NAME}.html": _edits("ru", "Динамика роёв LLM-агентов: Масштабирование, координация и коллективное поведение",
+                              "Обзор от 19 октября 2026 · Динамика роёв LLM-агентов",
+                              "Новая редакция технического отчёта, на английском", "22 декабря 2026"),
+}
 
 
 def manifest():
@@ -57,6 +92,18 @@ def _compare(rows, base, label, errs):
             errs.append(f"{label}: changed {r['path']}")
 
 
+def published(path):
+    """The bytes of an archived page in site/: the store's, with the EDITS of that page. A replacement that does not find
+    exactly the places it names stops the build."""
+    with open(os.path.join(SITE, path), encoding="utf-8", newline="") as f:
+        t = f.read()
+    for old, new, times in EDITS[path]:
+        if t.count(old) != times:
+            raise SystemExit(f"archive: {path}: {t.count(old)} places instead of {times} for {old[:90]}")
+        t = t.replace(old, new)
+    return t.encode("utf-8")
+
+
 def verify(site_dir=None):
     """Errors of the store, of the pinned originals and, when site_dir is given, of the installed copies."""
     m, errs = manifest(), []
@@ -67,12 +114,19 @@ def verify(site_dir=None):
         errs += [f"{label}: file outside the manifest {p}" for p in extra]
     _compare(m["originals"], ROOT, "original figure", errs)
     if site_dir:
-        _compare(m["site"], site_dir, "installed", errs)
+        _compare([r for r in m["site"] if r["path"] not in EDITS], site_dir, "installed", errs)
+        for path in EDITS:
+            p = os.path.join(site_dir, path)
+            if not os.path.isfile(p):
+                errs.append(f"installed: missing {path}")
+            elif os.path.isfile(os.path.join(SITE, path)) and open(p, "rb").read() != published(path):
+                errs.append(f"installed: {path} is not the stored page with EDITS")
     return errs
 
 
 def install(site_dir):
-    """Copy the frozen pages and their files into site_dir, each checked against the manifest. Returns the paths."""
+    """Copy the frozen pages and their files into site_dir, each checked against the manifest, and apply EDITS to the two
+    survey pages. Returns the paths."""
     errs = verify()
     if errs:
         raise SystemExit("archive: the store does not match its manifest:\n  " + "\n  ".join(errs[:20]))
@@ -80,7 +134,11 @@ def install(site_dir):
     for r in manifest()["site"]:
         dst = os.path.join(site_dir, r["path"])
         os.makedirs(os.path.dirname(dst), exist_ok=True)
-        shutil.copyfile(os.path.join(SITE, r["path"]), dst)
+        if r["path"] in EDITS:
+            with open(dst, "wb") as f:
+                f.write(published(r["path"]))
+        else:
+            shutil.copyfile(os.path.join(SITE, r["path"]), dst)
         out.append(r["path"])
     return out
 
