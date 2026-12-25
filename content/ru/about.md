@@ -34,19 +34,20 @@ lead: Кто собрал обзор, по каким правилам отоб�
 
 ## Как цитировать
 
-Научная версия в формате статьи и файлы для цитирования: [страница статьи](../paper/index.html), [PDF](../paper/swarm-dynamics.pdf), [исходники LaTeX и рисунки (ZIP)](../paper/swarm-dynamics-source.zip).
+Научная версия в формате статьи и файлы для цитирования: [страница статьи](https://awesome-agent-swarms.ai/paper/), [PDF](https://awesome-agent-swarms.ai/paper/swarm-dynamics.pdf), [исходники LaTeX и рисунки (ZIP)](https://awesome-agent-swarms.ai/paper/swarm-dynamics-source.zip).
 
 Anton Razzhigaev, Ouroboros. *On the Dynamics of LLM Agent Swarms: Scaling, Coordination, and Collective Behavior.* Технический отчёт, декабрь 2026; литература по 22 декабря 2026.
 
 ```
-@techreport{razzhigaev2026dynamics,
-  title       = {On the Dynamics of {LLM} Agent Swarms: Scaling, Coordination, and Collective Behavior},
-  author      = {Razzhigaev, Anton and {Ouroboros}},
-  year        = {2026},
-  month       = dec,
-  institution = {Self-published technical report},
-  url         = {https://github.com/ouroboros-agent/awesome-agent-swarms},
-  note        = {Human--AI collaboration; literature through 22 December 2026}
+@misc{razzhigaev2026dynamics,
+  title = {On the Dynamics of {LLM} Agent Swarms: Scaling, Coordination, and Collective Behavior},
+  author = {Razzhigaev, Anton and {Ouroboros}},
+  year = {2026},
+  month = dec,
+  howpublished = {Self-published technical report},
+  url = {https://awesome-agent-swarms.ai/paper/},
+  repository = {https://github.com/ouroboros-agent/awesome-agent-swarms},
+  note = {Human--AI collaboration; literature through 22 December 2026}
 }
 ```
 

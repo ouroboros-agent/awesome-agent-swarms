@@ -24,15 +24,14 @@ abstract: >-
   2026 work is added and counted apart. The 153-record analytic corpus is dated
   3 October 2026. Human-AI collaboration: Ouroboros is an AI agent system.
 preferred-citation:
-  type: report
+  type: generic
   title: "On the Dynamics of LLM Agent Swarms: Scaling, Coordination, and Collective Behavior"
   authors:
     - family-names: Razzhigaev
       given-names: Anton
     - name: Ouroboros
   year: 2026
-  institution:
-    name: "Self-published technical report"
-  url: "https://github.com/ouroboros-agent/awesome-agent-swarms"
-  notes: "December 2026 edition: structured review through 17 November 2026 with a purposive December update."
+  url: "https://awesome-agent-swarms.ai/paper/"
+  repository-code: "https://github.com/ouroboros-agent/awesome-agent-swarms"
+  notes: "Self-published technical report. December 2026 edition: structured review through 17 November 2026 with a purposive December update."
   month: 12

@@ -7,15 +7,15 @@
   python scripts/build_site.py --dated-survey DIR   # render the dated survey again from its frozen content into DIR (never into site/)
 
 site/{ru,en}/index.html is the Field page and site/index.html, the address without a language, is its English page with
-the way to the Russian one (scripts/build_field.py, called at the end of the build). site/404.html and site/CNAME, the
-site's domain, are written here.
+the way to the Russian one (scripts/build_field.py, called at the end of the build). site/404.html, site/CNAME (the site's
+domain), site/robots.txt and site/sitemap.xml are written here.
 
 The detailed survey of 19 October 2026 stays whole at its dated address, site/{ru,en}/survey-2026-10-19.html
 (longread.PAGE), together with the former page addresses (ch01.html … full.html) and every file those pages load. Since
-17 November 2026 these are frozen: the build copies them, byte for byte, from archive/survey-2026-10-19/site/
-(scripts/archive.py, which checks each file against the archive's manifest) and renders nothing of them from the current
-content/. The current content/ feeds the new surfaces; a figure derivative or recomputed chart gets a new path, so the
-archived page never changes.
+17 November 2026 these are frozen: the build copies them from archive/survey-2026-10-19/site/ (scripts/archive.py, which
+checks each file against the archive's manifest and applies its short list of replacements, EDITS, to the two survey pages)
+and renders nothing of them from the current content/. The current content/ feeds the new surfaces; a figure derivative or
+recomputed chart gets a new path, so the archived page never changes.
 
 The renderer of the dated survey is kept below. It reads the archive's own copy of the Markdown
 (archive/survey-2026-10-19/content/), and `--dated-survey DIR` writes its pages to DIR, where
@@ -1226,6 +1226,17 @@ p a:hover{{text-decoration-color:currentColor}}
 </html>
 """
 
+# The pages a search engine should know, each with the day its content last changed (text or links, not the build):
+# move the day together with the page.
+SITEMAP = (("en/", "2026-12-25"), ("ru/", "2026-12-25"), ("paper/", "2026-12-25"))
+
+def sitemap_xml():
+    urls = "".join(f"  <url><loc>{build_field.BASE}{path}</loc><lastmod>{day}</lastmod></url>\n" for path, day in SITEMAP)
+    return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n'
+
+def robots_txt():
+    return f"User-agent: *\nAllow: /\n\nSitemap: {build_field.BASE}sitemap.xml\n"
+
 def current_bib():
     """BibTeX of the current catalogue (19 October 2026), one entry per record. data/bib/works.bib stays the registry of
     3 October and is not rewritten (the supplement keeps it on purpose); here its entries take the supplement the way
@@ -1287,18 +1298,19 @@ def build():
     os.makedirs(OUT)
     open(os.path.join(OUT, ".nojekyll"), "w").close()
     # Downloadable scholarly candidate; paper/ is owned and built separately.
-    for name in ("swarm-dynamics.pdf", "swarm-dynamics-source.zip", "index.html", "cite-this-report.bib"):
+    for name in ("swarm-dynamics.pdf", "swarm-dynamics-source.zip", "index.html", "cite-this-report.bib", "figures/control-ladder.png"):
         source = os.path.join(ROOT, "paper", name)
         if os.path.isfile(source):
-            os.makedirs(os.path.join(OUT, "paper"), exist_ok=True)
+            os.makedirs(os.path.dirname(os.path.join(OUT, "paper", name)), exist_ok=True)
             shutil.copy2(source, os.path.join(OUT, "paper", name))
     # The survey of 19 October 2026: its pages, former addresses, style, scripts, figures, charts and dated data files,
-    # byte for byte from the archive (each file checked against the manifest). Nothing of it is rendered here.
+    # from the archive (each file checked against the manifest, the two survey pages with archive.EDITS). Nothing of it is rendered here.
     built = [p for p in archive.install(OUT) if p.endswith(".html")]
     site_story.write_illustrations()   # README posters and charts; the site keeps them at the addresses they have had
     shutil.copytree(os.path.join(ASSETS, "illustrations"), os.path.join(OUT, "assets", "illustrations"))
     built += build_field.build(site_dir=OUT)   # site/<lang>/index.html and site/index.html: the Field edition
-    for name, text in (("404.html", not_found_page()), ("CNAME", build_field.DOMAIN + "\n")):
+    for name, text in (("404.html", not_found_page()), ("CNAME", build_field.DOMAIN + "\n"),
+                       ("robots.txt", robots_txt()), ("sitemap.xml", sitemap_xml())):
         with open(os.path.join(OUT, name), "w", encoding="utf-8", newline="\n") as f:
             f.write(text)
     return built + ["404.html"]
@@ -1334,7 +1346,7 @@ def check():
                 elif frag and frag not in ids:
                     errs.append(f"{rel}: missing local anchor #{frag}")
             # what a page says about its own address (canonical, translations, preview card, the links of 404.html) is a file here
-            for url in sorted(set(re.findall(re.escape(build_field.BASE) + r"[^\"\s<>]*", t))):
+            for url in sorted(set(re.findall(re.escape(build_field.BASE) + r"[^\"\s<>{}]*", t))):
                 target, _, frag = url[len(build_field.BASE):].partition("#")
                 tp = os.path.join(OUT, target, "index.html") if target.endswith("/") or not target else os.path.join(OUT, target)
                 if not os.path.isfile(tp): errs.append(f"{rel}: missing {url}")
@@ -1343,6 +1355,16 @@ def check():
     # the address without a language opens the article itself, and the domain is the one the pages name
     if ids_of(os.path.join(OUT, "index.html")) != ids_of(os.path.join(OUT, "en", "index.html")): errs.append("index.html: not the English article")
     if open(os.path.join(OUT, "CNAME"), encoding="utf-8").read().split() != [build_field.DOMAIN]: errs.append(f"CNAME: not {build_field.DOMAIN}")
+    # robots.txt and the map: every address of the map is a page here that names the same address as its own and may be indexed
+    read = lambda name: open(os.path.join(OUT, name), encoding="utf-8").read() if os.path.isfile(os.path.join(OUT, name)) else ""
+    if read("robots.txt") != robots_txt(): errs.append("robots.txt: missing or not the one the build writes")
+    listed = re.findall(r"<loc>([^<]*)</loc>", read("sitemap.xml"))
+    if listed != [build_field.BASE + path for path, _ in SITEMAP]: errs.append(f"sitemap.xml: missing or not the listed pages: {listed}")
+    for url in listed:
+        page = read(url.removeprefix(build_field.BASE) + "index.html")
+        own = re.findall(r'<link rel="canonical" href="([^"]*)"', page)
+        if own != [url]: errs.append(f"sitemap.xml: {url}: the page names {own or 'no address'} as its own")
+        if re.search(r"<meta\b[^>]*\bnoindex\b", page): errs.append(f"sitemap.xml: {url} is marked noindex")
     # every forwarding target of the former pages exists on the single page
     for lang in LANGS:
         page_ids = ids_of(os.path.join(OUT, lang, PAGE))

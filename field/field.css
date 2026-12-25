@@ -81,6 +81,11 @@ html:not(.rm) .toc[open]>nav{animation:toc .18s ease-out}
 .entry a:first-child::after{content:"\00a0↓";display:inline-block;text-decoration:none}
 .entry a:hover{color:var(--em)}
 .entry a:first-child:hover{color:#fff}
+/* the paper by its full title, then its PDF */
+.paper{margin-top:14px;font-size:16px;line-height:1.45;color:var(--ink2);text-wrap:pretty}
+.paper a{color:var(--ink);font-weight:560;text-decoration:underline;text-decoration-color:var(--ink4);text-decoration-thickness:1px;text-underline-offset:4px;transition:color .12s}
+.paper a:hover{color:var(--em)}
+.paper a.nb{padding:12px 14px 12px 0}
 
 /* first screen */
 /* --hx: by how much the first screen's sheet is taller than the window (field.js heroGeom); the page is that much longer */
@@ -196,7 +201,7 @@ h2{margin:0;font:600 clamp(30px,3.05vw,44px)/1.07 var(--display);letter-spacing:
   .intro-text{font-size:16px;line-height:1.55}
   .intro-text p,.intro-text p+p{order:4;margin-top:18px}
   .intro-text p:first-child{order:1;margin-top:12px}
-  .entry{order:2}
+  .entry,.paper{order:2}
   .topology-strip{order:3;margin:14px 0 6px}
   .intro-bridge{margin-top:28px;font-size:16px}
   .entry{gap:0 24px;margin-top:10px;font-size:15.5px}

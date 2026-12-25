@@ -17,7 +17,7 @@ charts:              ## the survey's own corpus charts (assets/charts/) and the 
 	$(PY) scripts/build_charts.py
 	$(PY) scripts/build_readme_scale_chart.py
 
-site:                ## site/: the Field pages (index.html), the root page, and the survey of 19 October with its former addresses, copied byte for byte from archive/survey-2026-10-19/
+site:                ## site/: the Field pages (index.html), the root page, and the survey of 19 October with its former addresses, copied from archive/survey-2026-10-19/ (its two pages with the replacements listed in scripts/archive.py)
 	$(PY) scripts/build_site.py --check
 
 field:               ## delivery/Swarm-Field-RU.html and -EN.html: the self-contained Field files (also rewrites site/<lang>/index.html and the figures in site/assets/field/)

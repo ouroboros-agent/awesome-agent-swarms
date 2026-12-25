@@ -58,16 +58,18 @@ NB = " "
 DOMAIN = "awesome-agent-swarms.ai"           # the site's address; scripts/build_site.py writes it to site/CNAME
 BASE = f"https://{DOMAIN}/"
 PDF = "paper/swarm-dynamics.pdf"
+PAPER = BASE + "paper/"                      # the paper's own page: the one address to link to and to cite
+PAPER_TITLE = "On the Dynamics of LLM Agent Swarms: Scaling, Coordination, and Collective Behavior"   # never translated or shortened
 OG_IMAGE = "assets/field/og.png"
 # The words of the page's own controls; every other word comes from field/<lang>.json and the chapters.
 UI = {
     "ru": {"contents": "Содержание", "start": "к началу", "schemes": "Четыре схемы", "new": "декабрь", "watch": "Смотреть, как движется находка",
            "map": lambda n: f"Карта {n} " + ("источника" if n % 10 == 1 and n % 100 != 11 else "источников"),
-           "report": "Отчёт в&nbsp;PDF&nbsp;(англ.)", "survey": "Подробный обзор от&nbsp;19&nbsp;октября", "other": "English",
+           "paper": "Наша статья на&nbsp;английском", "report": "Отчёт в&nbsp;PDF&nbsp;(англ.)", "survey": "Подробный обзор от&nbsp;19&nbsp;октября", "other": "English",
            "og_alt": "Находка одного агента расходится по сети: от каждого участника к соседям", "og_locale": "ru_RU"},
     "en": {"contents": "Contents", "start": "to the top", "schemes": "Four schemes", "new": "December", "watch": "Watch a finding travel",
            "map": lambda n: f"Map of {n} sources",
-           "report": "Report in&nbsp;PDF", "survey": "Detailed survey of&nbsp;19&nbsp;October", "other": "Русский",
+           "paper": "Our paper", "report": "Report in&nbsp;PDF", "survey": "Detailed survey of&nbsp;19&nbsp;October", "other": "Русский",
            "og_alt": "One agent’s finding spreading through a network, from each participant to its neighbours", "og_locale": "en_US"},
 }
 
@@ -510,12 +512,12 @@ def contents_html(lang, C, site, main, up, own, n_works):
             f'  <nav aria-label="{U["contents"]}"><ol>\n' + "\n".join(rows) + "\n  </ol><ul class=\"toc-more\">" + "".join(more) + "</ul></nav></details>")
 
 
-def head_links(lang, C, root):
+def head_links(lang, C):
     """What a search engine and a preview need: the page's own address, its translation and its card."""
     U, e = UI[lang], lambda s: html.escape(html.unescape(s), quote=True)
     alt = "".join(f'<link rel="alternate" hreflang="{l}" href="{BASE}{p}">' for l, p in (("en", "en/"), ("ru", "ru/"), ("x-default", "en/")))
     og = [("og:type", "article"), ("og:site_name", C["brand"]), ("og:title", C["title"]), ("og:description", C["description"]),
-          ("og:url", BASE if root else f"{BASE}{lang}/"), ("og:image", BASE + OG_IMAGE), ("og:image:type", "image/png"), ("og:image:width", "1200"),
+          ("og:url", f"{BASE}{lang}/"), ("og:image", BASE + OG_IMAGE), ("og:image:type", "image/png"), ("og:image:width", "1200"),
           ("og:image:height", "630"), ("og:image:alt", U["og_alt"]), ("og:locale", U["og_locale"]),
           ("og:locale:alternate", UI["en" if lang == "ru" else "ru"]["og_locale"])]
     return [f'<link rel="canonical" href="{BASE}{lang}/">', alt] + [f'<meta property="{k}" content="{e(v)}">' for k, v in og] + \
@@ -546,7 +548,8 @@ def page(lang, site=False, root=False):
              '  <p class="eyebrow">' + " · ".join(f'<span class="nb">{x}</span>' for x in I["eyebrow"].split(" · ")) + "</p>",      # breaks only between its parts
              '<div class="intro-grid">', '<div>',
              f'  <h1 id="intro-title">{unbroken(I["h1"])}</h1>', f'  <p class="lead">{I["lead"]}</p>',
-             f'  <p class="entry"><a href="#s0">{U["watch"]}</a> <a href="#s6">{U["map"](len(rows))}</a> <a href="{(up if site else BASE) + PDF}">{U["report"]}</a></p>',
+             f'  <p class="entry"><a href="#s0">{U["watch"]}</a> <a href="#s6">{U["map"](len(rows))}</a></p>',
+             f'  <p class="paper">{U["paper"]}: <a href="{PAPER}" hreflang="en" lang="en">{PAPER_TITLE}</a> · <a class="nb" href="{(up if site else BASE) + PDF}">PDF</a></p>',
              '<div class="topology-strip">', *[live_route(route, k) for k, route in enumerate(I["topologies"])], '</div></div>', '<div class="intro-text">']
     lines += [f'  <p>{names_whole(p)}</p>' for p in I["p"]]
     lines += [f'<p class="intro-bridge">{I["bridge"]}</p>', '</div></div></section>',
@@ -581,7 +584,7 @@ def page(lang, site=False, root=False):
                 extra.append(f'    <ul class="legend" id="legend">{legend_html(C["labels"], rows)}</ul>')
             if s.get("cls") == "fin" and site:
                 extra.append(f'    <p class="more"><a href="{own}{SURVEY_PAGE}">{C["site"]["survey"]}</a></p>')
-                extra.append(f'    <p class="more"><a href="{up}paper/index.html">{C["site"]["paper"]}</a></p>')
+                extra.append(f'    <p class="more"><a href="{PAPER}">{C["site"]["paper"]}</a></p>')
             lines += step_html(sc, st, s, site, extra)
         if sc == 7:
             lines.append('  <div class="end"></div>')
@@ -605,7 +608,7 @@ def page(lang, site=False, root=False):
             f"<title>{C['title']}</title>", f'<meta name="description" content="{C["description"]}">',
             '<meta name="theme-color" content="#090b0c">', '<meta name="color-scheme" content="dark">', f'<link rel="icon" href="{ICON}">']
     if site:
-        head += head_links(lang, C, root)
+        head += head_links(lang, C)
         # An address of the single page of 19 October (index.html#ch04, #atlas, #w-…) still lands on that survey, unless
         # this page has it: its scenes, the blocks, works and figures of its research blocks, the December comparisons.
         here = json.dumps({i: 1 for i in RS.local_ids(C) + re.findall(r'\sid="(december|dec-[^"]+)"', main)}, separators=(",", ":"))
