@@ -1230,6 +1230,10 @@ p a:hover{{text-decoration-color:currentColor}}
 # move the day together with the page.
 SITEMAP = (("en/", "2026-12-25"), ("ru/", "2026-12-25"), ("paper/", "2026-12-25"))
 
+# Google rechecks ownership periodically. Keep the verification line without a trailing newline.
+GOOGLE_FILE = "google20ba984b721a3fa2.html"
+GOOGLE_TEXT = f"google-site-verification: {GOOGLE_FILE}"
+
 def sitemap_xml():
     urls = "".join(f"  <url><loc>{build_field.BASE}{path}</loc><lastmod>{day}</lastmod></url>\n" for path, day in SITEMAP)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n'
@@ -1310,7 +1314,7 @@ def build():
     shutil.copytree(os.path.join(ASSETS, "illustrations"), os.path.join(OUT, "assets", "illustrations"))
     built += build_field.build(site_dir=OUT)   # site/<lang>/index.html and site/index.html: the Field edition
     for name, text in (("404.html", not_found_page()), ("CNAME", build_field.DOMAIN + "\n"),
-                       ("robots.txt", robots_txt()), ("sitemap.xml", sitemap_xml())):
+                       ("robots.txt", robots_txt()), ("sitemap.xml", sitemap_xml()), (GOOGLE_FILE, GOOGLE_TEXT)):
         with open(os.path.join(OUT, name), "w", encoding="utf-8", newline="\n") as f:
             f.write(text)
     return built + ["404.html"]
@@ -1358,6 +1362,7 @@ def check():
     # robots.txt and the map: every address of the map is a page here that names the same address as its own and may be indexed
     read = lambda name: open(os.path.join(OUT, name), encoding="utf-8").read() if os.path.isfile(os.path.join(OUT, name)) else ""
     if read("robots.txt") != robots_txt(): errs.append("robots.txt: missing or not the one the build writes")
+    if read(GOOGLE_FILE) != GOOGLE_TEXT: errs.append(f"{GOOGLE_FILE}: missing or not the one the build writes")
     listed = re.findall(r"<loc>([^<]*)</loc>", read("sitemap.xml"))
     if listed != [build_field.BASE + path for path, _ in SITEMAP]: errs.append(f"sitemap.xml: missing or not the listed pages: {listed}")
     for url in listed:
